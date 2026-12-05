@@ -428,15 +428,20 @@
   font-weight: 600;
 }
 .phr-last-updated {
-  margin: 0;
+  display: block;
+  margin: 0.4rem 0 0;
   font-family: var(--phr-mono, ui-monospace, monospace);
   font-size: 0.72rem;
+  line-height: 1.4;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--phr-muted, #6b645c);
 }
-.phr-snapshot-note .phr-last-updated {
-  margin-top: 0.35rem;
+.phr-snapshot-note > div {
+  min-width: 0;
+}
+.phr-projects-section .phr-last-updated-inline {
+  margin: 0 0 1rem;
 }
 .phr-section {
   padding: 88px 0;

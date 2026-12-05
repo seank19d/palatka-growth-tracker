@@ -333,6 +333,12 @@ export function EditorialHome({ data }: { data: HomeData }) {
                   <br />
                   around here.
                 </h2>
+                {lastUpdated ? (
+                  <p className="phr-last-updated phr-last-updated-inline">
+                    Last updated{" "}
+                    <time dateTime={lastUpdated}>{formatDateShort(lastUpdated)}</time>
+                  </p>
+                ) : null}
               </div>
               <p>
                 From homes listed as selling to plans worth watching. See where each project stands.
