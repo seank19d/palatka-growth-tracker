@@ -166,3 +166,15 @@ test("about page documents freshness grades and Florida-only gate", () => {
   assert.match(about, /quarantined/);
   assert.match(about, /putnam-county-development-tracker/);
 });
+
+test("VOICE_CARD_BY_SLUG pins curated digests in run-update", () => {
+  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
+  assert.match(voice, /export const VOICE_CARD_BY_SLUG/);
+  assert.match(voice, /gilbert-road-tract/);
+  assert.match(voice, /alford-farms/);
+
+  const run = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
+  assert.match(run, /VOICE_CARD_BY_SLUG/);
+  assert.match(run, /Update: Gilbert Road large tract/);
+  assert.doesNotMatch(run, /import \{ GILBERT_ROAD_LATEST_SUMMARY \}/);
+});

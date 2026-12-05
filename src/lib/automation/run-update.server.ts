@@ -1,7 +1,7 @@
 import * as cheerio from "cheerio";
 import { dbSource, getSql } from "@/lib/db";
 import { ensureSeeded } from "@/lib/data/ensure-seeded.server";
-import { GILBERT_ROAD_LATEST_SUMMARY } from "@/lib/data/voice-card-summaries";
+import { VOICE_CARD_BY_SLUG } from "@/lib/data/voice-card-summaries";
 import { STATUS_RANK, inferStatus } from "@/lib/automation/status-infer";
 import {
   hasConfirmedFloridaHousingSignal,
@@ -222,13 +222,33 @@ async function publishDigests(
     const current = await sql<{ latest_summary: string | null }>`
       select latest_summary from projects where id = ${project.id}
     `;
-    // Pin Gilbert to one human watch-list line — never the botty bullet digest,
-    // and never spam What's New with duplicate Gilbert mentions (Sep 5 / Sep 9 pattern).
-    if (slug === "gilbert-road-tract") {
-      if ((current[0]?.latest_summary ?? "").trim() !== GILBERT_ROAD_LATEST_SUMMARY.trim()) {
+    // Pin curated voice cards (Alford ERP, Gilbert watch, builders, PUD26, East River)
+    // — never let automation digests overwrite them or spam duplicate What's New rows.
+    const pinned = VOICE_CARD_BY_SLUG.get(slug);
+    if (pinned) {
+      if ((current[0]?.latest_summary ?? "").trim() !== pinned.trim()) {
         await sql.query(
           `update projects set latest_summary = $1, latest_summary_at = now(), updated_at = now() where id = $2`,
-          [GILBERT_ROAD_LATEST_SUMMARY, project.id],
+          [pinned, project.id],
+        );
+      }
+      if (slug === "gilbert-road-tract") {
+        await sql.query(
+          `delete from project_updates
+           where id in (
+             select id from (
+               select id,
+                      row_number() over (order by created_at desc) as rn
+               from project_updates
+               where project_id = $1
+                 and (
+                   title = $2
+                   or title = 'Update: Gilbert Road large tract'
+                 )
+             ) ranked
+             where rn > 1
+           )`,
+          [project.id, `Update: ${project.name}`],
         );
       }
       continue;
@@ -335,6 +355,34 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
           or body ilike '%direct deposit%'
         )
     `);
+    // Drop older Gilbert "Update: …" digests; keep the newest (homepage Sep 5 / Sep 9 pattern).
+    await sql.query(`
+      delete from project_updates
+      where id in (
+        select id from (
+          select u.id,
+                 row_number() over (order by u.created_at desc) as rn
+          from project_updates u
+          join projects p on p.id = u.project_id
+          where p.slug = 'gilbert-road-tract'
+            and (
+              u.title = 'Update: Gilbert Road large tract'
+              or u.title like 'Update: Gilbert%'
+            )
+        ) ranked
+        where rn > 1
+      )
+    `);
+    // Re-pin curated voice cards so a bot digest cannot leave stale Alford/Collection copy live.
+    for (const [slug, summary] of VOICE_CARD_BY_SLUG) {
+      await sql.query(
+        `update projects
+         set latest_summary = $2, latest_summary_at = now(), updated_at = now()
+         where slug = $1
+           and coalesce(latest_summary, '') is distinct from $2`,
+        [slug, summary],
+      );
+    }
     await sql.query(
       `update projects
        set latest_summary = $1, latest_summary_at = now()
