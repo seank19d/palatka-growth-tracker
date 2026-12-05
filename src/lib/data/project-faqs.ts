@@ -8,7 +8,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "When will Alford Farms homes be available in East Palatka?",
       answer:
-        "No public sales date is in the file. SJRWMD issued environmental resource permit IND-107-224892-1 on November 25, 2025. Until a plat is recorded, that is not inventory and not a sales opening.",
+        "No public sales date is in the file. SJRWMD issued environmental resource permit IND-107-224892-1 on November 25, 2025, approved transfer 224892-3 on September 15, 2026, and issued amenity-center permit 224892-2 on September 23, 2026. Until a plat is recorded, that is not inventory and not a sales opening.",
     },
     {
       question: "How many homes will be built at Alford Farms?",
@@ -28,7 +28,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is construction underway at Alford Farms?",
       answer:
-        "Public records reviewed here show an issued SJRWMD environmental resource permit and county PUD entitlement, not a finished plat or a public home-sale opening. Land-clearing talk on social media is not a substitute for a recorded plat or a building permit.",
+        "Public records reviewed here show an issued SJRWMD environmental resource permit (later transferred), an amenity-center permit, and county PUD entitlement — not a finished plat or a public home-sale opening. An ERP is not proof of home construction. Land-clearing talk on social media is not a substitute for a recorded plat or a building permit.",
     },
     {
       question: "Where is Alford Farms in East Palatka?",
@@ -45,7 +45,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are there new construction homes for sale in Palatka right now?",
       answer:
-        "Yes. Century Complete lists The Collection at Palatka as selling (sales address 2706 Cecille Ave on a December 2026 builder-page check; inventory has included Carr Street), with advertised pricing from about $198,888–$239,990, and also lists Nobles Crossing on Newcastle Road as selling (plans from about $304,990 — verify on the builder site). Both are different from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.",
+        "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave on a December 5, 2026 builder-page check; inventory has included Carr Street), with advertised pricing from $198,888. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner on that check — verify live inventory. Both differ from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.",
     },
     {
       question: "Who builds The Collection at Palatka?",
@@ -58,17 +58,17 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Nobles Crossing selling homes in Palatka?",
       answer:
-        "Yes, according to Century Complete’s community page. Nobles Crossing is listed as an active new-home community on Newcastle Road in Palatka. Inventory and pricing change — confirm on the builder site before you plan a closing date.",
+        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 5, 2026 builder-page check also showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
     },
     {
       question: "Who builds Nobles Crossing?",
       answer:
-        "Century Complete, the value line of Century Communities — the same builder brand as The Collection at Palatka. The two communities are different sites: Nobles Crossing on Newcastle Road, The Collection with a Cecille Ave / Carr Street footprint.",
+        "Century Complete, the value line of Century Communities — the same builder brand as The Collection at Palatka. The two communities are different sites: Nobles Crossing at 157 Newcastle Road, The Collection with a Cecille Ave / Carr Street footprint.",
     },
     {
       question: "Is Nobles Crossing the same as Alford Farms?",
       answer:
-        "No. Nobles Crossing is in Palatka and listed as selling. Alford Farms is a large East Palatka PUD on SR 207 with an issued SJRWMD ERP, no recorded plat yet, and not a public sales opening.",
+        "No. Nobles Crossing is in Palatka (Century Complete). Alford Farms is a large East Palatka PUD on SR 207 with an issued SJRWMD ERP, no recorded plat yet, and not a public sales opening.",
     },
   ],
 

@@ -4,6 +4,8 @@ import { FOOTER_DISCLOSURE } from "@/lib/constants";
 import { formatDateShort } from "@/lib/format";
 const LINKS = [
   { to: "/developments", label: "Developments" },
+  { to: "/palatka-new-construction", label: "New construction" },
+  { to: "/east-palatka-developments", label: "East Palatka" },
   { to: "/decide", label: "Now or wait" },
   { to: "/address", label: "Check an address" },
   { to: "/house", label: "Shop essentials" },
@@ -43,7 +45,12 @@ export function SiteFooter({ lastUpdated }: { lastUpdated?: string | null }) {
         <p className="phr-footer-disclosure">{FOOTER_DISCLOSURE}</p>
         <div className="phr-footer-bottom">
           <span>Palatka Homes Report</span>
-          <span>Last checked: {formatDateShort(lastUpdated)}</span>
+          <span>
+            Report refreshed: {formatDateShort(lastUpdated)}
+            <span className="block text-xs opacity-80 sm:inline sm:before:content-['·_']">
+              Project source dates are on each file
+            </span>
+          </span>
           <details className="phr-photo-credits">
             <summary>Photo credits</summary>
             <div>

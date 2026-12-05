@@ -208,6 +208,14 @@
   font-style: normal;
   color: var(--phr-lime);
 }
+.phr-brand-signal {
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--phr-lime);
+}
 .phr-hero-copy > p {
   font-size: 1.0625rem;
   line-height: 1.8;
@@ -219,6 +227,13 @@
   gap: 26px;
   margin-top: 34px;
   flex-wrap: wrap;
+}
+.phr-hero-actions > button.phr-text-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
 }
 .phr-button {
   display: inline-flex;
@@ -609,6 +624,15 @@
   letter-spacing: -0.04em;
   max-width: 250px;
 }
+.phr-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.phr-card-title-link:hover {
+  color: var(--phr-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .phr-card-address {
   font-size: 0.75rem;
   color: var(--phr-muted);
@@ -619,8 +643,26 @@
   font-size: 0.875rem;
   line-height: 1.6;
   color: #64736a;
-  margin: 18px 0 24px;
+  margin: 18px 0 8px;
   flex: 1;
+}
+.phr-card-verified {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #7b887e;
+  margin: 0 0 18px;
+}
+.phr-intent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 18px;
+  font-size: 0.9rem;
+}
+.phr-intent-links a {
+  color: var(--phr-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .phr-card-progress {
   display: flex;

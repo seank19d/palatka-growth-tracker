@@ -82,8 +82,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
     ],
     latestSummary:
-      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI), and amenity-center permit 224892-2 on September 23, 2026. No plat is recorded and no model home is open. Putnam County approved the Agriculture-to-PUD rezoning on August 13, 2024 (Ordinance 2024-017, case PUD24-000004) for roughly 165 acres on SR 207 / Alford Road in East Palatka — up to 700 homes at rezoning, later 559-lot engineering (Sept 2025), plus about 60,000 sq ft commercial. D.R. Horton, Inc. is named as an agent. The ERP covers a 167.51-acre stormwater system (applicant DR Horton Inc–Jacksonville; owner Charles E. Alford Jr.); recorded ERP notice followed in January 2026. Amenity permit applicant is CRE-JDG Alford Farms Owner, LLC (receiving water Dog Branch). Flood-map note: FIRM 12107C0212C near SR 207 / Cabbage Patch Road — confirm with the Building Division.",
-    latestSummaryAt: "2026-12-05T18:00:00.000Z",
+      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — verified Dec 5, 2026 against the district cover letters. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
+    latestSummaryAt: "2026-12-05T20:00:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,
@@ -133,6 +133,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         sourceUrl: "https://www.putnam-fl.gov/",
       },
       {
+        occurredOn: "2026-09-15",
+        title: "ERP transfer approved (224892-3)",
+        body: "SJRWMD approved transfer of the Alford Farms environmental resource permit as 224892-3 to CRE_JDG Alford Farms Owners, LLC (from CA & KC Properties LLC on the transfer document). Same 167.51-acre residential stormwater scope; expiration remains November 25, 2030. Not a plat or sales opening.",
+        sourceLabel: "SJRWMD transfer cover letter EREG_8961619",
+        sourceUrl:
+          "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8961619",
+      },
+      {
         occurredOn: "2026-09-23",
         title: "Amenity-center ERP issued (224892-2)",
         body: "SJRWMD issued permit 224892-2 authorizing a surface water management system on 2.25 acres for the Alford Farms Amenity Center (applicant CRE-JDG Alford Farms Owner, LLC; receiving water Dog Branch). Newspaper notice of the District decision ran about October 10, 2026. Still not a recorded plat or home sales.",
@@ -168,11 +176,11 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Need keys this year: The Collection at Palatka by Century Complete is listed as selling. The builder page (checked December 2026) shows a sales address at 2706 Cecille Ave and move-in-ready inventory that has included Carr Street addresses, with advertised starting prices from about $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-05T18:00:00.000Z",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (checked Dec 5, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory that has included Carr Street addresses, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+    latestSummaryAt: "2026-12-05T20:05:00.000Z",
     confidence: "reported",
     published: true,
-    featured: false,
+    featured: true,
     milestones: [
       {
         occurredOn: "2025-07-01",
@@ -195,16 +203,16 @@ export const SEED_PROJECTS: SeedProject[] = [
   {
     slug: "nobles-crossing",
     name: "Nobles Crossing",
-    locationLabel: "Newcastle Road, Palatka",
+    locationLabel: "157 Newcastle Road, Palatka",
     area: "Palatka",
-    lat: 29.6221,
-    lng: -81.7233,
+    lat: 29.622,
+    lng: -81.7276,
     status: "selling",
     acres: null,
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists Nobles Crossing as an active Palatka community on Newcastle Road with single-story plans (about 1,684–2,023 sq ft). As of a December 2026 check, plan asks started from about $304,990; third-party listing mirrors showed several move-in-ready homes roughly $302,000–$330,000. Verify on the builder page. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A Dec 5, 2026 builder-page check also showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -219,8 +227,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing is a Century Complete community on Newcastle Road in Palatka, still listed as selling as of a December 2026 builder-page check. Plans start from about $304,990 (Cabot / Augusta / Reynolds). Inventory has shown Newcastle Road and Fenham Court addresses — some ready, some still building. This is a different product from The Collection at Palatka (Century Complete’s lower advertised band, sales address 2706 Cecille Ave).",
-    latestSummaryAt: "2026-12-05T18:00:00.000Z",
+      "Nobles Crossing (Century Complete) — builder page checked Dec 5, 2026 shows “Sold Out / New Releases Coming Soon” while still advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed; verify on the builder page before planning a closing. Separate from The Collection at Palatka.",
+    latestSummaryAt: "2026-12-05T20:00:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -235,8 +243,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
       {
         occurredOn: "2026-12-05",
-        title: "Builder page re-check",
-        body: "Century Complete still lists Nobles Crossing as selling on Newcastle Road, with three single-story plans advertised from about $304,990.",
+        title: "Builder page re-check — sold-out banner",
+        body: "Century Complete page for Nobles Crossing showed “Sold Out / New Releases Coming Soon,” with plan asks still from about $304,990 and directions address 157 Newcastle Road. Inventory not independently confirmed as available.",
         sourceLabel: "Century Complete community page",
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/nobles-crossing/",
@@ -292,8 +300,8 @@ export const SEED_PROJECTS: SeedProject[] = [
     name: "Fairway Estates",
     locationLabel: "City of Palatka (Plat Book 7 / Page 17)",
     area: "Palatka",
-    lat: 29.6509,
-    lng: -81.6408,
+    lat: 29.6482,
+    lng: -81.6371,
     status: "plat_recorded",
     acres: null,
     lotsCurrent: null,

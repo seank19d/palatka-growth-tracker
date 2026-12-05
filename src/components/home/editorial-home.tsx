@@ -18,7 +18,7 @@ import {
   STATUS_META,
   STATUS_ORDER,
 } from "@/lib/constants";
-import { formatDateShort, formatMoney, formatNumber } from "@/lib/format";
+import { formatDateShort, formatMoney, formatNumber, shortCardBlurb } from "@/lib/format";
 import type { fetchHome } from "@/lib/data/api";
 import type { Project, ProjectUpdate } from "@/lib/types";
 
@@ -99,14 +99,32 @@ function ProjectCard({
         <ProjectStatus project={project} />
       </div>
       <span className="phr-card-region">{project.area}</span>
-      <h3>{project.name}</h3>
+      <h3>
+        <Link
+          to="/developments/$slug"
+          params={{ slug: project.slug }}
+          className="phr-card-title-link"
+        >
+          {project.name}
+        </Link>
+      </h3>
       <p className="phr-card-address">{project.locationLabel}</p>
       <p className="phr-card-description">
-        {project.latestSummary || STATUS_META[project.status].hint}
+        {shortCardBlurb(project.latestSummary) || STATUS_META[project.status].hint}
       </p>
+      {project.latestSummaryAt ? (
+        <p className="phr-card-verified">
+          Source check{" "}
+          <time dateTime={project.latestSummaryAt}>
+            {formatDateShort(project.latestSummaryAt)}
+          </time>
+        </p>
+      ) : null}
       <StageBar project={project} />
       <div className="phr-card-footer">
-        <span>{EXISTING_MARKET_SLUGS.has(project.slug) ? "Area context" : "Project file"}</span>
+        <Link to="/developments/$slug" params={{ slug: project.slug }}>
+          {EXISTING_MARKET_SLUGS.has(project.slug) ? "Open area file" : "Open project file"}
+        </Link>
         <button
           type="button"
           onClick={(e) => onOpen(project, e.currentTarget)}
@@ -210,23 +228,31 @@ export function EditorialHome({ data }: { data: HomeData }) {
             <span className="phr-tiny-line" />
             KNOW THE PLACE. SEE THE POSSIBILITIES.
           </div>
+          <p className="phr-brand-signal">Palatka Homes Report</p>
           <h1 id="hero-title">
             A clearer view
             <br />
             of <em>what’s next.</em>
           </h1>
           <p>
-            New homes. Local growth. Life by the river.
-            <br />
-            Make your next move with the whole picture.
+            Palatka &amp; East Palatka housing development tracker — what’s selling,
+            what’s still a county file, and what’s only a watch lead.
           </p>
           <div className="phr-hero-actions">
-            <a className="phr-button phr-lime" href="#developments">
-              Explore developments
-            </a>
-            <a className="phr-text-link phr-light-link" href="#your-move">
-              Find your starting point
-            </a>
+            <button
+              type="button"
+              className="phr-button phr-lime"
+              onClick={() => jumpToFilter("selling")}
+            >
+              What’s selling
+            </button>
+            <button
+              type="button"
+              className="phr-text-link phr-light-link"
+              onClick={() => jumpToFilter("pipeline")}
+            >
+              What’s planned
+            </button>
           </div>
           <div className="phr-hero-trust">
             <ShieldCheck aria-hidden="true" />
@@ -281,7 +307,7 @@ export function EditorialHome({ data }: { data: HomeData }) {
             {String(stats.pipelineCount).padStart(2, "0")}
             <span> /</span>
           </strong>
-          <span>Pipeline &amp; watch-list projects</span>
+          <span>Pipeline projects (not auto-watch)</span>
         </div>
         <div className="phr-snapshot-note">
           <FileText aria-hidden="true" />
@@ -295,33 +321,13 @@ export function EditorialHome({ data }: { data: HomeData }) {
             </p>
             {lastUpdated ? (
               <p className="phr-last-updated">
-                Last updated{" "}
+                Report refreshed{" "}
                 <time dateTime={lastUpdated}>{formatDateShort(lastUpdated)}</time>
               </p>
             ) : null}
           </div>
         </div>
       </section>
-      {!!products.length && (
-        <section className="phr-home-essentials">
-          <div className="phr-container">
-            <div className="phr-section-heading">
-              <div>
-                <span className="phr-eyebrow">CLOSING OR MOVING SOON?</span>
-                <h2>
-                  A few things
-                  <br />
-                  for day one.
-                </h2>
-              </div>
-              <Link to="/house" className="phr-text-link">
-                Shop all home essentials
-              </Link>
-            </div>
-            <ProductBlock products={products} heading="Start with these essentials" grid />
-          </div>
-        </section>
-      )}
       <ProjectFocusProvider>
         <section className="phr-section phr-projects-section" id="developments" ref={explorer}>
           <div className="phr-container">
@@ -335,13 +341,14 @@ export function EditorialHome({ data }: { data: HomeData }) {
                 </h2>
                 {lastUpdated ? (
                   <p className="phr-last-updated phr-last-updated-inline">
-                    Last updated{" "}
+                    Report refreshed{" "}
                     <time dateTime={lastUpdated}>{formatDateShort(lastUpdated)}</time>
                   </p>
                 ) : null}
               </div>
               <p>
-                From homes listed as selling to plans worth watching. See where each project stands.
+                Short status cards with source-check dates. Open each project file for the full
+                timeline and primary links.
               </p>
             </div>
             <div className="phr-project-toolbar">
@@ -441,12 +448,37 @@ export function EditorialHome({ data }: { data: HomeData }) {
                 Open the complete development directory
               </Link>
             </div>
+            <p className="phr-intent-links">
+              <Link to="/palatka-new-construction">Palatka new construction</Link>
+              <Link to="/east-palatka-developments">East Palatka developments</Link>
+              <Link to="/putnam-county-development-tracker">Putnam FL case tracker</Link>
+            </p>
             <div id="homepage-project-map" hidden={!showMap}>
               {showMap && <CountyMap projects={projects} />}
             </div>
           </div>
         </section>
       </ProjectFocusProvider>
+      {!!products.length && (
+        <section className="phr-home-essentials">
+          <div className="phr-container">
+            <div className="phr-section-heading">
+              <div>
+                <span className="phr-eyebrow">CLOSING OR MOVING SOON?</span>
+                <h2>
+                  A few things
+                  <br />
+                  for day one.
+                </h2>
+              </div>
+              <Link to="/house" className="phr-text-link">
+                Shop all home essentials
+              </Link>
+            </div>
+            <ProductBlock products={products} heading="Start with these essentials" grid />
+          </div>
+        </section>
+      )}
       {focusProject && (
         <section className="phr-spotlight-section" aria-labelledby="spotlight-title">
           <div className="phr-container phr-spotlight">

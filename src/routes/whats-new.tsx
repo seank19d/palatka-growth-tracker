@@ -9,9 +9,9 @@ export const Route = createFileRoute("/whats-new")({
   loader: () => fetchUpdates(),
   head: () =>
     seo({
-      title: "Palatka housing updates",
+      title: "Palatka & Putnam County FL housing development news",
       description:
-        "Dated notes when Palatka and East Palatka subdivision status changes: Alford Farms permits, county filings, and new construction that is actually selling.",
+        "Verified Palatka and East Palatka housing updates — Alford Farms permits, city agendas, Collection/Nobles builder checks. Out-of-state Putnam noise excluded.",
       path: "/whats-new",
     }),
   component: WhatsNew,
@@ -30,7 +30,7 @@ function WhatsNew() {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Palatka housing updates",
+            name: "Palatka & Putnam County FL housing development news",
             itemListElement: updates.slice(0, 20).map((u, i) => ({
               "@type": "ListItem",
               position: i + 1,
@@ -40,10 +40,13 @@ function WhatsNew() {
         ]}
       />
       <Kicker>Updates</Kicker>
-      <h1 className="mt-3 font-display text-4xl font-semibold">What’s new</h1>
+      <h1 className="mt-3 font-display text-4xl font-semibold">
+        Palatka &amp; Putnam County housing development news
+      </h1>
       <p className="mt-3 text-lg text-muted">
-        Short entries when a status changes, a document lands, or a source item is worth keeping.
-        Older summaries stay on each project page.
+        Short entries when a Florida status changes, a document lands, or a source item is worth
+        keeping. Automatic out-of-state Putnam headlines are quarantined. Older summaries stay on
+        each project page.
       </p>
       <ol className="mt-10">
         {updates.map((u) => (

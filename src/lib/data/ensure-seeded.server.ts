@@ -157,7 +157,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-05T18:00:00.000Z",
+    "2026-12-05T20:30:00.000Z",
   ]);
 
   await sql.query(
@@ -364,7 +364,8 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     }
   }
 
-  // Unpublish auto-watch noise from other Putnam Counties (WV / TN / GA) and duplicate digests.
+  // Quarantine every auto-generated watch page (WV Remington Place, TN Gradeview, etc.).
+  // Human-curated concept/watch rows (east-river-road, gilbert) stay published.
   await sql.query(
     `update projects
      set published = false, updated_at = now()
@@ -372,40 +373,61 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        and (
          slug like 'watch-%'
          or location_label ilike '%auto-detected%'
-       )
-       and (
-         latest_summary ilike '%charleston gazette%'
-         or latest_summary ilike '%herald-dispatch%'
-         or latest_summary ilike '%herald-citizen%'
-         or latest_summary ilike '%theucnow%'
-         or latest_summary ilike '%wsaz%'
-         or latest_summary ilike '%wchs%'
-         or latest_summary ilike '%13wmaz%'
-         or latest_summary ilike '%gradeview%'
-         or latest_summary ilike '%gainesboro%'
-         or latest_summary ilike '%tdot%'
-         or latest_summary ilike '%west virginia%'
-         or latest_summary ilike '%tennessee%'
-         or name ilike '%gradeview%'
-         or name ilike '%prosecuting attorney%'
-         or name ilike '%rock quarry%'
-         or name ilike '%wchs%'
-         or name ilike '%wsaz%'
+         or location_label ilike '%quarantined%'
        )`,
   );
 
-  // Collapse duplicate Gilbert automated digests to the single human watch-list note.
+  // Gilbert is not a verified residential rezoning.
+  await sql.query(
+    `update projects
+     set status = 'concept', confidence = 'watch', updated_at = now()
+     where slug = 'gilbert-road-tract'
+       and (status is distinct from 'concept' or confidence is distinct from 'watch')`,
+  );
+
+  // East River Road: do not present the rumored 189 as a rezoning lot count.
+  await sql.query(
+    `update projects
+     set lots_rezoning = null,
+         status = 'concept',
+         confidence = 'watch',
+         updated_at = now()
+     where slug = 'east-river-road'`,
+  );
+
+  // Interlachen is existing-market context, not a selling community on this tracker.
+  await sql.query(
+    `update projects
+     set status = 'built_out', updated_at = now()
+     where slug = 'interlachen-lakes' and status is distinct from 'built_out'`,
+  );
+
+  // Collapse Gilbert digests + drop wrong-state What's New noise.
   await sql.query(
     `delete from project_updates
      where source_label = 'Automated digest'
-       and project_id in (select id from projects where slug = 'gilbert-road-tract')`,
+       and (
+         project_id in (select id from projects where slug = 'gilbert-road-tract')
+         or body ilike '%charleston gazette%'
+         or body ilike '%herald-dispatch%'
+         or body ilike '%wsaz%'
+         or body ilike '%wchs%'
+         or body ilike '%remington place%'
+         or body ilike '%winfield%'
+         or body ilike '%gradeview%'
+         or body ilike '%gainesboro%'
+         or body ilike '%theucnow%'
+         or body ilike '%west virginia%'
+         or title ilike '%gradeview%'
+         or title ilike '%remington%'
+       )`,
   );
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-05T18:00:00.000Z'
+     set value = '2026-12-05T20:30:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-05T18:00:00.000Z')`,
+       and (value is null or value < '2026-12-05T20:30:00.000Z')`,
   );
 
   await syncSources(sql);

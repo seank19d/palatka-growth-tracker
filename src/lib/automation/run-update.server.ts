@@ -4,6 +4,7 @@ import { ensureSeeded } from "@/lib/data/ensure-seeded.server";
 import { GILBERT_ROAD_LATEST_SUMMARY } from "@/lib/data/voice-card-summaries";
 import { STATUS_RANK, inferStatus } from "@/lib/automation/status-infer";
 import {
+  hasConfirmedFloridaHousingSignal,
   isFloridaHousingPlace,
   isHousingItem,
   isOutOfStatePutnamNoise,
@@ -442,8 +443,8 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
     `;
     for (const c of candidates) {
       if (isOutOfStatePutnamNoise(c.title, c.snippet ?? "")) continue;
-      if (!isHousingItem(c.title, c.snippet ?? "")) continue;
-      if (!isFloridaHousingPlace(c.title, c.snippet ?? "")) continue;
+      // Quarantine: candidates stay unpublished until a human confirms Florida + housing.
+      if (!hasConfirmedFloridaHousingSignal(c.title, c.snippet ?? "")) continue;
       const slugBase = c.title
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
@@ -457,17 +458,45 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
         `insert into projects (
           slug, name, location_label, area, status, units_note, official_links,
           latest_summary, latest_summary_at, confidence, published, featured
-        ) values ($1,$2,$3,$4,'concept',$5,'[]',$6,now(),'watch', true, false)`,
+        ) values ($1,$2,$3,$4,'concept',$5,'[]',$6,now(),'watch', false, false)`,
         [
           slug,
           c.title.slice(0, 80),
-          "Putnam County, FL (auto-detected)",
+          "Putnam County, FL (quarantined — needs review)",
           "Putnam County",
-          "Auto-published from Florida Palatka/Putnam news or county copy. Verify before relying on it.",
-          `Reported in public sources: ${c.title}${c.url ? ` (${c.url})` : ""}. Not yet confirmed against a county case file.`,
+          "Quarantined auto-candidate. Not shown publicly until confirmed as Putnam County, Florida housing.",
+          `Internal candidate only: ${c.title}${c.url ? ` (${c.url})` : ""}. Requires positive Florida jurisdiction confirmation before publishing.`,
         ],
       );
     }
+
+    // Hard quarantine: never leave auto-watch pages public.
+    await sql.query(
+      `update projects
+       set published = false, updated_at = now()
+       where published = true
+         and (slug like 'watch-%' or location_label ilike '%auto-detected%' or location_label ilike '%quarantined%')`,
+    );
+
+    // Drop What's New digests that are clearly other Putnam Counties.
+    await sql.query(
+      `delete from project_updates
+       where source_label = ${AUTO_LABEL}
+         and (
+           body ilike '%charleston gazette%'
+           or body ilike '%herald-dispatch%'
+           or body ilike '%wsaz%'
+           or body ilike '%wchs%'
+           or body ilike '%remington place%'
+           or body ilike '%winfield%'
+           or body ilike '%gradeview%'
+           or body ilike '%gainesboro%'
+           or body ilike '%theucnow%'
+           or body ilike '%west virginia%'
+           or title ilike '%gradeview%'
+           or title ilike '%remington%'
+         )`,
+    );
 
     await sql.query(`update site_settings set value = now()::text where key = 'last_public_update'`);
     let amazonNote = "";

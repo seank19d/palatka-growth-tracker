@@ -1,0 +1,152 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Kicker } from "@/components/brand/kicker";
+import { StatusBadge, ConfidenceBadge } from "@/components/projects/status-badge";
+import { JsonLd } from "@/components/json-ld";
+import { EXISTING_MARKET_SLUGS, PIPELINE_STATUSES } from "@/lib/constants";
+import { fetchProjects } from "@/lib/data/api";
+import { formatDateShort, shortCardBlurb } from "@/lib/format";
+import { breadcrumbJsonLd, seo } from "@/lib/seo";
+
+export const Route = createFileRoute("/putnam-county-development-tracker")({
+  loader: () => fetchProjects(),
+  head: () =>
+    seo({
+      title: "Putnam County FL subdivision approvals, rezoning & permits",
+      description:
+        "Florida-only Putnam County housing tracker: case IDs, ERP permits, rezoning status, and verification dates — auto-news from other Putnam Counties is quarantined.",
+      path: "/putnam-county-development-tracker",
+    }),
+  component: PutnamCountyTrackerPage,
+});
+
+function PutnamCountyTrackerPage() {
+  const projects = Route.useLoaderData();
+  const pipeline = projects.filter(
+    (p) => PIPELINE_STATUSES.includes(p.status) || p.confidence === "watch",
+  );
+  const selling = projects.filter(
+    (p) => p.status === "selling" && !EXISTING_MARKET_SLUGS.has(p.slug),
+  );
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          {
+            name: "Putnam County FL development tracker",
+            path: "/putnam-county-development-tracker",
+          },
+        ])}
+      />
+      <Kicker>Putnam County, Florida</Kicker>
+      <h1 className="mt-2 font-display text-4xl font-semibold">
+        Putnam County FL subdivision approvals, rezoning &amp; permits
+      </h1>
+      <p className="mt-3 text-lg leading-relaxed text-muted">
+        Only projects confirmed as Putnam County, <em>Florida</em> housing appear publicly. Bare
+        “Putnam County” headlines from Tennessee or West Virginia are quarantined. Case numbers and
+        district permit IDs beat marketing names.
+      </p>
+
+      <section className="mt-10" aria-labelledby="pipeline-heading">
+        <h2 id="pipeline-heading" className="font-display text-2xl font-semibold">
+          Pipeline &amp; watch files
+        </h2>
+        <ul className="mt-4 space-y-5">
+          {pipeline.map((p) => (
+            <li key={p.slug} className="border-t border-border pt-5">
+              <div className="flex flex-wrap gap-2">
+                <StatusBadge status={p.status} />
+                <ConfidenceBadge confidence={p.confidence} />
+              </div>
+              <h3 className="mt-2 font-display text-xl font-semibold">
+                <Link
+                  to="/developments/$slug"
+                  params={{ slug: p.slug }}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  {p.name}
+                </Link>
+              </h3>
+              <p className="mt-1 text-sm text-muted">
+                {[p.countyCase, p.sjrwmdFile, p.ordinance].filter(Boolean).join(" · ") || p.area}
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-muted">
+                {shortCardBlurb(p.latestSummary, 240)}
+              </p>
+              {p.latestSummaryAt ? (
+                <p className="mt-1 text-sm text-subtle">
+                  Verified{" "}
+                  <time dateTime={p.latestSummaryAt}>{formatDateShort(p.latestSummaryAt)}</time>
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-12" aria-labelledby="selling-heading">
+        <h2 id="selling-heading" className="font-display text-2xl font-semibold">
+          Builder-listed selling communities
+        </h2>
+        <ul className="mt-4 space-y-5">
+          {selling.map((p) => (
+            <li key={p.slug} className="border-t border-border pt-5">
+              <div className="flex flex-wrap gap-2">
+                <StatusBadge status={p.status} />
+                <ConfidenceBadge confidence={p.confidence} />
+              </div>
+              <h3 className="mt-2 font-display text-xl font-semibold">
+                <Link
+                  to="/developments/$slug"
+                  params={{ slug: p.slug }}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  {p.name}
+                </Link>
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-muted">
+                {shortCardBlurb(p.latestSummary, 240)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="mt-10 text-base text-muted">
+        Primary sources:{" "}
+        <a
+          href="https://www.putnam-fl.gov/departments/development-services/planning-and-zoning/boards-commissions-and-committees/"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Putnam Planning
+        </a>
+        ,{" "}
+        <a
+          href="https://permitting.sjrwmd.com/ep/"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          SJRWMD ePermitting
+        </a>
+        ,{" "}
+        <a
+          href="https://palatkafl.portal.civicclerk.com/"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          City of Palatka agendas
+        </a>
+        . Corrections:{" "}
+        <Link to="/about" className="font-medium text-primary underline-offset-4 hover:underline">
+          about page
+        </Link>
+        .
+      </p>
+    </main>
+  );
+}

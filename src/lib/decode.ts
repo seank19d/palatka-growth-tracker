@@ -1,5 +1,5 @@
 export const ADDRESS_EXAMPLES = [
-  { label: "The Collection", query: "508 N 17th St, Palatka, FL" },
+  { label: "The Collection", query: "2706 Cecille Ave, Palatka, FL" },
   { label: "Downtown Palatka", query: "221 Reid St, Palatka, FL" },
   { label: "Alford Road", query: "Alford Road, East Palatka, FL" },
 ] as const;

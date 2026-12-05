@@ -27,7 +27,7 @@ export const Route = createFileRoute("/decide")({
     seo({
       title: "Buy Palatka new construction now or wait?",
       description:
-        "Six questions: Collection and Nobles Crossing are selling in Palatka; Alford Farms is still a PUD file. Get a plain read — house lists are on /house.",
+        "Six questions: Collection is listed as selling; re-check Nobles inventory; Alford Farms is still a PUD file. Plain read — house lists are on /house.",
       path: "/decide",
     }),
   component: DecidePage,

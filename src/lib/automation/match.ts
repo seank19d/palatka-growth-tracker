@@ -1,19 +1,33 @@
 type Rule = {
   slug: string;
   keys: string[];
-  /** Builder / generic phrases that must also mention Palatka or Putnam. */
+  /** Builder / generic phrases that must also mention Palatka or Putnam County, FL. */
   requirePlace?: boolean;
 };
 
-/** Florida / Palatka place signals. Bare "Putnam" alone is not enough (WV and TN share the name). */
-const FL_PLACE =
-  /\bpalatka\b|east palatka|\bsjrwmd\b|\bflorida\b|\bfl\b|putnam[\s-]?fl|putnam county,\s*fl/;
+/**
+ * Positive Florida / Palatka place signals.
+ * Bare "Putnam County" is never enough — WV and TN share the name.
+ */
+const FL_STRONG =
+  /\bpalatka\b|east palatka|\bsjrwmd\b|putnam[\s-]?fl|putnam county,\s*fl|putnam county(?:\s*,)?\s*florida|\bflorida\b.{0,40}\bputnam\b|\bputnam\b.{0,40}\bflorida\b/;
 
 const OUT_OF_STATE =
-  /\bwest virginia\b|\bw\.?\s*va\.?\b|\bwv\b|\btennessee\b|\btdot\b|\bgainesboro\b|\bcharleston gazette\b|\bwchs\b|\bwsaz\b|\bherald-dispatch\b|\bherald-citizen\b|\btheucnow\b|\b13wmaz\b|\bmacon\b|\bcookeville\b/;
+  /\bwest virginia\b|\bw\.?\s*va\.?\b|\bwv\b|\btennessee\b|\btdot\b|\bgainesboro\b|\bgradeview\b|\bgrade view\b|\bupper cumberland\b|\btheucnow\b|\bcharleston gazette\b|\bwchs\b|\bwsaz\b|\bherald-dispatch\b|\bherald-citizen\b|\bwvgazette\b|\btodayinhuntington\b|\b13wmaz\b|\bmacon\b|\bcookeville\b|\bwinfield\b|\bremington place\b|\bab contracting\b/;
 
 export const MATCHERS: Rule[] = [
-  { slug: "alford-farms", keys: ["alford farms", "alford farm", "pud24-000004", "ordinance 2024-017", "224892-1", "224892-2"] },
+  {
+    slug: "alford-farms",
+    keys: [
+      "alford farms",
+      "alford farm",
+      "pud24-000004",
+      "ordinance 2024-017",
+      "224892-1",
+      "224892-2",
+      "224892-3",
+    ],
+  },
   {
     slug: "collection-at-palatka",
     keys: ["collection at palatka", "the collection at palatka"],
@@ -41,26 +55,35 @@ export const MATCHERS: Rule[] = [
 ];
 
 const HOUSING_SIGNAL =
-  /\b(subdivision|planned unit|\bpud\b|rezoning|new construction|new homes|homebuilder|home builder|mattamy|alford farms|collection at palatka|century complete|nobles crossing|site plan|final plat|model home|single-family|single family|built-to-rent|build to rent|data center|stormwater|sjrwmd|plat recorded|lot sales|amenity center)\b/;
+  /\b(subdivision|planned unit|\bpud\b|rezoning|new construction|new homes|homebuilder|home builder|mattamy|alford farms|collection at palatka|century complete|nobles crossing|site plan|final plat|model home|single-family|single family|built-to-rent|build to rent|data center|stormwater|sjrwmd|plat recorded|lot sales|amenity center|annexation)\b/;
 
 export function isOutOfStatePutnamNoise(title: string, snippet = ""): boolean {
   return OUT_OF_STATE.test(`${title} ${snippet}`.toLowerCase());
 }
 
-/** True when copy is about Florida Palatka / Putnam — not WV or TN Putnam County. */
+/**
+ * True only with positive Florida Palatka / Putnam identification.
+ * Headlines that merely say "Putnam County" (WV Remington Place, TN Gradeview) fail.
+ */
 export function isFloridaHousingPlace(title: string, snippet = ""): boolean {
   const hay = `${title} ${snippet}`.toLowerCase();
   if (OUT_OF_STATE.test(hay)) return false;
   if (/\bpalatka\b|east palatka|\bsjrwmd\b/.test(hay)) return true;
-  if (/\bputnam\b/.test(hay) && (/\bflorida\b|\bfl\b/.test(hay) || /\bpalatka\b/.test(hay))) return true;
-  if (FL_PLACE.test(hay)) return true;
+  if (FL_STRONG.test(hay)) return true;
   return false;
 }
 
-export function isHousingItem(title: string, snippet = ""): boolean {
-  const hay = `${title} ${snippet}`.toLowerCase();
+/** Extra gate before auto-publishing any new project candidate. */
+export function hasConfirmedFloridaHousingSignal(title: string, snippet = ""): boolean {
   if (!isFloridaHousingPlace(title, snippet)) return false;
+  const hay = `${title} ${snippet}`.toLowerCase();
+  // Require a Florida place token plus a housing/land-use token.
   return HOUSING_SIGNAL.test(hay);
+}
+
+export function isHousingItem(title: string, snippet = ""): boolean {
+  if (!isFloridaHousingPlace(title, snippet)) return false;
+  return HOUSING_SIGNAL.test(`${title} ${snippet}`.toLowerCase());
 }
 
 export function matchProject<T extends { slug: string; name: string }>(
@@ -78,7 +101,13 @@ export function matchProject<T extends { slug: string; name: string }>(
   }
   for (const p of projects) {
     const name = p.name.toLowerCase();
-    if (name.length >= 8 && hay.includes(name)) return p;
+    if (name.length >= 8 && hay.includes(name)) {
+      // Don't attach WV/TN Putnam headlines to existing Florida projects via fuzzy name.
+      if (!isFloridaHousingPlace(text) && !/\bpalatka\b|east palatka|\bsjrwmd\b|alford|nobles|collection/.test(hay)) {
+        continue;
+      }
+      return p;
+    }
   }
   return null;
 }

@@ -14,13 +14,16 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AddressRouteImport } from './routes/address'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DecideRouteImport } from './routes/decide'
+import { Route as EastPalatkaDevelopmentsRouteImport } from './routes/east-palatka-developments'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HouseRouteImport } from './routes/house'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MoveRouteImport } from './routes/move'
 import { Route as OfficeRouteImport } from './routes/office'
 import { Route as PackRouteImport } from './routes/pack'
+import { Route as PalatkaNewConstructionRouteImport } from './routes/palatka-new-construction'
 import { Route as PunchRouteImport } from './routes/punch'
+import { Route as PutnamCountyDevelopmentTrackerRouteImport } from './routes/putnam-county-development-tracker'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -65,6 +68,11 @@ const DecideRoute = DecideRouteImport.update({
   path: '/decide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EastPalatkaDevelopmentsRoute = EastPalatkaDevelopmentsRouteImport.update({
+  id: '/east-palatka-developments',
+  path: '/east-palatka-developments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -95,11 +103,22 @@ const PackRoute = PackRouteImport.update({
   path: '/pack',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PalatkaNewConstructionRoute = PalatkaNewConstructionRouteImport.update({
+  id: '/palatka-new-construction',
+  path: '/palatka-new-construction',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PunchRoute = PunchRouteImport.update({
   id: '/punch',
   path: '/punch',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PutnamCountyDevelopmentTrackerRoute =
+  PutnamCountyDevelopmentTrackerRouteImport.update({
+    id: '/putnam-county-development-tracker',
+    path: '/putnam-county-development-tracker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -198,13 +217,16 @@ export interface FileRoutesByFullPath {
   '/address': typeof AddressRoute
   '/admin': typeof AdminRoute
   '/decide': typeof DecideRoute
+  '/east-palatka-developments': typeof EastPalatkaDevelopmentsRoute
   '/faq': typeof FaqRoute
   '/house': typeof HouseRoute
   '/login': typeof LoginRoute
   '/move': typeof MoveRoute
   '/office': typeof OfficeRoute
   '/pack': typeof PackRoute
+  '/palatka-new-construction': typeof PalatkaNewConstructionRoute
   '/punch': typeof PunchRoute
+  '/putnam-county-development-tracker': typeof PutnamCountyDevelopmentTrackerRoute
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -230,13 +252,16 @@ export interface FileRoutesByTo {
   '/address': typeof AddressRoute
   '/admin': typeof AdminRoute
   '/decide': typeof DecideRoute
+  '/east-palatka-developments': typeof EastPalatkaDevelopmentsRoute
   '/faq': typeof FaqRoute
   '/house': typeof HouseRoute
   '/login': typeof LoginRoute
   '/move': typeof MoveRoute
   '/office': typeof OfficeRoute
   '/pack': typeof PackRoute
+  '/palatka-new-construction': typeof PalatkaNewConstructionRoute
   '/punch': typeof PunchRoute
+  '/putnam-county-development-tracker': typeof PutnamCountyDevelopmentTrackerRoute
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -263,13 +288,16 @@ export interface FileRoutesById {
   '/address': typeof AddressRoute
   '/admin': typeof AdminRoute
   '/decide': typeof DecideRoute
+  '/east-palatka-developments': typeof EastPalatkaDevelopmentsRoute
   '/faq': typeof FaqRoute
   '/house': typeof HouseRoute
   '/login': typeof LoginRoute
   '/move': typeof MoveRoute
   '/office': typeof OfficeRoute
   '/pack': typeof PackRoute
+  '/palatka-new-construction': typeof PalatkaNewConstructionRoute
   '/punch': typeof PunchRoute
+  '/putnam-county-development-tracker': typeof PutnamCountyDevelopmentTrackerRoute
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -297,13 +325,16 @@ export interface FileRouteTypes {
     | '/address'
     | '/admin'
     | '/decide'
+    | '/east-palatka-developments'
     | '/faq'
     | '/house'
     | '/login'
     | '/move'
     | '/office'
     | '/pack'
+    | '/palatka-new-construction'
     | '/punch'
+    | '/putnam-county-development-tracker'
     | '/resources'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -329,13 +360,16 @@ export interface FileRouteTypes {
     | '/address'
     | '/admin'
     | '/decide'
+    | '/east-palatka-developments'
     | '/faq'
     | '/house'
     | '/login'
     | '/move'
     | '/office'
     | '/pack'
+    | '/palatka-new-construction'
     | '/punch'
+    | '/putnam-county-development-tracker'
     | '/resources'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -361,13 +395,16 @@ export interface FileRouteTypes {
     | '/address'
     | '/admin'
     | '/decide'
+    | '/east-palatka-developments'
     | '/faq'
     | '/house'
     | '/login'
     | '/move'
     | '/office'
     | '/pack'
+    | '/palatka-new-construction'
     | '/punch'
+    | '/putnam-county-development-tracker'
     | '/resources'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -394,13 +431,16 @@ export interface RootRouteChildren {
   AddressRoute: typeof AddressRoute
   AdminRoute: typeof AdminRoute
   DecideRoute: typeof DecideRoute
+  EastPalatkaDevelopmentsRoute: typeof EastPalatkaDevelopmentsRoute
   FaqRoute: typeof FaqRoute
   HouseRoute: typeof HouseRoute
   LoginRoute: typeof LoginRoute
   MoveRoute: typeof MoveRoute
   OfficeRoute: typeof OfficeRoute
   PackRoute: typeof PackRoute
+  PalatkaNewConstructionRoute: typeof PalatkaNewConstructionRoute
   PunchRoute: typeof PunchRoute
+  PutnamCountyDevelopmentTrackerRoute: typeof PutnamCountyDevelopmentTrackerRoute
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -458,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DecideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/east-palatka-developments': {
+      id: '/east-palatka-developments'
+      path: '/east-palatka-developments'
+      fullPath: '/east-palatka-developments'
+      preLoaderRoute: typeof EastPalatkaDevelopmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -500,11 +547,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/palatka-new-construction': {
+      id: '/palatka-new-construction'
+      path: '/palatka-new-construction'
+      fullPath: '/palatka-new-construction'
+      preLoaderRoute: typeof PalatkaNewConstructionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/punch': {
       id: '/punch'
       path: '/punch'
       fullPath: '/punch'
       preLoaderRoute: typeof PunchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/putnam-county-development-tracker': {
+      id: '/putnam-county-development-tracker'
+      path: '/putnam-county-development-tracker'
+      fullPath: '/putnam-county-development-tracker'
+      preLoaderRoute: typeof PutnamCountyDevelopmentTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -642,13 +703,16 @@ const rootRouteChildren: RootRouteChildren = {
   AddressRoute: AddressRoute,
   AdminRoute: AdminRoute,
   DecideRoute: DecideRoute,
+  EastPalatkaDevelopmentsRoute: EastPalatkaDevelopmentsRoute,
   FaqRoute: FaqRoute,
   HouseRoute: HouseRoute,
   LoginRoute: LoginRoute,
   MoveRoute: MoveRoute,
   OfficeRoute: OfficeRoute,
   PackRoute: PackRoute,
+  PalatkaNewConstructionRoute: PalatkaNewConstructionRoute,
   PunchRoute: PunchRoute,
+  PutnamCountyDevelopmentTrackerRoute: PutnamCountyDevelopmentTrackerRoute,
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

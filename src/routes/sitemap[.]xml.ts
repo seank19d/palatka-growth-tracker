@@ -17,6 +17,14 @@ export const Route = createFileRoute("/sitemap.xml")({
         const paths: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
           { loc: "/", lastmod: fallback, changefreq: "daily", priority: "1.0" },
           { loc: "/developments", lastmod: fallback, changefreq: "daily", priority: "0.9" },
+          { loc: "/palatka-new-construction", lastmod: fallback, changefreq: "weekly", priority: "0.9" },
+          { loc: "/east-palatka-developments", lastmod: fallback, changefreq: "weekly", priority: "0.9" },
+          {
+            loc: "/putnam-county-development-tracker",
+            lastmod: fallback,
+            changefreq: "weekly",
+            priority: "0.9",
+          },
           { loc: "/guide", lastmod: fallback, changefreq: "weekly", priority: "0.8" },
           { loc: "/decide", lastmod: fallback, changefreq: "weekly", priority: "0.9" },
           { loc: "/address", lastmod: fallback, changefreq: "weekly", priority: "0.85" },

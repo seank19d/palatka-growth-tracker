@@ -19,19 +19,19 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "alford-farms",
     latestSummary:
-      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI), and amenity-center permit 224892-2 on September 23, 2026. No plat is recorded and no model home is open. Putnam County approved the Agriculture-to-PUD rezoning on August 13, 2024 (Ordinance 2024-017, case PUD24-000004) for roughly 165 acres on SR 207 / Alford Road in East Palatka — up to 700 homes at rezoning, later 559-lot engineering (Sept 2025), plus about 60,000 sq ft commercial. D.R. Horton, Inc. is named as an agent. The ERP covers a 167.51-acre stormwater system (applicant DR Horton Inc–Jacksonville; owner Charles E. Alford Jr.); recorded ERP notice followed in January 2026. Amenity permit applicant is CRE-JDG Alford Farms Owner, LLC (receiving water Dog Branch). Flood-map note: FIRM 12107C0212C near SR 207 / Cabbage Patch Road — confirm with the Building Division.",
+      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — verified Dec 5, 2026 against the district cover letters. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
     unitsNote:
-      "Rezoning materials described up to 700 single-family homes. September 2025 engineering documents describe a 559-lot layout. The lower number is typical as plans move from entitlement to construction documents — it is not a cancellation.",
+      "Rezoning materials described up to 700 single-family homes. September 2025 engineering documents describe a 559-lot layout. The lower number is typical as plans move from entitlement to construction documents — it is not a cancellation. District ERP acreage is 167.51.",
     status: "permitting",
-    sjrwmdFile: "IND-107-224892-1",
+    sjrwmdFile: "IND-107-224892-1 / 224892-3",
     confidence: "confirmed",
   },
   {
     slug: "collection-at-palatka",
     latestSummary:
-      "Need keys this year: The Collection at Palatka by Century Complete is listed as selling. The builder page (checked December 2026) shows a sales address at 2706 Cecille Ave and move-in-ready inventory that has included Carr Street addresses, with advertised starting prices from about $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (checked Dec 5, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory that has included Carr Street addresses, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
     unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 2026 builder-page check, plan asks started around $214,990–$239,990, with at least one move-in-ready home advertised from about $198,888. Inventory addresses have included Carr Street; the builder sales address is listed as 2706 Cecille Ave. Verify live — prices change.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 5, 2026 builder-page check, plan asks started around $214,990–$239,990, with at least one move-in-ready home advertised from $198,888. Inventory addresses have included Carr Street; the builder directions address is listed as 2706 Cecille Ave. Verify live — prices change.",
     locationLabel: "2706 Cecille Ave / Carr Street area, Palatka",
     lat: 29.6534,
     lng: -81.6459,
@@ -40,14 +40,17 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "gilbert-road-tract",
     latestSummary:
-      "News mentions of a Gilbert Road tract show up beside data-center ordinance coverage. Not a confirmed residential PUD on this site until a county case number lands. Watch list only.",
+      "News mentions of a Gilbert Road tract show up beside data-center ordinance coverage. Not a confirmed residential PUD on this site until a county case number lands. Watch list only — status is concept, not rezoning.",
+    status: "concept",
+    confidence: "watch",
   },
   {
     slug: "nobles-crossing",
     latestSummary:
-      "Nobles Crossing is a Century Complete community on Newcastle Road in Palatka, still listed as selling as of a December 2026 builder-page check. Plans start from about $304,990 (Cabot / Augusta / Reynolds). Inventory has shown Newcastle Road and Fenham Court addresses — some ready, some still building. This is a different product from The Collection at Palatka (Century Complete’s lower advertised band, sales address 2706 Cecille Ave).",
+      "Nobles Crossing (Century Complete) — builder page checked Dec 5, 2026 shows “Sold Out / New Releases Coming Soon” while still advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed; verify on the builder page before planning a closing. Separate from The Collection at Palatka.",
     unitsNote:
-      "Century Complete lists Nobles Crossing as an active Palatka community on Newcastle Road with single-story plans (about 1,684–2,023 sq ft). As of a December 2026 check, plan asks started from about $304,990; third-party listing mirrors showed several move-in-ready homes roughly $302,000–$330,000. Verify on the builder page. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A Dec 5, 2026 builder-page check also showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+    locationLabel: "157 Newcastle Road, Palatka",
   },
   {
     slug: "beverlys-crossing",

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LandPlot, MapPin, Ruler } from "lucide-react";
-import { formatNumber } from "@/lib/format";
+import { formatDateShort, formatNumber, shortCardBlurb } from "@/lib/format";
 import { useProjectFocus } from "@/lib/project-focus";
 import type { Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -55,9 +55,17 @@ export function ProjectCard({ project }: { project: Project }) {
           <MapPin className="size-3.5 shrink-0 text-primary" strokeWidth={1.75} />
           {project.locationLabel}
         </p>
-        <p className="mt-3 line-clamp-4 flex-1 text-base leading-relaxed text-fg">
-          {project.latestSummary}
+        <p className="mt-3 line-clamp-3 flex-1 text-base leading-relaxed text-fg">
+          {shortCardBlurb(project.latestSummary, 200)}
         </p>
+        {project.latestSummaryAt ? (
+          <p className="mt-2 text-xs text-subtle">
+            Source check{" "}
+            <time dateTime={project.latestSummaryAt}>
+              {formatDateShort(project.latestSummaryAt)}
+            </time>
+          </p>
+        ) : null}
         <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-3 text-sm">
           <div>
             <dt className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] text-subtle">
