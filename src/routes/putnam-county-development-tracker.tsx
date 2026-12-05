@@ -6,7 +6,20 @@ import { EXISTING_MARKET_SLUGS, PIPELINE_STATUSES } from "@/lib/constants";
 import { fetchProjects } from "@/lib/data/api";
 import { formatDateShort, shortCardBlurb } from "@/lib/format";
 import { buildFreshnessReport, summarizeFreshness } from "@/lib/data/freshness";
-import { breadcrumbJsonLd, itemListJsonLd, seo } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
+
+const PAGE_FAQS = [
+  {
+    question: "Why do some Putnam County headlines never appear here?",
+    answer:
+      "This tracker publishes only Putnam County, Florida housing files. Headlines that only say “Putnam County” without a Florida place and housing scope — including Tennessee and West Virginia projects — stay quarantined.",
+  },
+  {
+    question: "Has PUD26-000006 been approved by the Board of County Commissioners?",
+    answer:
+      "Not in sources independently confirmed here. Putnam County Planning Commission recommended approval on November 4, 2026. A BOCC ordinance number was not verified on the December 5, 2026 round-three pass.",
+  },
+] as const;
 
 export const Route = createFileRoute("/putnam-county-development-tracker")({
   loader: () => fetchProjects(),
@@ -48,6 +61,7 @@ function PutnamCountyTrackerPage() {
               description: shortCardBlurb(p.latestSummary, 140),
             })),
           ),
+          faqJsonLd([...PAGE_FAQS]),
         ]}
       />
       <Kicker>Putnam County, Florida</Kicker>
@@ -150,6 +164,20 @@ function PutnamCountyTrackerPage() {
         </ul>
       </section>
 
+      <section className="mt-12 border-t border-border pt-8" aria-labelledby="putnam-faq">
+        <h2 id="putnam-faq" className="font-display text-2xl font-semibold">
+          Quick answers
+        </h2>
+        <dl className="mt-4 space-y-5">
+          {PAGE_FAQS.map((f) => (
+            <div key={f.question}>
+              <dt className="font-medium">{f.question}</dt>
+              <dd className="mt-1 text-base leading-relaxed text-muted">{f.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <p className="mt-10 text-base text-muted">
         Primary sources:{" "}
         <a
@@ -177,6 +205,15 @@ function PutnamCountyTrackerPage() {
           rel="noopener noreferrer"
         >
           City of Palatka agendas
+        </a>
+        ,{" "}
+        <a
+          href="https://palatkafl.portal.civicclerk.com/event/1488/files"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Dec 10 CivicClerk packet (incl. Nov 12 minutes)
         </a>
         . Corrections:{" "}
         <Link to="/about" className="font-medium text-primary underline-offset-4 hover:underline">

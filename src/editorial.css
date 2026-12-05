@@ -67,6 +67,11 @@
   outline: 3px solid #7ba540;
   outline-offset: 5px;
 }
+/* Defer offscreen landing / directory rows for paint cost without changing layout. */
+main ul > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 9rem;
+}
 .phr-container {
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;
