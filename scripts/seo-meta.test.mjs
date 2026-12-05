@@ -107,3 +107,45 @@ test("decide meta no longer promises a kit hub", () => {
   assert.doesNotMatch(desc[1], /first-week kit/i);
   assert.match(desc[1], /\/house/);
 });
+
+test("itemListJsonLd helper and landing pages ship structured data + cross-links", () => {
+  const seo = readFileSync(join(root, "src/lib/seo.ts"), "utf8");
+  assert.match(seo, /export function itemListJsonLd/);
+  assert.match(seo, /"@type": "ItemList"/);
+
+  for (const file of [
+    "src/routes/palatka-new-construction.tsx",
+    "src/routes/east-palatka-developments.tsx",
+    "src/routes/putnam-county-development-tracker.tsx",
+  ]) {
+    const src = readFileSync(join(root, file), "utf8");
+    assert.match(src, /itemListJsonLd/);
+    assert.match(src, /breadcrumbJsonLd/);
+  }
+
+  const selling = readFileSync(join(root, "src/routes/palatka-new-construction.tsx"), "utf8");
+  assert.match(selling, /faqJsonLd/);
+  assert.match(selling, /to="\/east-palatka-developments"/);
+  assert.match(selling, /to="\/putnam-county-development-tracker"/);
+
+  const east = readFileSync(join(root, "src/routes/east-palatka-developments.tsx"), "utf8");
+  assert.match(east, /faqJsonLd/);
+  assert.match(east, /to="\/palatka-new-construction"/);
+
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /buildFreshnessReport/);
+  assert.match(putnam, /summarizeFreshness/);
+  assert.match(putnam, /to="\/palatka-new-construction"/);
+});
+
+test("Gilbert Road has a single curated What's New note after seed sync", () => {
+  const seed = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(seed, /Keep a single Gilbert Road What's New note/);
+  assert.match(seed, /gilbert-road-tract/);
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  const gilbertTitles = [...meta.matchAll(/projectSlug:\s*"gilbert-road-tract"[\s\S]*?title:\s*"([^"]+)"/g)];
+  assert.equal(gilbertTitles.length, 1, "seed-meta should carry one Gilbert What's New item");
+});

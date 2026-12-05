@@ -12,6 +12,9 @@ const NAV = [
   { to: "/whats-new", label: "The latest" },
 ] as const;
 const MORE = [
+  { to: "/palatka-new-construction", label: "New construction" },
+  { to: "/east-palatka-developments", label: "East Palatka" },
+  { to: "/putnam-county-development-tracker", label: "Putnam FL tracker" },
   { to: "/address", label: "Check an address" },
   { to: "/faq", label: "Common questions" },
   { to: "/about", label: "Sources & approach" },

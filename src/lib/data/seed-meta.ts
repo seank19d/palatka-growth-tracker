@@ -24,11 +24,11 @@ export const SEED_UPDATES: {
   },
   {
     projectSlug: "gilbert-road-tract",
-    title: "Gilbert Road assemblage is not a housing approval",
-    body: "Large-tract marketing and data-center chatter are not a residential PUD. Status stays Concept until a county application lands.",
+    title: "Gilbert Road: CPA26/REZ26 records request — still not residential selling",
+    body: "A Putnam BOCC informational item on October 28, 2026 referenced a records request for CPA26-000004 and REZ26-000013 covering about 97 acres on or near Gilbert Road in East Palatka, including questions about data-center or industrial use. That is not a residential PUD approval and not homes for sale. This site keeps one Gilbert watch note — older duplicate digests are collapsed.",
     kind: "whats_new",
-    sourceLabel: "Local reporting",
-    createdAt: "2026-05-01T12:00:00.000Z",
+    sourceLabel: "Putnam BOCC informational item / meeting summary",
+    createdAt: "2026-10-28T18:00:00.000Z",
   },
   {
     projectSlug: "collection-at-palatka",
@@ -56,11 +56,11 @@ export const SEED_UPDATES: {
   },
   {
     projectSlug: null,
-    title: "City agenda: 503 E Harris St and 1273 Old Jacksonville Rd",
-    body: "City of Palatka Commission agendas show annexation / future-land-use / R-2 rezoning proposals for 503 E Harris Street (ordinances 2026-32–34) and 1273 Old Jacksonville Road (2026-38–40). Oct 8, 2026 carried first readings; Oct 22 listed second readings (CivicClerk event 1482). Secondary meeting accounts describe conditional annexation action on Harris Street — signed ordinances and final unit counts were not independently confirmed here. Not selling developments.",
+    title: "City Commission: conditional annexation at Harris St & Old Jacksonville Rd",
+    body: "On October 22, 2026 the City of Palatka Commission approved on second reading annexation / future-land-use / R-2 rezoning ordinances for 503 E Harris Street (2026-32–34; eight parcels) and 1273 Old Jacksonville Road (2026-38–40; two parcels), contingent on corrected legal descriptions and signed, sealed surveys certified to the city (CivicClerk event 1482; Citizen Portal meeting summary). Not new-home inventory and not a recorded subdivision plat. Final unit counts and fully executed ordinance packets were not independently opened here.",
     kind: "whats_new",
-    sourceLabel: "City of Palatka CivicClerk agenda / AreaMatter agenda extract",
-    createdAt: "2026-10-22T23:00:00.000Z",
+    sourceLabel: "City of Palatka CivicClerk agenda + Citizen Portal meeting summary",
+    createdAt: "2026-10-22T23:30:00.000Z",
   },
   {
     projectSlug: "b-and-r-east-palatka-pud",
@@ -101,6 +101,14 @@ export const SEED_UPDATES: {
     kind: "whats_new",
     sourceLabel: "Century Complete community page",
     createdAt: "2026-12-05T20:10:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Dec 5 evening recheck: builders unchanged; PUD26 still awaiting BOCC",
+    body: "Round-two public-source pass on Dec 5, 2026: Century Complete still lists The Collection from $198,888 at 2706 Cecille Ave with Carr Street move-in inventory, and Nobles Crossing still shows the sold-out / new-releases banner with plans from about $304,990. No new Alford Farms plat or SJRWMD decision located after the September transfer/amenity permits. PUD26-000006 remains a Planning Commission recommendation without a confirmed BOCC ordinance in sources reviewed here.",
+    kind: "whats_new",
+    sourceLabel: "Builder pages + public-record recheck",
+    createdAt: "2026-12-05T22:00:00.000Z",
   },
 ];
 

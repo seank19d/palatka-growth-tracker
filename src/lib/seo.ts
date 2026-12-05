@@ -95,6 +95,25 @@ export function faqJsonLd(faqs: Array<{ question: string; answer: string }>) {
   };
 }
 
+export function itemListJsonLd(
+  name: string,
+  items: Array<{ name: string; path: string; description?: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+      ...(item.description ? { description: item.description } : {}),
+    })),
+  };
+}
+
 export const ORG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "NewsMediaOrganization",

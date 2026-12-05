@@ -40,9 +40,10 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "gilbert-road-tract",
     latestSummary:
-      "News mentions of a Gilbert Road tract show up beside data-center ordinance coverage. Not a confirmed residential PUD on this site until a county case number lands. Watch list only — status is concept, not rezoning.",
+      "Gilbert Road remains a watch item, not a residential sales community. An Oct 28, 2026 Putnam BOCC informational item referenced records requests for CPA26-000004 and REZ26-000013 (~97 acres on or near Gilbert Road in East Palatka) in connection with data-center / industrial questions — not a confirmed residential PUD or home-sale opening. Status stays concept until a Florida residential case and housing scope are independently confirmed.",
     status: "concept",
     confidence: "watch",
+    countyCase: "CPA26-000004 / REZ26-000013 (reported)",
   },
   {
     slug: "nobles-crossing",
