@@ -126,6 +126,15 @@ export const SEED_UPDATES: {
     sourceLabel: "Century Complete pages + CivicClerk / Putnam planning notices",
     createdAt: "2026-12-05T23:45:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Round-four Dec 5 late pass: no new signed packets; Dec 22 BOCC still ahead",
+    body: "Round-four public-source pass late Dec 5, 2026: no independently opened mayor-signed ordinance packets for 503 E Harris St / 1273 Old Jacksonville Rd beyond the Nov 12 survey/signature-path update already logged. City Dec 10 CivicClerk agenda is posted but that meeting had not yet occurred at check time. Putnam’s next regular BOCC remains listed for Dec 22 — still no confirmed BOCC ordinance for PUD26-000006. Century Complete Collection still from $198,888 (1408 Carr St move-in); Nobles still Sold Out / New Releases Coming Soon from about $304,990. No newer Alford Farms SJRWMD decision or recorded plat after 224892-2 / 224892-3.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete pages + CivicClerk Dec 10 agenda + Putnam BOCC calendar",
+    createdAt: "2026-12-05T23:55:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

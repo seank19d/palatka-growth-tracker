@@ -325,7 +325,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       [
         row.slug,
         row.latestSummary,
-        "2026-12-05T23:45:00.000Z",
+        "2026-12-05T23:55:00.000Z",
         row.unitsNote ?? null,
         row.locationLabel ?? null,
         row.status ?? null,
@@ -439,6 +439,21 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
          where project_id in (select id from projects where slug = 'gilbert-road-tract')
        )`,
   );
+  // Also collapse the old bot title that used to stack on the homepage.
+  await sql.query(`
+    delete from project_updates
+    where id in (
+      select id from (
+        select u.id,
+               row_number() over (order by u.created_at desc) as rn
+        from project_updates u
+        join projects p on p.id = u.project_id
+        where p.slug = 'gilbert-road-tract'
+          and u.title = 'Update: Gilbert Road large tract'
+      ) ranked
+      where rn > 1
+    )
+  `);
 
   // Retire the agenda-only city note once the conditional-approval note exists.
   await sql.query(
@@ -452,9 +467,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-05T23:45:00.000Z'
+     set value = '2026-12-05T23:55:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-05T23:45:00.000Z')`,
+       and (value is null or value < '2026-12-05T23:55:00.000Z')`,
   );
 
   await syncSources(sql);

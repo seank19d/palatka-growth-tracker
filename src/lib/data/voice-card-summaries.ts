@@ -84,5 +84,11 @@ export const VOICE_CARD_SUMMARIES: {
   },
 ];
 
-export const GILBERT_ROAD_LATEST_SUMMARY =
-  VOICE_CARD_SUMMARIES.find((r) => r.slug === "gilbert-road-tract")!.latestSummary;
+/** Fast lookup so automation digests cannot overwrite curated project cards. */
+export const VOICE_CARD_BY_SLUG = new Map(
+  VOICE_CARD_SUMMARIES.map((row) => [row.slug, row.latestSummary] as const),
+);
+
+export const GILBERT_ROAD_LATEST_SUMMARY = VOICE_CARD_BY_SLUG.get("gilbert-road-tract")!;
+
+export const ALFORD_FARMS_LATEST_SUMMARY = VOICE_CARD_BY_SLUG.get("alford-farms")!;
