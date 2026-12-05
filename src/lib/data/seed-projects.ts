@@ -83,7 +83,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     ],
     latestSummary:
       "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — verified Dec 5, 2026 against the district cover letters. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
-    latestSummaryAt: "2026-12-05T20:00:00.000Z",
+    latestSummaryAt: "2026-12-05T22:00:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,
@@ -177,7 +177,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     ],
     latestSummary:
       "The Collection at Palatka by Century Complete is listed as selling. The builder page (checked Dec 5, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory that has included Carr Street addresses, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-05T20:05:00.000Z",
+    latestSummaryAt: "2026-12-05T22:00:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -228,7 +228,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     ],
     latestSummary:
       "Nobles Crossing (Century Complete) — builder page checked Dec 5, 2026 shows “Sold Out / New Releases Coming Soon” while still advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed; verify on the builder page before planning a closing. Separate from The Collection at Palatka.",
-    latestSummaryAt: "2026-12-05T20:00:00.000Z",
+    latestSummaryAt: "2026-12-05T22:00:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,

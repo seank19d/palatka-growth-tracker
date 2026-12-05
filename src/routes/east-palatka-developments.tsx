@@ -4,7 +4,20 @@ import { StatusBadge, ConfidenceBadge } from "@/components/projects/status-badge
 import { JsonLd } from "@/components/json-ld";
 import { fetchProjects } from "@/lib/data/api";
 import { formatDateShort, formatNumber, shortCardBlurb } from "@/lib/format";
-import { breadcrumbJsonLd, seo } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
+
+const PAGE_FAQS = [
+  {
+    question: "Is anything in East Palatka selling new homes yet?",
+    answer:
+      "The large named pipeline files on this page (Alford Farms, reported PUD26-000006, East River Road watch) are not listed as selling here. For builder-listed inventory, see Palatka new construction in the city.",
+  },
+  {
+    question: "What is the difference between Alford Farms and PUD26-000006?",
+    answer:
+      "Alford Farms is PUD24-000004 on SR 207 / Alford Road with an issued SJRWMD ERP. PUD26-000006 is a separate B & R / D.R. Horton East Palatka recommendation for up to 160 homes — BOCC final action was not independently confirmed here.",
+  },
+] as const;
 
 export const Route = createFileRoute("/east-palatka-developments")({
   loader: () => fetchProjects(),
@@ -24,10 +37,21 @@ function EastPalatkaDevelopmentsPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "East Palatka developments", path: "/east-palatka-developments" },
-        ])}
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "East Palatka developments", path: "/east-palatka-developments" },
+          ]),
+          itemListJsonLd(
+            "East Palatka subdivisions and planned housing",
+            east.map((p) => ({
+              name: p.name,
+              path: `/developments/${p.slug}`,
+              description: shortCardBlurb(p.latestSummary, 160),
+            })),
+          ),
+          faqJsonLd([...PAGE_FAQS]),
+        ]}
       />
       <Kicker>East Palatka</Kicker>
       <h1 className="mt-2 font-display text-4xl font-semibold">
@@ -36,6 +60,25 @@ function EastPalatkaDevelopmentsPage() {
       <p className="mt-3 text-lg leading-relaxed text-muted">
         Entitled and reported files on the St. Augustine side of the river. A PUD case or SJRWMD
         permit is not a recorded plat and not a sales opening.
+      </p>
+      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <Link
+          to="/developments/$slug"
+          params={{ slug: "alford-farms" }}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Alford Farms file
+        </Link>
+        <Link
+          to="/developments/$slug"
+          params={{ slug: "b-and-r-east-palatka-pud" }}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          PUD26-000006 file
+        </Link>
+        <Link to="/whats-new" className="font-medium text-primary underline-offset-4 hover:underline">
+          Latest updates
+        </Link>
       </p>
       <ul className="mt-8 space-y-6">
         {east.map((p) => (
@@ -68,9 +111,34 @@ function EastPalatkaDevelopmentsPage() {
                 <time dateTime={p.latestSummaryAt}>{formatDateShort(p.latestSummaryAt)}</time>
               </p>
             ) : null}
+            {p.officialLinks?.[0]?.url ? (
+              <p className="mt-2 text-sm">
+                <a
+                  href={p.officialLinks[0].url}
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {p.officialLinks[0].label || "Primary source"}
+                </a>
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
+      <section className="mt-12 border-t border-border pt-8" aria-labelledby="east-faq">
+        <h2 id="east-faq" className="font-display text-2xl font-semibold">
+          Quick answers
+        </h2>
+        <dl className="mt-4 space-y-5">
+          {PAGE_FAQS.map((f) => (
+            <div key={f.question}>
+              <dt className="font-medium">{f.question}</dt>
+              <dd className="mt-1 text-base leading-relaxed text-muted">{f.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <p className="mt-10 text-base text-muted">
         Want builder-listed inventory in Palatka city? See{" "}
         <Link

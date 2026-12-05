@@ -6,6 +6,7 @@ const LINKS = [
   { to: "/developments", label: "Developments" },
   { to: "/palatka-new-construction", label: "New construction" },
   { to: "/east-palatka-developments", label: "East Palatka" },
+  { to: "/putnam-county-development-tracker", label: "Putnam FL tracker" },
   { to: "/decide", label: "Now or wait" },
   { to: "/address", label: "Check an address" },
   { to: "/house", label: "Shop essentials" },

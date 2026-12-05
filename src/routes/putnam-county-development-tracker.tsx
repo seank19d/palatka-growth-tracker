@@ -5,7 +5,8 @@ import { JsonLd } from "@/components/json-ld";
 import { EXISTING_MARKET_SLUGS, PIPELINE_STATUSES } from "@/lib/constants";
 import { fetchProjects } from "@/lib/data/api";
 import { formatDateShort, shortCardBlurb } from "@/lib/format";
-import { breadcrumbJsonLd, seo } from "@/lib/seo";
+import { buildFreshnessReport, summarizeFreshness } from "@/lib/data/freshness";
+import { breadcrumbJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/putnam-county-development-tracker")({
   loader: () => fetchProjects(),
@@ -27,16 +28,27 @@ function PutnamCountyTrackerPage() {
   const selling = projects.filter(
     (p) => p.status === "selling" && !EXISTING_MARKET_SLUGS.has(p.slug),
   );
+  const freshness = summarizeFreshness(buildFreshnessReport(projects));
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          {
-            name: "Putnam County FL development tracker",
-            path: "/putnam-county-development-tracker",
-          },
-        ])}
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            {
+              name: "Putnam County FL development tracker",
+              path: "/putnam-county-development-tracker",
+            },
+          ]),
+          itemListJsonLd(
+            "Putnam County FL development files",
+            [...pipeline, ...selling].map((p) => ({
+              name: p.name,
+              path: `/developments/${p.slug}`,
+              description: shortCardBlurb(p.latestSummary, 140),
+            })),
+          ),
+        ]}
       />
       <Kicker>Putnam County, Florida</Kicker>
       <h1 className="mt-2 font-display text-4xl font-semibold">
@@ -46,6 +58,31 @@ function PutnamCountyTrackerPage() {
         Only projects confirmed as Putnam County, <em>Florida</em> housing appear publicly. Bare
         “Putnam County” headlines from Tennessee or West Virginia are quarantined. Case numbers and
         district permit IDs beat marketing names.
+      </p>
+      <p className="mt-3 text-sm text-subtle" role="status">
+        Data freshness: {freshness.fresh} fresh · {freshness.aging} aging · {freshness.stale} stale
+        {freshness.unknown ? ` · ${freshness.unknown} unchecked` : ""}
+        {freshness.staleSlugs.length
+          ? ` (review: ${freshness.staleSlugs.slice(0, 4).join(", ")})`
+          : ""}
+        .
+      </p>
+      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <Link
+          to="/palatka-new-construction"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Selling now
+        </Link>
+        <Link
+          to="/east-palatka-developments"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          East Palatka pipeline
+        </Link>
+        <Link to="/whats-new" className="font-medium text-primary underline-offset-4 hover:underline">
+          News &amp; corrections
+        </Link>
       </p>
 
       <section className="mt-10" aria-labelledby="pipeline-heading">

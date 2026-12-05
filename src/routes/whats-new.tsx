@@ -63,15 +63,20 @@ function WhatsNew() {
             <div>
               <h2 className="font-display text-2xl font-semibold">{u.title}</h2>
               <p className="mt-2 text-lg leading-relaxed text-fg">{u.body}</p>
-              {u.projectSlug ? (
-                <Link
-                  to="/developments/$slug"
-                  params={{ slug: u.projectSlug }}
-                  className="mt-3 inline-flex text-sm text-primary"
-                >
-                  Open project record
-                </Link>
-              ) : null}
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                {u.sourceLabel ? (
+                  <span className="text-subtle">Source: {u.sourceLabel}</span>
+                ) : null}
+                {u.projectSlug ? (
+                  <Link
+                    to="/developments/$slug"
+                    params={{ slug: u.projectSlug }}
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
+                    Open project record
+                  </Link>
+                ) : null}
+              </div>
             </div>
           </li>
         ))}

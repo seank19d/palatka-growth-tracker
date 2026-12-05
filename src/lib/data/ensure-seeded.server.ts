@@ -157,7 +157,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-05T20:30:00.000Z",
+    "2026-12-05T22:00:00.000Z",
   ]);
 
   await sql.query(
@@ -423,11 +423,31 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        )`,
   );
 
+  // Keep a single Gilbert Road What's New note (drop older duplicates).
+  await sql.query(
+    `delete from project_updates
+     where project_id in (select id from projects where slug = 'gilbert-road-tract')
+       and id not in (
+         select max(id) from project_updates
+         where project_id in (select id from projects where slug = 'gilbert-road-tract')
+       )`,
+  );
+
+  // Retire the agenda-only city note once the conditional-approval note exists.
+  await sql.query(
+    `delete from project_updates
+     where title = 'City agenda: 503 E Harris St and 1273 Old Jacksonville Rd'
+       and exists (
+         select 1 from project_updates
+         where title = 'City Commission: conditional annexation at Harris St & Old Jacksonville Rd'
+       )`,
+  );
+
   await sql.query(
     `update site_settings
-     set value = '2026-12-05T20:30:00.000Z'
+     set value = '2026-12-05T22:00:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-05T20:30:00.000Z')`,
+       and (value is null or value < '2026-12-05T22:00:00.000Z')`,
   );
 
   await syncSources(sql);

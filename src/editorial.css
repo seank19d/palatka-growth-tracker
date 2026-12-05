@@ -59,11 +59,11 @@
   stroke-linejoin: round;
   flex-shrink: 0;
 }
-:where(.phr-home, .phr-header, .phr-footer, .phr-detail) button:focus-visible,
-:where(.phr-home, .phr-header, .phr-footer, .phr-detail) a:focus-visible,
-:where(.phr-home, .phr-header, .phr-footer, .phr-detail) input:focus-visible,
-:where(.phr-home, .phr-header, .phr-footer, .phr-detail) summary:focus-visible,
-:where(.phr-home, .phr-header, .phr-footer, .phr-detail) [tabindex]:focus-visible {
+:where(.phr-home, .phr-header, .phr-footer, .phr-detail, main) button:focus-visible,
+:where(.phr-home, .phr-header, .phr-footer, .phr-detail, main) a:focus-visible,
+:where(.phr-home, .phr-header, .phr-footer, .phr-detail, main) input:focus-visible,
+:where(.phr-home, .phr-header, .phr-footer, .phr-detail, main) summary:focus-visible,
+:where(.phr-home, .phr-header, .phr-footer, .phr-detail, main) [tabindex]:focus-visible {
   outline: 3px solid #7ba540;
   outline-offset: 5px;
 }
@@ -167,7 +167,16 @@
   display: grid;
   grid-template-columns: 1.02fr 1fr;
   background: var(--phr-deep);
-  min-height: 600px;
+  min-height: min(560px, 88svh);
+}
+@media (prefers-reduced-motion: reduce) {
+  .phr-home *,
+  .phr-home *::before,
+  .phr-home *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 .phr-hero-copy {
   padding: 74px 44px 45px max(48px, calc((100vw - 1280px) / 2));
