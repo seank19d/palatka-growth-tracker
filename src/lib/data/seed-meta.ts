@@ -110,6 +110,22 @@ export const SEED_UPDATES: {
     sourceLabel: "Builder pages + public-record recheck",
     createdAt: "2026-12-05T22:00:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Nov 12 City update: Harris / Old Jacksonville surveys headed for signature",
+    body: "November 12, 2026 City Commission minutes (included in the Dec 10 CivicClerk packet for approval — https://palatkafl.portal.civicclerk.com/event/1488/files) record an annexation update: staff and outside counsel reported that surveys for the 503 E Harris Street and 1273 Old Jacksonville Road files had been received and reviewed, substantive work was complete, and minor ordinance edits were being coordinated with the Clerk, with documents expected ready for the mayor’s signature the following day. No separate motion was recorded on that update. This does not by itself confirm recorded plats or new-home inventory; fully executed ordinance packets were not independently opened here.",
+    kind: "whats_new",
+    sourceLabel: "City of Palatka Nov 12, 2026 minutes (CivicClerk Dec 10 packet)",
+    createdAt: "2026-11-12T23:30:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Round-three Dec 5 pass: Collection/Nobles steady; PUD26 still no BOCC ordinance",
+    body: "Round-three public-source pass on Dec 5, 2026: Century Complete Collection still advertises from $198,888 at 2706 Cecille Ave with 1408 Carr St move-in inventory; Nobles Crossing still shows Sold Out / New Releases Coming Soon with plans from about $304,990. No newer Alford Farms SJRWMD decision or recorded plat found after 224892-2 / 224892-3. PUD26-000006 remains a Nov 4 Planning Commission recommendation — no independently confirmed BOCC ordinance in sources reviewed (regular BOCC listed Dec 22). Separately, a Dec 9 Planning Commission notice lists CPA26-000006 / CPA26-000007 / PUD26-000003 — different case numbers from PUD26-000006; scope not verified here.",
+    kind: "whats_new",
+    sourceLabel: "Century Complete pages + CivicClerk / Putnam planning notices",
+    createdAt: "2026-12-05T23:45:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

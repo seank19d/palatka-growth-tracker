@@ -325,7 +325,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       [
         row.slug,
         row.latestSummary,
-        "2026-12-05T18:00:00.000Z",
+        "2026-12-05T23:45:00.000Z",
         row.unitsNote ?? null,
         row.locationLabel ?? null,
         row.status ?? null,
@@ -385,14 +385,21 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        and (status is distinct from 'concept' or confidence is distinct from 'watch')`,
   );
 
-  // East River Road: do not present the rumored 189 as a rezoning lot count.
+  // East River Road: rumored ~189 is not a confirmed lot count — clear both fields.
   await sql.query(
     `update projects
-     set lots_rezoning = null,
+     set lots_current = null,
+         lots_rezoning = null,
          status = 'concept',
          confidence = 'watch',
          updated_at = now()
-     where slug = 'east-river-road'`,
+     where slug = 'east-river-road'
+       and (
+         lots_current is not null
+         or lots_rezoning is not null
+         or status is distinct from 'concept'
+         or confidence is distinct from 'watch'
+       )`,
   );
 
   // Interlachen is existing-market context, not a selling community on this tracker.
@@ -445,9 +452,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-05T22:00:00.000Z'
+     set value = '2026-12-05T23:45:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-05T22:00:00.000Z')`,
+       and (value is null or value < '2026-12-05T23:45:00.000Z')`,
   );
 
   await syncSources(sql);

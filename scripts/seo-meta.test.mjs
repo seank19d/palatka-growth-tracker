@@ -138,6 +138,7 @@ test("itemListJsonLd helper and landing pages ship structured data + cross-links
   );
   assert.match(putnam, /buildFreshnessReport/);
   assert.match(putnam, /summarizeFreshness/);
+  assert.match(putnam, /faqJsonLd/);
   assert.match(putnam, /to="\/palatka-new-construction"/);
 });
 
@@ -148,4 +149,20 @@ test("Gilbert Road has a single curated What's New note after seed sync", () => 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   const gilbertTitles = [...meta.matchAll(/projectSlug:\s*"gilbert-road-tract"[\s\S]*?title:\s*"([^"]+)"/g)];
   assert.equal(gilbertTitles.length, 1, "seed-meta should carry one Gilbert What's New item");
+});
+
+test("East River Road seed sync clears rumored lot counts", () => {
+  const seed = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(seed, /east-river-road/);
+  assert.match(seed, /lots_current = null/);
+  assert.match(seed, /lots_rezoning = null/);
+  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
+  assert.match(voice, /slug: "east-river-road"/);
+});
+
+test("about page documents freshness grades and Florida-only gate", () => {
+  const about = readFileSync(join(root, "src/routes/about.tsx"), "utf8");
+  assert.match(about, /FRESHNESS_STALE_DAYS/);
+  assert.match(about, /quarantined/);
+  assert.match(about, /putnam-county-development-tracker/);
 });

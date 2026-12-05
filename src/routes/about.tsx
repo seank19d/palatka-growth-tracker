@@ -3,6 +3,7 @@ import { Kicker } from "@/components/brand/kicker";
 import { TipForm } from "@/components/leads/tip-form";
 import { FileAlertForm } from "@/components/leads/file-alert-form";
 import { DISCLOSURE } from "@/lib/constants";
+import { FRESHNESS_STALE_DAYS } from "@/lib/data/freshness";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/about")({
     seo({
       title: "About & sources",
       description:
-        "How Palatka Homes Report is compiled from Putnam County, SJRWMD, and public news. Independent of the county, builders, and brokerages.",
+        "How Palatka Homes Report is compiled from Putnam County FL, SJRWMD, and public news — Florida-only housing files, freshness grades, and primary-source links.",
       path: "/about",
     }),
   component: AboutPage,
@@ -55,7 +56,34 @@ function AboutPage() {
         <p>
           Sources are checked on a schedule: county pages, water-management notices, and local news.
           New items are matched to projects by name and case number. If a source is down, the last
-          good file stays up.
+          good file stays up. Only Putnam County, <em>Florida</em> housing signals are published —
+          bare “Putnam County” headlines from other states stay quarantined until a Florida place and
+          housing scope are confirmed.
+        </p>
+        <p>
+          Each published project carries a source-check date. We grade freshness as fresh (≤14 days),
+          aging (≤{FRESHNESS_STALE_DAYS} days), or stale (&gt;{FRESHNESS_STALE_DAYS} days). The{" "}
+          <Link
+            to="/putnam-county-development-tracker"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Putnam FL development tracker
+          </Link>{" "}
+          shows a live freshness summary. Related landings:{" "}
+          <Link
+            to="/palatka-new-construction"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            new construction
+          </Link>
+          ,{" "}
+          <Link
+            to="/east-palatka-developments"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            East Palatka
+          </Link>
+          .
         </p>
         <h2 className="pt-4 font-display text-2xl font-semibold">Corrections and tips</h2>
         <p>
