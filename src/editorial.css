@@ -427,6 +427,17 @@
 .phr-snapshot-note b {
   font-weight: 600;
 }
+.phr-last-updated {
+  margin: 0;
+  font-family: var(--phr-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--phr-muted, #6b645c);
+}
+.phr-snapshot-note .phr-last-updated {
+  margin-top: 0.35rem;
+}
 .phr-section {
   padding: 88px 0;
 }

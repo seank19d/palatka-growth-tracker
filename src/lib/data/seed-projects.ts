@@ -82,8 +82,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
     ],
     latestSummary:
-      "Alford Farms is not a sales opening. Putnam County approved an Agriculture-to-PUD rezoning on August 13, 2024 (Ordinance 2024-017, case PUD24-000004) for roughly 165 acres along SR 207 and Alford Road in East Palatka. Rezoning materials described up to 700 single-family homes plus about 60,000 square feet of commercial space, an amenity center, and a park. Later engineering (September 2025) shows a 559-lot layout. D.R. Horton, Inc. is named as an agent in the county file. St. Johns River Water Management District issued environmental resource permit IND-107-224892-1 on November 25, 2025 (applicant DR Horton Inc–Jacksonville; owner Charles E. Alford Jr.), with recorded ERP notice and confirmation in January 2026. That closes the open RAI on this file. No subdivision plat is recorded yet. Putnam County has noticed a proposed flood map revision for FIRM panel 12107C0212C near SR 207 / Cabbage Patch Road — base flood elevations and Special Flood Hazard Area boundaries may change. Review that with the Building Division and check the exact lot on the official map. No model home open.",
-    latestSummaryAt: "2026-09-14T21:00:00.000Z",
+      "Alford Farms is not a sales opening. Putnam County approved an Agriculture-to-PUD rezoning on August 13, 2024 (Ordinance 2024-017, case PUD24-000004) for roughly 165 acres along SR 207 and Alford Road in East Palatka. Rezoning materials described up to 700 single-family homes plus about 60,000 square feet of commercial space, an amenity center, and a park. Later engineering (September 2025) shows a 559-lot layout. D.R. Horton, Inc. is named as an agent in the county file. St. Johns River Water Management District issued environmental resource permit IND-107-224892-1 on November 25, 2025 (applicant DR Horton Inc–Jacksonville; owner Charles E. Alford Jr.), authorizing a stormwater system for a 167.51-acre project — that closed the February 2025 RAI on this file. A recorded ERP notice followed in January 2026. On September 23, 2026 the District issued related permit 224892-2 for a 2.25-acre Alford Farms Amenity Center surface-water system (applicant CRE-JDG Alford Farms Owner, LLC; receiving water Dog Branch). No subdivision plat is recorded yet and no model home is open. Putnam County has noticed a proposed flood map revision for FIRM panel 12107C0212C near SR 207 / Cabbage Patch Road — confirm with the Building Division.",
+    latestSummaryAt: "2026-12-05T18:00:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,
@@ -103,9 +103,16 @@ export const SEED_PROJECTS: SeedProject[] = [
         sourceUrl: "https://permitting.sjrwmd.com/ep/",
       },
       {
+        occurredOn: "2025-02-20",
+        title: "SJRWMD request for additional information",
+        body: "District issued an RAI on the Alford Farms ERP application. That review later closed when the District issued IND-107-224892-1.",
+        sourceLabel: "SJRWMD correspondence",
+        sourceUrl: "https://permitting.sjrwmd.com/ep/#/prmtInfo?offclId=224892&seqNo=1",
+      },
+      {
         occurredOn: "2025-11-25",
         title: "SJRWMD ERP issued",
-        body: "St. Johns River Water Management District issued environmental resource permit IND-107-224892-1 for Alford Farms. Applicant DR Horton Inc–Jacksonville; owner Charles E. Alford Jr. This is not a recorded plat or a sales opening.",
+        body: "St. Johns River Water Management District issued environmental resource permit IND-107-224892-1 for Alford Farms, authorizing construction and operation of a stormwater management system for a 167.51-acre project. Applicant DR Horton Inc–Jacksonville; owner Charles E. Alford Jr. This is not a recorded plat or a sales opening.",
         sourceLabel: "SJRWMD IND-107-224892-1 cover letter",
         sourceUrl:
           "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8693914",
@@ -125,21 +132,28 @@ export const SEED_PROJECTS: SeedProject[] = [
         sourceLabel: "Putnam County Building Division / public hearing notice",
         sourceUrl: "https://www.putnam-fl.gov/",
       },
+      {
+        occurredOn: "2026-09-23",
+        title: "Amenity-center ERP issued (224892-2)",
+        body: "SJRWMD issued permit 224892-2 authorizing a surface water management system on 2.25 acres for the Alford Farms Amenity Center (applicant CRE-JDG Alford Farms Owner, LLC; receiving water Dog Branch). Newspaper notice of the District decision ran about October 10, 2026. Still not a recorded plat or home sales.",
+        sourceLabel: "SJRWMD notice of agency action / NoticeRegistry",
+        sourceUrl: "https://www.noticeregistry.com/florida/notice/public-hearing-palatka-11709591",
+      },
     ],
   },
   {
     slug: "collection-at-palatka",
     name: "The Collection at Palatka",
-    locationLabel: "508 N. 17th Street, Palatka",
+    locationLabel: "2706 Cecille Ave / Carr Street area, Palatka",
     area: "Palatka",
-    lat: 29.6509,
-    lng: -81.6408,
+    lat: 29.6534,
+    lng: -81.6459,
     status: "selling",
     acres: null,
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists three floor plans (about 1,150–1,680 sq ft) and advertised starting prices in the low-to-mid $200,000s in 2026, with some quick move-in homes. This is a small in-town community, not an East Palatka PUD.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 2026 builder-page check, plan asks started around $214,990–$239,990, with at least one move-in-ready home advertised from about $198,888. Inventory addresses have included Carr Street; the builder sales address is listed as 2706 Cecille Ave. Verify live — prices change.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -154,8 +168,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Need keys this year: The Collection at 508 N. 17th Street. Century Complete lists three plans, advertised from about $200,000 in 2026 — some ready sooner. Small in-town community. Prices move on the builder site. Alford Farms on SR 207 is still a Putnam file.",
-    latestSummaryAt: "2026-08-19T12:00:00.000Z",
+      "Need keys this year: The Collection at Palatka by Century Complete is listed as selling. The builder page (checked December 2026) shows a sales address at 2706 Cecille Ave and move-in-ready inventory that has included Carr Street addresses, with advertised starting prices from about $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+    latestSummaryAt: "2026-12-05T18:00:00.000Z",
     confidence: "reported",
     published: true,
     featured: false,
@@ -165,6 +179,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         title: "Builder lists the community as selling",
         body: "Century Complete published The Collection at Palatka as an active Palatka community with floor plans and starting prices.",
         sourceLabel: "Century Complete",
+        sourceUrl:
+          "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+      },
+      {
+        occurredOn: "2026-12-05",
+        title: "Builder page re-check",
+        body: "Century Complete still lists The Collection as selling, with sales address 2706 Cecille Ave, three one-story plans, and advertised pricing from about $198,888 on a move-in-ready Briscoe (Carr Street inventory noted on the builder page).",
+        sourceLabel: "Century Complete community page",
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
       },
@@ -182,7 +204,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists Nobles Crossing as an active Palatka community on Newcastle Road with single-story plans. Inventory and advertised prices change — verify on the builder page. Separate from The Collection at Palatka (508 N. 17th Street).",
+      "Century Complete lists Nobles Crossing as an active Palatka community on Newcastle Road with single-story plans (about 1,684–2,023 sq ft). As of a December 2026 check, plan asks started from about $304,990; third-party listing mirrors showed several move-in-ready homes roughly $302,000–$330,000. Verify on the builder page. Separate from The Collection at Palatka.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -197,8 +219,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing is a Century Complete community on Newcastle Road in Palatka. Builder shows inventory on Newcastle Road and Fenham Court — some ready, some still building. Advertised asks have been low-to-mid $300s; verify live. This is a different product from The Collection at Palatka (508 N. 17th Street, also Century Complete, advertised from the low $200,000s).",
-    latestSummaryAt: "2026-09-07T12:00:00.000Z",
+      "Nobles Crossing is a Century Complete community on Newcastle Road in Palatka, still listed as selling as of a December 2026 builder-page check. Plans start from about $304,990 (Cabot / Augusta / Reynolds). Inventory has shown Newcastle Road and Fenham Court addresses — some ready, some still building. This is a different product from The Collection at Palatka (Century Complete’s lower advertised band, sales address 2706 Cecille Ave).",
+    latestSummaryAt: "2026-12-05T18:00:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -208,6 +230,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         title: "Builder lists community as selling",
         body: "Century Complete publishes Nobles Crossing as an active Palatka community with floor plans and homesites on Newcastle Road.",
         sourceLabel: "Century Complete",
+        sourceUrl:
+          "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/nobles-crossing/",
+      },
+      {
+        occurredOn: "2026-12-05",
+        title: "Builder page re-check",
+        body: "Century Complete still lists Nobles Crossing as selling on Newcastle Road, with three single-story plans advertised from about $304,990.",
+        sourceLabel: "Century Complete community page",
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/nobles-crossing/",
       },
@@ -318,6 +348,58 @@ export const SEED_PROJECTS: SeedProject[] = [
         body: "City Commission Resolution 2025-R-32 accepts the Fairway Estates final plat. Putnam clerk indexing shows Fairway Estates at Plat Book 7, Page 17 (STR 13-10-26).",
         sourceLabel: "Resolution 2025-R-32 + Putnam clerk plat viewer",
         sourceUrl: "https://palatkafl.portal.civicclerk.com/event/195/files/attachment/2663",
+      },
+    ],
+  },
+
+  {
+    slug: "b-and-r-east-palatka-pud",
+    name: "B & R / D.R. Horton East Palatka PUD",
+    locationLabel: "East Palatka (street address not confirmed here)",
+    area: "East Palatka",
+    lat: 29.6685,
+    lng: -81.605,
+    status: "rezoning",
+    acres: 55.5,
+    lotsCurrent: 160,
+    lotsRezoning: 160,
+    unitsNote:
+      "Planning Commission materials and meeting summaries describe a single-family subdivision of up to 160 homes on about 55.5 acres, converting a proposed manufactured-home park plan. Conditions reported with the recommendation include 5,000 sq ft minimum lots, 50-foot minimum width, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC final action was not independently confirmed in this December 2026 pass.",
+    commercialSqft: null,
+    builder: "D.R. Horton (named as representative)",
+    developer: "B and R Properties",
+    countyCase: "PUD26-000006",
+    ordinance: null,
+    sjrwmdFile: null,
+    officialLinks: [
+      {
+        label: "Citizen Portal — Planning Commission recommendation (Nov 4, 2026)",
+        url: "https://citizenportal.ai/articles/12061256/florida/putnam-county/planning-panel-recommends-pud-allowing-dr-horton-subdivision-with-conditions-to-limit-density-and-require-turn-lanes",
+      },
+      {
+        label: "Govly meeting summary — Putnam Planning Nov 4, 2026",
+        url: "https://app.govly.com/public/meetings/119857",
+      },
+      {
+        label: "Putnam County Planning & Zoning",
+        url: "https://www.putnam-fl.gov/241/Planning-Zoning",
+      },
+      { label: "Putnam County official site", url: "https://www.putnam-fl.gov/" },
+    ],
+    latestSummary:
+      "A second East Palatka Horton-linked PUD is now in the county file as PUD26-000006 (also styled PUD 26-00006 in some write-ups). On November 4, 2026 the Putnam County Planning Commission recommended approval for B and R Properties / D.R. Horton to create a single-family subdivision of up to 160 homes on about 55.5 acres, converting land previously planned as a manufactured-home park. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes installed with initial Phase 1 infrastructure. The Board of County Commissioners makes the final decision — this site has not independently confirmed a BOCC ordinance number yet. This is separate from Alford Farms (PUD24-000004) and from the unconfirmed East River Road watch item. Not selling.",
+    latestSummaryAt: "2026-12-05T18:00:00.000Z",
+    confidence: "reported",
+    published: true,
+    featured: true,
+    milestones: [
+      {
+        occurredOn: "2026-11-04",
+        title: "Planning Commission recommends approval",
+        body: "Putnam County Planning Commission recommended approval of PUD26-000006 for up to 160 single-family homes on about 55.5 acres in East Palatka, with density and turn-lane conditions. Final BOCC action not confirmed here.",
+        sourceLabel: "Planning Commission meeting coverage",
+        sourceUrl:
+          "https://citizenportal.ai/articles/12061256/florida/putnam-county/planning-panel-recommends-pud-allowing-dr-horton-subdivision-with-conditions-to-limit-density-and-require-turn-lanes",
       },
     ],
   },

@@ -155,7 +155,7 @@ const TIMELINES = [
 ];
 
 export function EditorialHome({ data }: { data: HomeData }) {
-  const { projects, featured, stats, faqs, updates, market, products } = data;
+  const { projects, featured, stats, faqs, updates, market, products, lastUpdated } = data;
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
@@ -285,13 +285,21 @@ export function EditorialHome({ data }: { data: HomeData }) {
         </div>
         <div className="phr-snapshot-note">
           <FileText aria-hidden="true" />
-          <p>
-            Public records.
-            <br />
-            Useful context.
-            <br />
-            <b>Your next move.</b>
-          </p>
+          <div>
+            <p>
+              Public records.
+              <br />
+              Useful context.
+              <br />
+              <b>Your next move.</b>
+            </p>
+            {lastUpdated ? (
+              <p className="phr-last-updated">
+                Last updated{" "}
+                <time dateTime={lastUpdated}>{formatDateShort(lastUpdated)}</time>
+              </p>
+            ) : null}
+          </div>
         </div>
       </section>
       {!!products.length && (

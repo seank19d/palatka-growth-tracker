@@ -37,7 +37,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmod: iso(p.updatedAt, fallback),
             changefreq: "weekly",
             priority:
-              p.slug === "alford-farms" || p.slug === "collection-at-palatka" ? "0.95" : "0.7",
+              p.slug === "alford-farms" ||
+              p.slug === "collection-at-palatka" ||
+              p.slug === "nobles-crossing" ||
+              p.slug === "b-and-r-east-palatka-pud"
+                ? "0.95"
+                : "0.7",
           })),
           ...guides.map((s) => ({
             loc: `/guide/${s.slug}`,

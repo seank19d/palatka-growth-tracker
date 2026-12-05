@@ -167,8 +167,8 @@ export function scoreDecide(a: DecideAnswers): Verdict {
         ? "Two Century Complete communities are listed as selling in Palatka."
         : "Shop what’s selling — then keep Alford on a watch list.",
       body: preferNobles
-        ? "Century Complete lists The Collection at Palatka on 17th Street and Nobles Crossing on Newcastle Road. Collection has been advertised from the low $200,000s; recent Nobles asks have been low-to-mid $300,000s. Both are on the builder site as selling — verify inventory there. Alford Farms on SR 207 is a 2024 Putnam PUD with an issued SJRWMD ERP (IND-107-224892-1) and no recorded plat yet. A PUD is not a closing date."
-        : "The Collection on 17th Street is on the builder site as selling, advertised from the low $200,000s. Nobles Crossing on Newcastle Road is listed as selling too. Alford Farms on SR 207 is a 2024 Putnam PUD with an issued SJRWMD ERP (IND-107-224892-1) and no recorded plat yet. A PUD is not a closing date. If you need keys this year, tour what’s open and keep Alford on a watch list.",
+        ? "Century Complete lists The Collection at Palatka (sales address 2706 Cecille Ave as of a December 2026 check) and Nobles Crossing on Newcastle Road. Collection has been advertised from about $199k–$240k; Nobles plans from about $305k. Both are on the builder site as selling — verify inventory there. Alford Farms on SR 207 is a 2024 Putnam PUD with issued SJRWMD ERP IND-107-224892-1 (Nov 25, 2025) plus amenity permit 224892-2 (Sep 23, 2026) and no recorded plat yet. A PUD is not a closing date."
+        : "The Collection (Century Complete; Cecille Ave / Carr Street footprint) is on the builder site as selling, advertised from about $199k. Nobles Crossing on Newcastle Road is listed as selling too. Alford Farms on SR 207 is a 2024 Putnam PUD with issued SJRWMD ERP IND-107-224892-1 and no recorded plat yet. A PUD is not a closing date. If you need keys this year, tour what’s open and keep Alford on a watch list.",
       points,
       primary: preferNobles
         ? {
@@ -219,7 +219,7 @@ export function scoreDecide(a: DecideAnswers): Verdict {
     id,
     kicker: "Read the files",
     headline: "Don’t confuse a PUD with a for-sale sign.",
-    body: "Three different products get sold as “new Palatka.” The Collection on 17th Street and Nobles Crossing on Newcastle Road are Century Complete communities listed as selling. Alford Farms is a large East Palatka PUD with no public sales date. Tour what is open. Keep Alford in the county file until a plat and a builder sales page exist.",
+    body: "Three different products get sold as “new Palatka.” The Collection (Cecille Ave / Carr Street footprint) and Nobles Crossing on Newcastle Road are Century Complete communities listed as selling. Alford Farms is a large East Palatka PUD with an issued SJRWMD ERP and no public sales date. Tour what is open. Keep Alford in the county file until a plat and a builder sales page exist.",
     points,
     primary: {
       slug: "collection-at-palatka",
@@ -229,7 +229,7 @@ export function scoreDecide(a: DecideAnswers): Verdict {
     secondary: {
       slug: "alford-farms",
       label: "Alford Farms file",
-      why: "Still in permitting · not selling",
+      why: "ERP issued · no plat · not selling",
     },
   };
 }
@@ -269,21 +269,21 @@ export const DECIDE_FAQS = [
   {
     question: "Are there new construction homes for sale in Palatka right now?",
     answer:
-      "Yes. The Collection at Palatka (508 N. 17th Street) has been advertised from the low-to-mid $200,000s. Nobles Crossing on Newcastle Road has recent asks in the low-to-mid $300,000s. Both are listed as selling on the builder site — verify live inventory there. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
+      "Yes. The Collection at Palatka (Century Complete sales address 2706 Cecille Ave as of December 2026) has been advertised from about $198,888–$239,990. Nobles Crossing on Newcastle Road has plan asks from about $304,990. Both are listed as selling on the builder site — verify live inventory there. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
   },
   {
     question: "Is Alford Farms selling homes yet?",
     answer:
-      "Not according to the public record this site reviews. The PUD rezoning was approved in August 2024. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025, but no plat is recorded yet. Putnam County has noticed a proposed flood map revision for the Alford Farms area (FIRM 12107C0212C). A PUD is an entitlement, not a closing date.",
+      "Not according to the public record this site reviews. The PUD rezoning was approved in August 2024. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 and amenity-center permit 224892-2 on September 23, 2026, but no plat is recorded yet. Putnam County has noticed a proposed flood map revision for the Alford Farms area (FIRM 12107C0212C). A PUD is an entitlement, not a closing date.",
   },
   {
     question: "Should I wait for Alford Farms instead of buying The Collection or Nobles Crossing?",
     answer:
-      "Only if you can live without a sales calendar. Alford is East Palatka, unincorporated, and still in the county file. The Collection and Nobles Crossing are in Palatka and listed as selling. Match your move date to a house that exists.",
+      "Only if you can live without a sales calendar. Alford is East Palatka, unincorporated, and still in the county file (ERP issued, no recorded plat). The Collection and Nobles Crossing are in Palatka and listed as selling. Match your move date to a house that exists.",
   },
   {
     question: "What’s the difference between The Collection and Nobles Crossing?",
     answer:
-      "Both are Century Complete communities in Palatka listed as selling. The Collection is at 508 N. 17th Street with advertised pricing in the low-to-mid $200,000s. Nobles Crossing is on Newcastle Road; recent builder-linked listings have been in the low-to-mid $300,000s. Neither is Alford Farms.",
+      "Both are Century Complete communities in Palatka listed as selling. The Collection uses a Cecille Ave sales address with advertised pricing from about $199k. Nobles Crossing is on Newcastle Road with plan asks from about $305k. Neither is Alford Farms.",
   },
 ];

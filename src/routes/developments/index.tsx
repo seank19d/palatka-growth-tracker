@@ -23,7 +23,7 @@ const HUB_FAQS = [
   {
     question: "Is Alford Farms selling?",
     answer:
-      "No. Alford Farms is a Putnam County PUD file on SR 207 in East Palatka (PUD24-000004). SJRWMD issued environmental resource permit IND-107-224892-1 on November 25, 2025. There is still no recorded plat and it is not selling. See the Alford Farms project page for the public-record status.",
+      "No. Alford Farms is a Putnam County PUD file on SR 207 in East Palatka (PUD24-000004). SJRWMD issued environmental resource permit IND-107-224892-1 on November 25, 2025 and amenity-center permit 224892-2 on September 23, 2026. There is still no recorded plat and it is not selling. See the Alford Farms project page for the public-record status.",
   },
   {
     question: "Which communities are listed as selling?",

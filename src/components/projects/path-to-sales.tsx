@@ -7,9 +7,9 @@ const STEPS = [
     detail: "Ordinance 2024-017, case PUD24-000004 — August 13, 2024.",
   },
   {
-    label: "SJRWMD / engineering closeout",
-    done: false,
-    detail: "Stormwater and site engineering still the live step in the 2026 file checks.",
+    label: "SJRWMD ERP issued",
+    done: true,
+    detail: "IND-107-224892-1 issued Nov 25, 2025; amenity-center permit 224892-2 issued Sep 23, 2026.",
   },
   {
     label: "Plat recorded",
@@ -24,7 +24,7 @@ const STEPS = [
   {
     label: "Homes listed for sale",
     done: false,
-    detail: "That is when this tracker flips Alford Farms from pipeline to selling.",
+    detail: "That is when this report flips Alford Farms from pipeline to selling.",
   },
 ];
 
