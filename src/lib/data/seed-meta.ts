@@ -8,16 +8,16 @@ export const SEED_UPDATES: {
 }[] = [
   {
     projectSlug: "alford-farms",
-    title: "Alford Farms still in permit review, not sales",
-    body: "Spring 2026 file reads still show SJRWMD and engineering work as the live step. Rezoning from August 2024 is the last major political milestone. No confirmed plat recording or model-home opening.",
+    title: "SJRWMD ERP IND-107-224892-1 issued for Alford Farms",
+    body: "St. Johns River Water Management District issued environmental resource permit IND-107-224892-1 on November 25, 2025 for Alford Farms (applicant DR Horton Inc–Jacksonville; owner Charles E. Alford Jr.). The cover letter authorizes a stormwater management system for a 167.51-acre project. That closes the February 20, 2025 RAI on this file. A recorded ERP notice followed in January 2026. This is not a recorded plat or a sales opening.",
     kind: "whats_new",
-    sourceLabel: "Public records compilation",
-    createdAt: "2026-04-15T12:00:00.000Z",
+    sourceLabel: "SJRWMD IND-107-224892-1 cover letter",
+    createdAt: "2025-11-25T18:00:00.000Z",
   },
   {
     projectSlug: "east-river-road",
     title: "Second Horton site remains unconfirmed in county ordinances",
-    body: "The 189-home East River Road report is still on the watch list. We have not matched it to a published PUD case number. That is the whole update: absence of a filing is itself information.",
+    body: "The 189-home East River Road report is still on the watch list. We have not matched it to a published PUD case number. That is the whole update: absence of a filing is itself information. Separately, PUD26-000006 (B & R / D.R. Horton, up to 160 homes) is a different East Palatka case that did reach Planning Commission in November 2026.",
     kind: "whats_new",
     sourceLabel: "Tracker review",
     createdAt: "2026-01-20T12:00:00.000Z",
@@ -40,11 +40,67 @@ export const SEED_UPDATES: {
   },
   {
     projectSlug: "alford-farms",
-    title: "August 2026 file check: still permitting, not sales",
-    body: "A fresh pass over the public file in August 2026 found no plat recording and no confirmed home-sale opening. Status remains engineering and environmental permitting under PUD24-000004.",
+    title: "ERP transfer 224892-3 approved (Sept 15, 2026)",
+    body: "SJRWMD approved transfer permit 224892-3 on September 15, 2026, moving the Alford Farms ERP to CRE_JDG Alford Farms Owners, LLC (transfer letter EREG_8961619). Same 167.51-acre stormwater scope; expiration remains November 25, 2030. Not a plat or sales opening.",
+    kind: "whats_new",
+    sourceLabel: "SJRWMD transfer cover letter",
+    createdAt: "2026-09-15T18:00:00.000Z",
+  },
+  {
+    projectSlug: "alford-farms",
+    title: "Amenity-center permit 224892-2 issued; still no plat",
+    body: "On September 23, 2026 SJRWMD issued permit 224892-2 for a 2.25-acre Alford Farms Amenity Center surface-water system (applicant CRE-JDG Alford Farms Owner, LLC; receiving water Dog Branch). A newspaper notice of that District decision ran about October 10, 2026. The main residential ERP (IND-107-224892-1) was already issued November 25, 2025 and transferred as 224892-3 on September 15, 2026. No subdivision plat is recorded and no model home is open.",
+    kind: "whats_new",
+    sourceLabel: "SJRWMD notice of agency action",
+    createdAt: "2026-10-10T16:00:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "City agenda: 503 E Harris St and 1273 Old Jacksonville Rd",
+    body: "City of Palatka Commission agendas show annexation / future-land-use / R-2 rezoning proposals for 503 E Harris Street (ordinances 2026-32–34) and 1273 Old Jacksonville Road (2026-38–40). Oct 8, 2026 carried first readings; Oct 22 listed second readings (CivicClerk event 1482). Secondary meeting accounts describe conditional annexation action on Harris Street — signed ordinances and final unit counts were not independently confirmed here. Not selling developments.",
+    kind: "whats_new",
+    sourceLabel: "City of Palatka CivicClerk agenda / AreaMatter agenda extract",
+    createdAt: "2026-10-22T23:00:00.000Z",
+  },
+  {
+    projectSlug: "b-and-r-east-palatka-pud",
+    title: "Planning Commission recommends PUD26-000006 (up to 160 homes)",
+    body: "On November 4, 2026 the Putnam County Planning Commission recommended approval of PUD26-000006 for B and R Properties / D.R. Horton — a single-family subdivision of up to 160 homes on about 55.5 acres in East Palatka, converting a proposed manufactured-home park plan. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC makes the final call; this site has not confirmed an ordinance number yet. Keep separate from the unconfirmed East River Road watch item.",
+    kind: "whats_new",
+    sourceLabel: "Planning Commission meeting coverage",
+    createdAt: "2026-11-05T12:00:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Correction: Gradeview / Remington Place are not Florida Putnam",
+    body: "Auto-imported “Putnam County” headlines for Gradeview (Gainesboro Grade / TDOT — Tennessee) and Remington Place (Winfield — West Virginia) were wrongly treated as Palatka-area projects. Those watch pages are unpublished. New auto-candidates now stay quarantined until confirmed as Putnam County, Florida housing.",
+    kind: "whats_new",
+    sourceLabel: "Editorial correction",
+    createdAt: "2026-12-05T19:00:00.000Z",
+  },
+  {
+    projectSlug: "alford-farms",
+    title: "December 2026 file check: ERP issued, transferred, amenity permit; still not selling",
+    body: "Verified Dec 5, 2026 against SJRWMD cover letters: IND-107-224892-1 issued Nov 25, 2025; transfer 224892-3 approved Sep 15, 2026; amenity-center 224892-2 issued Sep 23, 2026. No recorded plat and no public home-sale opening. The older “still waiting on the Feb 2025 RAI” homepage copy was stale.",
     kind: "whats_new",
     sourceLabel: "Public records compilation",
-    createdAt: "2026-08-20T12:00:00.000Z",
+    createdAt: "2026-12-05T20:00:00.000Z",
+  },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "Collection builder page: Cecille Ave, prices from $198,888",
+    body: "Century Complete’s Collection at Palatka page (checked Dec 5, 2026) lists directions address 2706 Cecille Ave and still shows the community as selling, with advertised starting prices from $198,888 on a move-in-ready home and plan asks roughly $215k–$240k. Inventory addresses have included Carr Street. Verify live.",
+    kind: "whats_new",
+    sourceLabel: "Century Complete community page",
+    createdAt: "2026-12-05T20:05:00.000Z",
+  },
+  {
+    projectSlug: "nobles-crossing",
+    title: "Nobles Crossing: sold-out banner; inventory unconfirmed",
+    body: "Century Complete’s Nobles Crossing page (checked Dec 5, 2026) shows “Sold Out / New Releases Coming Soon,” with plan asks still from about $304,990 and directions address 157 Newcastle Road. Do not treat move-in inventory as confirmed without checking the builder page.",
+    kind: "whats_new",
+    sourceLabel: "Century Complete community page",
+    createdAt: "2026-12-05T20:10:00.000Z",
   },
 ];
 
@@ -52,8 +108,9 @@ export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
   {
     // One Google News query covers Alford / Collection / Mattamy / SJRWMD keywords.
     // Fewer news.google.com hits → fewer 429s; host throttle spaces remaining calls.
+    // Scoped with Florida / Palatka terms to reduce out-of-state Putnam County noise.
     name: "Google News — Palatka housing & permits",
-    url: "https://news.google.com/rss/search?q=(Palatka+OR+%22East+Palatka%22+OR+Putnam)+(housing+OR+subdivision+OR+rezoning+OR+%22Alford+Farms%22+OR+%22Collection+at+Palatka%22+OR+Mattamy+OR+%22Century+Complete%22+OR+SJRWMD+OR+ERP+OR+stormwater)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(Palatka+OR+%22East+Palatka%22+OR+%22Putnam+County%22+Florida)+(housing+OR+subdivision+OR+rezoning+OR+%22Alford+Farms%22+OR+%22Collection+at+Palatka%22+OR+Mattamy+OR+%22Century+Complete%22+OR+SJRWMD+OR+ERP+OR+stormwater)+-West+Virginia+-Tennessee+-WSAZ+-WCHS&hl=en-US&gl=US&ceid=US:en",
     kind: "rss",
   },
   {

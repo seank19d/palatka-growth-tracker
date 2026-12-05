@@ -23,12 +23,12 @@ const HUB_FAQS = [
   {
     question: "Is Alford Farms selling?",
     answer:
-      "No. Alford Farms is a Putnam County PUD file on SR 207 in East Palatka (PUD24-000004). SJRWMD issued environmental resource permit IND-107-224892-1 on November 25, 2025. There is still no recorded plat and it is not selling. See the Alford Farms project page for the public-record status.",
+      "No. Alford Farms is a Putnam County PUD file on SR 207 in East Palatka (PUD24-000004). SJRWMD issued environmental resource permit IND-107-224892-1 on November 25, 2025, approved transfer 224892-3 on September 15, 2026, and issued amenity-center permit 224892-2 on September 23, 2026. There is still no recorded plat and it is not selling. See the Alford Farms project page for the public-record status.",
   },
   {
     question: "Which communities are listed as selling?",
     answer:
-      "On this hub, Century Complete: Collection and Nobles Crossing. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
+      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 5, 2026 check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
   },
 ] as const;
 
@@ -36,9 +36,9 @@ export const Route = createFileRoute("/developments/")({
   loader: () => fetchProjects(),
   head: () =>
     seo({
-      title: "Palatka new construction status: Alford, Collection, Nobles",
+      title: "Palatka & East Palatka new construction and subdivisions",
       description:
-        "What's selling vs still a PUD file — Collection and Nobles listed as selling; Alford Farms ERP issued, no plat yet. Fairway Estates plat (Book 7 / Page 17).",
+        "Verified planned, selling, and existing housing files — Collection advertised from $198,888; Nobles inventory unconfirmed; Alford Farms ERP issued/transferred, no plat yet.",
       path: "/developments",
     }),
   component: DevelopmentsPage,

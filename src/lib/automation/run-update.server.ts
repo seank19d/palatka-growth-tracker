@@ -3,7 +3,13 @@ import { dbSource, getSql } from "@/lib/db";
 import { ensureSeeded } from "@/lib/data/ensure-seeded.server";
 import { GILBERT_ROAD_LATEST_SUMMARY } from "@/lib/data/voice-card-summaries";
 import { STATUS_RANK, inferStatus } from "@/lib/automation/status-infer";
-import { isHousingItem, matchProject } from "@/lib/automation/match";
+import {
+  hasConfirmedFloridaHousingSignal,
+  isFloridaHousingPlace,
+  isHousingItem,
+  isOutOfStatePutnamNoise,
+  matchProject,
+} from "@/lib/automation/match";
 import {
   createHostThrottle,
   fetchText,
@@ -180,6 +186,7 @@ async function publishDigests(
   const cutoff = lastAuto[0]?.d ? new Date(lastAuto[0].d).getTime() : 0;
   const pending = recent.filter((row) => {
     if (new Date(row.created_at).getTime() <= cutoff) return false;
+    if (isOutOfStatePutnamNoise(row.title, row.snippet ?? "")) return false;
     return isHousingItem(row.title, row.snippet ?? "");
   });
   if (!pending.length) return 0;
@@ -215,22 +222,43 @@ async function publishDigests(
     const current = await sql<{ latest_summary: string | null }>`
       select latest_summary from projects where id = ${project.id}
     `;
-    // Pin Gilbert to one human watch-list line — never the botty bullet digest.
+    // Pin Gilbert to one human watch-list line — never the botty bullet digest,
+    // and never spam What's New with duplicate Gilbert mentions (Sep 5 / Sep 9 pattern).
+    if (slug === "gilbert-road-tract") {
+      if ((current[0]?.latest_summary ?? "").trim() !== GILBERT_ROAD_LATEST_SUMMARY.trim()) {
+        await sql.query(
+          `update projects set latest_summary = $1, latest_summary_at = now(), updated_at = now() where id = $2`,
+          [GILBERT_ROAD_LATEST_SUMMARY, project.id],
+        );
+      }
+      continue;
+    }
     const text =
-      slug === "gilbert-road-tract"
-        ? GILBERT_ROAD_LATEST_SUMMARY
-        : ((await chatComplete(
-            `Project: ${project.name} (${slug}). Current summary:\n${current[0]?.latest_summary ?? "(none)"}\n\nNew items:\n${headlines}\n\nWrite an updated latest-summary (120-180 words) for the public project page. If the items do not actually change status, keep the prior facts and note the mention.`,
-          )) ?? fallbackDigest(rows));
-    await sql.query(
-      `update projects set latest_summary = $1, latest_summary_at = now(), updated_at = now() where id = $2`,
-      [text, project.id],
-    );
-    await sql.query(
-      `insert into project_updates (project_id, title, body, kind, source_label)
-       values ($1,$2,$3,'whats_new',$4)`,
-      [project.id, `Update: ${project.name}`, text, AUTO_LABEL],
-    );
+      (await chatComplete(
+        `Project: ${project.name} (${slug}). Current summary:\n${current[0]?.latest_summary ?? "(none)"}\n\nNew items:\n${headlines}\n\nWrite an updated latest-summary (120-180 words) for the public project page. If the items do not actually change status, keep the prior facts and note the mention. Florida Putnam County / Palatka only — ignore West Virginia or Tennessee Putnam County stories.`,
+      )) ?? fallbackDigest(rows);
+    const prior = current[0]?.latest_summary ?? "";
+    if (prior.trim() !== text.trim()) {
+      await sql.query(
+        `update projects set latest_summary = $1, latest_summary_at = now(), updated_at = now() where id = $2`,
+        [text, project.id],
+      );
+    }
+    const recentSame = await sql<{ id: number }>`
+      select id from project_updates
+      where project_id = ${project.id}
+        and source_label = ${AUTO_LABEL}
+        and created_at > now() - interval '14 days'
+        and body = ${text}
+      limit 1
+    `;
+    if (!recentSame.length) {
+      await sql.query(
+        `insert into project_updates (project_id, title, body, kind, source_label)
+         values ($1,$2,$3,'whats_new',$4)`,
+        [project.id, `Update: ${project.name}`, text, AUTO_LABEL],
+      );
+    }
     summarized += 1;
   }
   return summarized;
@@ -335,11 +363,14 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
       ]);
 
       for (const item of parsed) {
+        if (isOutOfStatePutnamNoise(item.title, item.snippet)) continue;
         const hay = `${item.title} ${item.snippet}`;
         const matched = matchProject(hay, projects);
         const housing = isHousingItem(item.title, item.snippet);
         const candidate =
-          !matched && NEW_PROJECT_HINT.test(item.title) && /palatka|putnam|east palatka/i.test(item.title);
+          !matched &&
+          NEW_PROJECT_HINT.test(item.title) &&
+          isFloridaHousingPlace(item.title, item.snippet);
         if (!matched && !housing && !candidate) continue;
 
         try {
@@ -411,7 +442,9 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
       limit 8
     `;
     for (const c of candidates) {
-      if (!isHousingItem(c.title, c.snippet ?? "")) continue;
+      if (isOutOfStatePutnamNoise(c.title, c.snippet ?? "")) continue;
+      // Quarantine: candidates stay unpublished until a human confirms Florida + housing.
+      if (!hasConfirmedFloridaHousingSignal(c.title, c.snippet ?? "")) continue;
       const slugBase = c.title
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
@@ -425,17 +458,45 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
         `insert into projects (
           slug, name, location_label, area, status, units_note, official_links,
           latest_summary, latest_summary_at, confidence, published, featured
-        ) values ($1,$2,$3,$4,'concept',$5,'[]',$6,now(),'watch', true, false)`,
+        ) values ($1,$2,$3,$4,'concept',$5,'[]',$6,now(),'watch', false, false)`,
         [
           slug,
           c.title.slice(0, 80),
-          "Putnam County (auto-detected)",
+          "Putnam County, FL (quarantined — needs review)",
           "Putnam County",
-          "Auto-published from news/county copy. Verify before relying on it.",
-          `Reported in public sources: ${c.title}${c.url ? ` (${c.url})` : ""}. Not yet confirmed against a county case file.`,
+          "Quarantined auto-candidate. Not shown publicly until confirmed as Putnam County, Florida housing.",
+          `Internal candidate only: ${c.title}${c.url ? ` (${c.url})` : ""}. Requires positive Florida jurisdiction confirmation before publishing.`,
         ],
       );
     }
+
+    // Hard quarantine: never leave auto-watch pages public.
+    await sql.query(
+      `update projects
+       set published = false, updated_at = now()
+       where published = true
+         and (slug like 'watch-%' or location_label ilike '%auto-detected%' or location_label ilike '%quarantined%')`,
+    );
+
+    // Drop What's New digests that are clearly other Putnam Counties.
+    await sql.query(
+      `delete from project_updates
+       where source_label = ${AUTO_LABEL}
+         and (
+           body ilike '%charleston gazette%'
+           or body ilike '%herald-dispatch%'
+           or body ilike '%wsaz%'
+           or body ilike '%wchs%'
+           or body ilike '%remington place%'
+           or body ilike '%winfield%'
+           or body ilike '%gradeview%'
+           or body ilike '%gainesboro%'
+           or body ilike '%theucnow%'
+           or body ilike '%west virginia%'
+           or title ilike '%gradeview%'
+           or title ilike '%remington%'
+         )`,
+    );
 
     await sql.query(`update site_settings set value = now()::text where key = 'last_public_update'`);
     let amazonNote = "";

@@ -324,7 +324,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "Is Alford Farms selling homes yet?",
     answer:
-      "Not according to the public record this site reviews. The PUD rezoning was approved in August 2024. Engineering and SJRWMD permitting were still the live steps into 2026. The 2024 PUD is an entitlement, not a closing date. Check D.R. Horton and the county plat books before you plan around this community.",
+      "Not according to the public record this site reviews. The PUD rezoning was approved in August 2024. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025, approved transfer 224892-3 on September 15, 2026, and issued amenity-center permit 224892-2 on September 23, 2026. No subdivision plat is recorded yet. The 2024 PUD is an entitlement, not a closing date. Check D.R. Horton and the county plat books before you plan around this community.",
     sortOrder: 2,
   },
   {
@@ -342,19 +342,19 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "When will Alford Farms homes be available?",
     answer:
-      "No public sales date is in the records this site reviews. Putnam County approved the PUD in August 2024. Engineering and SJRWMD permitting were still open into 2026.",
+      "No public sales date is in the records this site reviews. Putnam County approved the PUD in August 2024. SJRWMD issued the main ERP in November 2025, transferred it in September 2026 (224892-3), and issued an amenity-center permit the same month — but no plat is recorded yet. Engineering and later permits can still move without a sales opening.",
     sortOrder: 8,
   },
   {
     question: "What new subdivisions are being built in East Palatka?",
     answer:
-      "The clearest large planned subdivision in the East Palatka public file is Alford Farms on SR 207 (PUD24-000004). East River Road is a reported second site. In-town Palatka already has selling new construction at The Collection at Palatka by Century Complete — that is Palatka city, not East Palatka.",
+      "The clearest large planned subdivision in the East Palatka public file is Alford Farms on SR 207 (PUD24-000004). A separate reported case, PUD26-000006 (B & R / D.R. Horton, up to 160 homes), reached Planning Commission in November 2026 — BOCC final action was not independently confirmed here. East River Road remains an unconfirmed watch lead. In-town Palatka already has Century Complete product at The Collection — that is Palatka city, not East Palatka.",
     sortOrder: 5,
   },
   {
     question: "Are there new construction homes for sale in Palatka right now?",
     answer:
-      "Yes. The Collection at Palatka (508 N. 17th Street) and Nobles Crossing (Newcastle Road) are listed as selling on Century Complete. Advertised bands: Collection low-to-mid $200s; Nobles recent asks low-to-mid $300s — verify live. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
+      "The Collection at Palatka (Century Complete directions address 2706 Cecille Ave as of a December 5, 2026 builder-page check) is listed as selling, with advertised pricing from $198,888. Nobles Crossing (157 Newcastle Road) still shows plan asks from about $304,990 but also showed a “Sold Out / New Releases Coming Soon” banner on that check — confirm live inventory before planning a closing. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
     sortOrder: 1,
   },
   {
@@ -390,7 +390,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "How does this site stay updated?",
     answer:
-      "County pages, water-management notices, and news feeds are checked on a schedule. New items are matched by project name and case number. If a check fails, the last good file stays on the site.",
+      "County pages, water-management notices, and news feeds are checked on a schedule. New items must show positive Putnam County, Florida identification plus a housing signal before they can become public project pages. Auto-detected candidates stay quarantined until reviewed. If a check fails, the last good file stays on the site. The footer “report refreshed” date is not the same as every project’s source verification date.",
     sortOrder: 12,
   },
   {

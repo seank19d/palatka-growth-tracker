@@ -646,7 +646,7 @@ export const MOVE: KitDef = {
   path: "/move",
   kicker: "The truck",
   title: "Moving to Palatka",
-  lede: "People come from Jacksonville, St. Augustine, Ohio, a lease that’s up. The truck still sits in Florida heat, and the first night is humid whether the house is new or not. Still picking a community? The Collection on 17th Street and Nobles Crossing on Newcastle Road are Century Complete and listed as selling. Alford Farms in East Palatka is still a Putnam PUD file — not a closing date. Clay Electric and FPL both serve Putnam; the line on the parcel decides which, not the word “Palatka” on the listing. Tell me where you’re coming from and what’s waiting. I’ll put together what goes on the truck and what should already be at the house.",
+  lede: "People come from Jacksonville, St. Augustine, Ohio, a lease that’s up. The truck still sits in Florida heat, and the first night is humid whether the house is new or not. Still picking a community? The Collection (Century Complete; Cecille Ave sales address) and Nobles Crossing on Newcastle Road are listed as selling. Alford Farms in East Palatka is a Putnam PUD with an issued SJRWMD ERP and no recorded plat — not a closing date. Clay Electric and FPL both serve Putnam; the line on the parcel decides which, not the word “Palatka” on the listing. Tell me where you’re coming from and what’s waiting. I’ll put together what goes on the truck and what should already be at the house.",
   seoTitle: "Moving to Palatka, Florida: what to pack and what to have waiting",
   seoDescription:
     "Moving to Palatka or East Palatka: what to pack, first-night humidity, city vs well, Collection vs Nobles Crossing vs Alford Farms timing, and Clay Electric vs FPL. Amazon links; we may earn a commission.",
@@ -749,7 +749,7 @@ export const MOVE: KitDef = {
     {
       question: "Is Palatka a good place to move right now?",
       answer:
-        "If you need keys this year, The Collection at Palatka (508 N. 17th Street) and Nobles Crossing (Newcastle Road) are on the builder site as selling. Alford Farms in East Palatka is a 2024 PUD still in permitting — not a closing date. Decode a street if you have one, and check whether you’re on city water or a well.",
+        "If you need keys this year, The Collection at Palatka and Nobles Crossing (Newcastle Road) are on the builder site as selling. Alford Farms in East Palatka is a 2024 PUD with an issued SJRWMD ERP and no recorded plat — not a closing date. Decode a street if you have one, and check whether you’re on city water or a well.",
     },
     {
       question: "I’m moving in September. Is that storm season?",
@@ -826,7 +826,7 @@ export const MOVE: KitDef = {
       return {
         kicker: "In-town new construction",
         headline: "Get the truck right, then walk the house with a real kit in your hand.",
-        body: "In-town new construction here usually means The Collection (508 N. 17th Street) or Nobles Crossing (Newcastle Road) — both Century Complete and on the builder site as selling. Heat still eats cheap boxes on the way in. Protectors on the beds the first night. The builder walkthrough is its own list — tester, caulk, a stool — and it’s worth doing before the sofa comes off the truck.",
+        body: "In-town new construction here usually means The Collection (Cecille Ave / Carr Street footprint) or Nobles Crossing (Newcastle Road) — both Century Complete and on the builder site as selling. Heat still eats cheap boxes on the way in. Protectors on the beds the first night. The builder walkthrough is its own list — tester, caulk, a stool — and it’s worth doing before the sofa comes off the truck.",
         points: [
           "Take photos on walkthrough day, one room at a time.",
           "West glass in these houses works the A/C. That’s the summer list.",
@@ -909,7 +909,7 @@ export const PUNCH: KitDef = {
     {
       key: "when",
       prompt: "When do you get the keys?",
-      hint: "The Collection at 508 N. 17th Street is the in-town product that’s actually selling. Alford Farms is still a county file.",
+      hint: "The Collection at Palatka is the in-town product that’s actually selling. Alford Farms is still a county file (ERP issued, no plat).",
       options: [
         {
           value: "soon",
@@ -972,7 +972,7 @@ export const PUNCH: KitDef = {
     {
       question: "Is The Collection still selling?",
       answer:
-        "Yes, as of the files this site reviews. Century Complete, 508 N. 17th Street, inside Palatka city. Starting prices have been advertised in the low $200,000s. Confirm with the builder.",
+        "Yes, as of the files this site reviews. Century Complete lists The Collection as selling (sales address 2706 Cecille Ave on a December 2026 check), inside Palatka city. Starting prices have been advertised from about $199k. Confirm with the builder.",
     },
     {
       question: "What about Alford Farms?",
@@ -1018,7 +1018,7 @@ export const PUNCH: KitDef = {
         body: "The walkthrough is when you catch dead outlets, missing caulk, and paint they promised to touch. A cheap receptacle tester and a real tool kit in your hands are worth more than another photo of the granite. If you’re sleeping there that night, put protectors on the beds before anyone lies down.",
         points: [
           "Photos with dates. One note per room.",
-          "Century Complete is at 508 N. 17th Street if that’s the house.",
+          "Century Complete lists The Collection as selling if that’s the house — confirm the live sales address on the builder page.",
           "First summer and storm season are separate lists. Do this one first.",
         ],
       };

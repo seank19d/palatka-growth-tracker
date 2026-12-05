@@ -77,7 +77,7 @@ function AddressPage() {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           name="q"
-          placeholder="508 N 17th St, Palatka, FL"
+          placeholder="2706 Cecille Ave, Palatka, FL"
           aria-label="Street address"
           className="h-12 flex-1 rounded-sm text-base"
           autoComplete="street-address"

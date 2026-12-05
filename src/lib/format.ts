@@ -39,6 +39,21 @@ export function formatMoney(value: number | null | undefined): string {
   }).format(value);
 }
 
+/** First 1–2 sentences for homepage/directory cards (full narrative stays on the project page). */
+export function shortCardBlurb(text: string | null | undefined, max = 220): string {
+  const t = String(text ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!t) return "";
+  const parts = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  let out = parts.slice(0, 2).join(" ");
+  if (!out) out = t;
+  if (out.length <= max) return out;
+  const cut = out.slice(0, max);
+  const sp = cut.lastIndexOf(" ");
+  return `${(sp > 80 ? cut.slice(0, sp) : cut).replace(/[\s.,;:]+$/g, "")}…`;
+}
+
 export function parseJson<T>(raw: string | T, fallback: T): T {
   if (raw && typeof raw === "object") return raw as T;
   if (typeof raw !== "string") return fallback;

@@ -157,7 +157,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-08-20T12:00:00.000Z",
+    "2026-12-05T20:30:00.000Z",
   ]);
 
   await sql.query(
@@ -295,34 +295,140 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
      where body like '%this tracker%'`,
   );
 
-  // Voice copy: replace botty Gilbert digest + cut Alford card cross-sells on Nobles/Beverly.
+  // Voice / catalog copy: pin human summaries so automation digests cannot re-bot them.
   for (const row of VOICE_CARD_SUMMARIES) {
-    if (row.unitsNote) {
+    await sql.query(
+      `update projects
+       set latest_summary = $2,
+           latest_summary_at = $3,
+           units_note = coalesce($4, units_note),
+           location_label = coalesce($5, location_label),
+           status = coalesce($6, status),
+           acres = coalesce($7, acres),
+           lots_current = coalesce($8, lots_current),
+           lots_rezoning = coalesce($9, lots_rezoning),
+           builder = coalesce($10, builder),
+           developer = coalesce($11, developer),
+           county_case = coalesce($12, county_case),
+           sjrwmd_file = coalesce($13, sjrwmd_file),
+           confidence = coalesce($14, confidence),
+           lat = coalesce($15, lat),
+           lng = coalesce($16, lng),
+           updated_at = now()
+       where slug = $1
+         and (
+           coalesce(latest_summary, '') is distinct from $2
+           or ($4::text is not null and coalesce(units_note, '') is distinct from $4)
+           or ($5::text is not null and coalesce(location_label, '') is distinct from $5)
+           or ($6::text is not null and status is distinct from $6)
+         )`,
+      [
+        row.slug,
+        row.latestSummary,
+        "2026-12-05T18:00:00.000Z",
+        row.unitsNote ?? null,
+        row.locationLabel ?? null,
+        row.status ?? null,
+        row.acres ?? null,
+        row.lotsCurrent ?? null,
+        row.lotsRezoning ?? null,
+        row.builder ?? null,
+        row.developer ?? null,
+        row.countyCase ?? null,
+        row.sjrwmdFile ?? null,
+        row.confidence ?? null,
+        row.lat ?? null,
+        row.lng ?? null,
+      ],
+    );
+  }
+
+  // Keep seed milestones current for catalog projects (insert missing titles only).
+  for (const p of SEED_PROJECTS) {
+    const idRows = await sql<{ id: number }>`select id from projects where slug = ${p.slug}`;
+    const projectId = idRows[0]?.id;
+    if (!projectId) continue;
+    const have = await sql<{ title: string }>`
+      select title from project_milestones where project_id = ${projectId}
+    `;
+    const titles = new Set(have.map((r) => r.title));
+    for (let i = 0; i < p.milestones.length; i++) {
+      const m = p.milestones[i];
+      if (titles.has(m.title)) continue;
       await sql.query(
-        `update projects
-         set latest_summary = $2,
-             latest_summary_at = now(),
-             units_note = $3,
-             updated_at = now()
-         where slug = $1
-           and (
-             coalesce(latest_summary, '') is distinct from $2
-             or coalesce(units_note, '') is distinct from $3
-           )`,
-        [row.slug, row.latestSummary, row.unitsNote],
-      );
-    } else {
-      await sql.query(
-        `update projects
-         set latest_summary = $2,
-             latest_summary_at = now(),
-             updated_at = now()
-         where slug = $1
-           and coalesce(latest_summary, '') is distinct from $2`,
-        [row.slug, row.latestSummary],
+        `insert into project_milestones (
+          project_id, occurred_on, title, body, source_url, source_label, sort_order
+        ) values ($1,$2,$3,$4,$5,$6,$7)`,
+        [projectId, m.occurredOn, m.title, m.body, m.sourceUrl ?? null, m.sourceLabel ?? null, i],
       );
     }
   }
+
+  // Quarantine every auto-generated watch page (WV Remington Place, TN Gradeview, etc.).
+  // Human-curated concept/watch rows (east-river-road, gilbert) stay published.
+  await sql.query(
+    `update projects
+     set published = false, updated_at = now()
+     where published = true
+       and (
+         slug like 'watch-%'
+         or location_label ilike '%auto-detected%'
+         or location_label ilike '%quarantined%'
+       )`,
+  );
+
+  // Gilbert is not a verified residential rezoning.
+  await sql.query(
+    `update projects
+     set status = 'concept', confidence = 'watch', updated_at = now()
+     where slug = 'gilbert-road-tract'
+       and (status is distinct from 'concept' or confidence is distinct from 'watch')`,
+  );
+
+  // East River Road: do not present the rumored 189 as a rezoning lot count.
+  await sql.query(
+    `update projects
+     set lots_rezoning = null,
+         status = 'concept',
+         confidence = 'watch',
+         updated_at = now()
+     where slug = 'east-river-road'`,
+  );
+
+  // Interlachen is existing-market context, not a selling community on this tracker.
+  await sql.query(
+    `update projects
+     set status = 'built_out', updated_at = now()
+     where slug = 'interlachen-lakes' and status is distinct from 'built_out'`,
+  );
+
+  // Collapse Gilbert digests + drop wrong-state What's New noise.
+  await sql.query(
+    `delete from project_updates
+     where source_label = 'Automated digest'
+       and (
+         project_id in (select id from projects where slug = 'gilbert-road-tract')
+         or body ilike '%charleston gazette%'
+         or body ilike '%herald-dispatch%'
+         or body ilike '%wsaz%'
+         or body ilike '%wchs%'
+         or body ilike '%remington place%'
+         or body ilike '%winfield%'
+         or body ilike '%gradeview%'
+         or body ilike '%gainesboro%'
+         or body ilike '%theucnow%'
+         or body ilike '%west virginia%'
+         or title ilike '%gradeview%'
+         or title ilike '%remington%'
+       )`,
+  );
+
+  await sql.query(
+    `update site_settings
+     set value = '2026-12-05T20:30:00.000Z'
+     where key = 'last_public_update'
+       and (value is null or value < '2026-12-05T20:30:00.000Z')`,
+  );
 
   await syncSources(sql);
   await syncProducts(sql);

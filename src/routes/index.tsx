@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
     seo({
       title: "Palatka homes, developments & local living",
       description:
-        "Explore new homes, development plans, and local life in Palatka, East Palatka, and Putnam County. Independent project files and practical moving guides.",
+        "Independent tracker of planned and active housing in Palatka, East Palatka, and Putnam County, Florida — Alford Farms, Collection, Nobles Crossing, and the county file.",
       path: "/",
     }),
   component: Home,

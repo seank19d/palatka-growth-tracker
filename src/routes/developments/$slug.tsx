@@ -40,6 +40,8 @@ export const Route = createFileRoute("/developments/$slug")({
     }
   },
   loader: async ({ params }) => {
+    // Auto watch-* pages are unpublished; 404 rather than serving wrong-state records.
+    if (params.slug.startsWith("watch-")) throw notFound();
     const page = await fetchProjectPage({ data: params.slug });
     if (!page) throw notFound();
     return page;
@@ -50,34 +52,46 @@ export const Route = createFileRoute("/developments/$slug")({
     const custom =
       p.slug === "alford-farms"
         ? {
-            title: "Alford Farms East Palatka (PUD24-000004) — county file to watch",
+            title: "Alford Farms, East Palatka — permit & development status",
             description:
-              "Putnam case PUD24-000004 on SR 207 / Alford Road. SJRWMD ERP IND-107-224892-1 issued Nov 2025. No plat recorded yet — watch the county file. Flood-map note: FIRM 12107C0212C.",
+              "PUD24-000004 on SR 207 / Alford Road. ERP IND-107-224892-1 issued Nov 2025; transfer 224892-3 Sep 15, 2026; amenity 224892-2 Sep 23, 2026. No plat; not selling.",
           }
         : p.slug === "collection-at-palatka"
           ? {
-              title: "The Collection at Palatka: Century Complete on 17th Street",
+              title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection at 508 N. 17th Street as selling. Advertised from the low $200,000s — verify live. Not Alford Farms, not Nobles Crossing.",
+                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Advertised from $198,888 as of Dec 5, 2026 — verify live. Independent tracker, not the builder.",
             }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing on Newcastle Road is a Century Complete community listed as selling in Palatka — separate from The Collection and from Alford Farms.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 5, 2026 builder page also showed sold-out / new releases. Confirm inventory live.",
               }
-            : p.slug === "fairway-estates"
+            : p.slug === "b-and-r-east-palatka-pud"
               ? {
-                  title: "Fairway Estates Palatka: recorded plat status",
+                  title: "PUD26-000006 East Palatka: B & R / Horton file",
                   description:
-                    "Fairway Estates, City of Palatka: recorded plat at Plat Book 7 / Page 17. City Commission accepted the final plat (Res 2025-R-32). Not listed as selling here.",
+                    "Putnam Planning Commission recommended PUD26-000006 for up to 160 homes on about 55.5 acres in East Palatka (Nov 4, 2026). Not selling; BOCC final action not confirmed here.",
                 }
-              : {
-                  title: `${p.name} in ${p.area}, FL — status and public record`,
-                  description: truncateMetaDescription(
-                    p.latestSummary ?? `${p.name} in ${p.area}, Putnam County, Florida.`,
-                  ),
-                };
+              : p.slug === "east-river-road"
+                ? {
+                    title: "East River Road tract — unconfirmed Putnam FL watch",
+                    description:
+                      "Reported East River Road housing concept without a confirmed PUD case number. Separate from PUD26-000006. Not selling.",
+                  }
+                : p.slug === "fairway-estates"
+                  ? {
+                      title: "Fairway Estates Palatka: recorded plat status",
+                      description:
+                        "Fairway Estates, City of Palatka: recorded plat at Plat Book 7 / Page 17. City Commission accepted the final plat (Res 2025-R-32). Not listed as selling here.",
+                    }
+                  : {
+                      title: `${p.name} in ${p.area}, FL — status and public record`,
+                      description: truncateMetaDescription(
+                        p.latestSummary ?? `${p.name} in ${p.area}, Putnam County, Florida.`,
+                      ),
+                    };
     return seo({ ...custom, path: `/developments/${p.slug}` });
   },
   component: ProjectPage,
@@ -149,9 +163,10 @@ function ProjectPage() {
         <>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             East Palatka PUD on SR 207 at Alford Road — Putnam case PUD24-000004. SJRWMD ERP
-            IND-107-224892-1 issued Nov 25, 2025. Open the file below; no recorded plat and not
-            listed as selling yet. D.R. Horton is named as an agent in the county file, not a public
-            model-home community.
+            IND-107-224892-1 issued Nov 25, 2025; transfer 224892-3 approved Sep 15, 2026;
+            amenity-center permit 224892-2 issued Sep 23, 2026. Open the file below; no recorded
+            plat and not listed as selling yet. D.R. Horton is named as an agent in the county file,
+            not a public model-home community.
           </p>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
             Flood-map note: FIRM 12107C0212C.
@@ -159,8 +174,15 @@ function ProjectPage() {
         </>
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Century Complete community on Newcastle Road in Palatka, listed as selling — separate from
-          The Collection at 508 N. 17th Street.
+          Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
+          about $305k, but a Dec 5, 2026 builder-page check also showed “Sold Out / New Releases
+          Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
+        </p>
+      ) : project.slug === "b-and-r-east-palatka-pud" ? (
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+          Putnam case PUD26-000006 — Planning Commission recommended approval Nov 4, 2026 for up to
+          160 single-family homes on about 55.5 acres in East Palatka. Separate from Alford Farms.
+          Not selling; BOCC final ordinance not confirmed here.
         </p>
       ) : null}
 
@@ -174,7 +196,7 @@ function ProjectPage() {
       {keysProducts?.length &&
       (project.slug === "collection-at-palatka" || project.slug === "nobles-crossing") ? (
         <div className="mt-10">
-          <ProductBlock products={keysProducts} heading="Keys this year" />
+          <ProductBlock products={keysProducts} heading="Closing soon essentials" />
           <p className="mt-3 text-base leading-relaxed text-muted">
             Closing soon on Collection or Nobles? Take a real kit to the walkthrough — tester, caulk,
             and a basic tool kit beat arguing after the sofa’s in.{" "}
