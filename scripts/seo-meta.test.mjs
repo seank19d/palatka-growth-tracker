@@ -242,7 +242,7 @@ test("round-ten hearing calendar names River Villas / Pilothouse and drops empty
   assert.match(putnam, /6:00 p\.m\./);
   assert.match(putnam, /River Villas/);
   assert.match(putnam, /Pilothouse/);
-  assert.match(putnam, /Evening Dec 6, 2026 recheck/);
+  assert.match(putnam, /Late Dec 6, 2026 recheck/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
   assert.match(slug, /grid gap-3 sm:grid-cols-2 lg:grid-cols-3/);
@@ -250,6 +250,30 @@ test("round-ten hearing calendar names River Villas / Pilothouse and drops empty
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /Round-ten Dec 6 evening/);
+});
+
+test("round-eleven corrects Nobles selling copy and names East Palatka PUD26 cases", () => {
+  const hub = readFileSync(join(root, "src/routes/developments/index.tsx"), "utf8");
+  assert.doesNotMatch(hub, /Collection and Nobles are listed as selling/);
+  assert.match(hub, /re-check Nobles/);
+
+  const pack = readFileSync(join(root, "src/routes/pack.tsx"), "utf8");
+  assert.doesNotMatch(pack, /Nobles Crossing on Newcastle Road is too/);
+  assert.match(pack, /sold-out \/ new-releases banner/);
+
+  const kits = readFileSync(join(root, "src/lib/kits.ts"), "utf8");
+  assert.doesNotMatch(
+    kits,
+    /The Collection \(Century Complete; Cecille Ave sales address\) and Nobles Crossing on Newcastle Road are listed as selling/,
+  );
+  assert.match(kits, /confirm inventory live/);
+
+  const east = readFileSync(join(root, "src/routes/east-palatka-developments.tsx"), "utf8");
+  assert.doesNotMatch(east, /reported PUD26-000006, East River Road watch/);
+  assert.match(east, /PUD26-000003 \(Fullwood Wright\)/);
+
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Round-eleven Dec 6 night/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

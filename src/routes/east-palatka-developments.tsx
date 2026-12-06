@@ -15,7 +15,7 @@ const PAGE_FAQS = [
   {
     question: "Is anything in East Palatka selling new homes yet?",
     answer:
-      "The large named pipeline files on this page (Alford Farms, reported PUD26-000006, East River Road watch) are not listed as selling here. For builder-listed inventory, see Palatka new construction in the city.",
+      "The large named pipeline files on this page — Alford Farms, PUD26-000006 (BNR / Horton), and PUD26-000003 (Fullwood Wright) — are not listed as selling here. For builder-listed inventory, see Palatka new construction in the city.",
   },
   {
     question: "What is the difference between Alford Farms and PUD26-000006?",

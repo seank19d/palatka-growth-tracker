@@ -113,7 +113,7 @@ function PutnamCountyTrackerPage() {
           Hearing calendar (posted agendas)
         </h2>
         <p className="mt-2 text-base text-muted">
-          Agenda postings are not votes. Evening Dec 6, 2026 recheck: these meetings had not yet
+          Agenda postings are not votes. Late Dec 6, 2026 recheck: these meetings had not yet
           occurred — do not treat them as adopted ordinances.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
@@ -158,7 +158,7 @@ function PutnamCountyTrackerPage() {
             <p className="font-medium">Dec 22, 2026 · 9:00 a.m. · Putnam BOCC (calendar)</p>
             <p className="mt-1 text-muted">
               Regular meeting is on the county calendar. No Dec 22 agenda packet was posted at the
-              Dec 6 evening recheck — do not assume PUD26-000006 appears there.
+              Dec 6 night recheck — do not assume PUD26-000006 appears there.
             </p>
           </li>
         </ul>

@@ -107,7 +107,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Beverly's Crossing the same as The Collection or Nobles Crossing?",
       answer:
-        "No. Collection and Nobles Crossing are Century Complete communities listed as selling. Beverly's Crossing is custom new construction on Peniel Church Road with an HOA entity on Sunbiz (N25000010683). Different product, different street.",
+        "No. Collection and Nobles Crossing are Century Complete communities on the builder site — Collection is listed as selling; Nobles recently showed a sold-out / new-releases banner, so confirm inventory live. Beverly's Crossing is custom new construction on Peniel Church Road with an HOA entity on Sunbiz (N25000010683). Different product, different street.",
     },
     {
       question: "Are Beverly's Crossing homes for sale?",
