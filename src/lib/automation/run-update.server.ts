@@ -527,9 +527,11 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
     );
 
     // Drop What's New digests that are clearly other Putnam Counties.
+    // Must use $1 — sql.query is a plain string, so `${AUTO_LABEL}` would
+    // interpolate unquoted `Automated digest` and Postgres errors near "digest".
     await sql.query(
       `delete from project_updates
-       where source_label = ${AUTO_LABEL}
+       where source_label = $1
          and (
            body ilike '%charleston gazette%'
            or body ilike '%herald-dispatch%'
@@ -544,6 +546,7 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
            or title ilike '%gradeview%'
            or title ilike '%remington%'
          )`,
+      [AUTO_LABEL],
     );
 
     await sql.query(`update site_settings set value = now()::text where key = 'last_public_update'`);
