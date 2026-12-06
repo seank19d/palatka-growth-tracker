@@ -171,12 +171,33 @@ test("round-six seed publishes Dec 8/9 Putnam packet facts carefully", () => {
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /slug: "fulwood-wright-east-river"/);
   assert.match(projects, /BNR Palatka LLC/);
-  assert.match(projects, /lotsRezoning: 189/);
 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
   assert.match(voice, /slug: "fulwood-wright-east-river"/);
   assert.match(voice, /220\.97 acres at 135 Gilbert Road/);
   assert.doesNotMatch(voice, /next regular BOCC listed Dec 22/);
+});
+
+test("round-seven keeps 189 out of lot fields and ships hearing calendar", () => {
+  const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
+  assert.match(projects, /slug: "b-and-r-east-palatka-pud"[\s\S]*?lotsCurrent: 160[\s\S]*?lotsRezoning: null/);
+  assert.match(projects, /slug: "fulwood-wright-east-river"[\s\S]*?lotsRezoning: null/);
+  assert.doesNotMatch(projects, /lotsRezoning: 189/);
+  assert.doesNotMatch(projects, /lotsRezoning: 540/);
+
+  const seed = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(seed, /never store the 189/);
+  assert.match(seed, /b-and-r-east-palatka-pud/);
+
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /Hearing calendar/);
+  assert.match(putnam, /do not assume PUD26-000006 appears there/);
+
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /189-home figure is not a lot-count entitlement/);
 });
 
 test("Gilbert Road has a single curated What's New note after seed sync", () => {

@@ -38,7 +38,9 @@ export function ProjectAnswerBar({ project }: { project: Project }) {
         project.lotsCurrent != null &&
         project.lotsRezoning !== project.lotsCurrent
           ? `Rezoning materials cited ${formatNumber(project.lotsRezoning)}`
-          : undefined,
+          : project.slug === "b-and-r-east-palatka-pud"
+            ? "Planning Commission recommended maximum (not final ordinance)"
+            : undefined,
     },
     {
       label: "County case",
