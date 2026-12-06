@@ -325,7 +325,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       [
         row.slug,
         row.latestSummary,
-        "2026-12-06T14:20:00.000Z",
+        "2026-12-06T23:15:00.000Z",
         row.unitsNote ?? null,
         row.locationLabel ?? null,
         row.status ?? null,
@@ -348,6 +348,14 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     const idRows = await sql<{ id: number }>`select id from projects where slug = ${p.slug}`;
     const projectId = idRows[0]?.id;
     if (!projectId) continue;
+    // Refresh official links so dead Planning URLs and agenda deep links stay current.
+    await sql.query(
+      `update projects
+       set official_links = $2::jsonb, updated_at = now()
+       where id = $1
+         and coalesce(official_links::text, '') is distinct from $2::text`,
+      [projectId, JSON.stringify(p.officialLinks)],
+    );
     const have = await sql<{ title: string }>`
       select title from project_milestones where project_id = ${projectId}
     `;
@@ -518,9 +526,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-06T20:10:00.000Z'
+     set value = '2026-12-06T23:15:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-06T20:10:00.000Z')`,
+       and (value is null or value < '2026-12-06T23:15:00.000Z')`,
   );
 
   await syncSources(sql);

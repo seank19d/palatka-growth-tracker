@@ -194,7 +194,7 @@ test("round-seven keeps 189 out of lot fields and ships hearing calendar", () =>
     "utf8",
   );
   assert.match(putnam, /Hearing calendar/);
-  assert.match(putnam, /do not assume PUD26-000006 appears there/);
+  assert.match(putnam, /do not assume\s+PUD26-000006 appears there/);
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /189-home figure is not a lot-count entitlement/);
@@ -242,7 +242,7 @@ test("round-ten hearing calendar names River Villas / Pilothouse and drops empty
   assert.match(putnam, /6:00 p\.m\./);
   assert.match(putnam, /River Villas/);
   assert.match(putnam, /Pilothouse/);
-  assert.match(putnam, /Late Dec 6, 2026 recheck/);
+  assert.match(putnam, /Night Dec 6, 2026 recheck/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
   assert.match(slug, /grid gap-3 sm:grid-cols-2 lg:grid-cols-3/);
@@ -274,6 +274,34 @@ test("round-eleven corrects Nobles selling copy and names East Palatka PUD26 cas
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /Round-eleven Dec 6 night/);
+});
+
+test("round-twelve deep-links agenda packets and retires dead Planning URL", () => {
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /action=view&id=6401/);
+  assert.match(putnam, /action=view&id=6399/);
+  assert.match(putnam, /noticeregistry\.com\/case/);
+  assert.match(putnam, /board-of-county-commissioners-meeting\/2026-12-22/);
+  assert.match(putnam, /Night Dec 6, 2026 recheck/);
+
+  const seed = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
+  assert.doesNotMatch(seed, /putnam-fl\.gov\/241\/Planning-Zoning/);
+  assert.match(
+    seed,
+    /putnam-fl\.gov\/departments\/development-services\/planning-and-zoning\//,
+  );
+  assert.match(seed, /action=view&id=6401/);
+  assert.match(seed, /action=view&id=6399/);
+
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(ensure, /official_links = \$2::jsonb/);
+  assert.match(ensure, /2026-12-06T23:15:00\.000Z/);
+
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Round-twelve Dec 6 night/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

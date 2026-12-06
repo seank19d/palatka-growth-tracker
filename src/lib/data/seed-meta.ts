@@ -208,6 +208,14 @@ export const SEED_UPDATES: {
     sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + editorial accuracy pass",
     createdAt: "2026-12-06T20:10:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Round-twelve Dec 6 night: agenda deep links; fix dead Planning URL",
+    body: "Night Dec 6, 2026 (6:11 p.m. ET) public-source pass: Putnam Dec 8/9 still IDs 6401/6400 and 6399; no Dec 22 agenda; City Dec 10 still agenda/packet only for Ord. 2026-47; Collection still from $198,888 / 1408 Carr St; Nobles still Sold Out / New Releases; no Horton Palatka listing; Alford SJRWMD still 224892-1/2/3. Site fixes: hearing calendar and project Verify links now open those posted packets directly; replace broken putnam-fl.gov/241/Planning-Zoning (404) with the live Planning & Zoning department URL.",
+    kind: "whats_new",
+    sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + link accuracy pass",
+    createdAt: "2026-12-06T23:15:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

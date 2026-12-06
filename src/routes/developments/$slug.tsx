@@ -60,13 +60,13 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Advertised from $198,888 as of Dec 5, 2026 — verify live. Independent tracker, not the builder.",
-            }
+                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Advertised from $198,888 as of Dec 6, 2026 — verify live. Independent tracker, not the builder.",
+          }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 5, 2026 builder page also showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 6, 2026 builder page also showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
@@ -181,7 +181,7 @@ function ProjectPage() {
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
           Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
-          about $305k, but a Dec 5, 2026 builder-page check also showed “Sold Out / New Releases
+          about $305k, but a Dec 6, 2026 builder-page check also showed “Sold Out / New Releases
           Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
