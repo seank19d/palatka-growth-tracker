@@ -196,3 +196,19 @@ test("cron route and stale kick use Bearer secret, not x-vercel-cron", () => {
   assert.doesNotMatch(seed, /Google News — Palatka development/);
   assert.doesNotMatch(seed, /Google News — Collection/);
 });
+
+test("out-of-state digest delete parameterizes AUTO_LABEL for sql.query", () => {
+  // Regression for production alerts: "syntax error at or near \"digest\"".
+  // sql.query takes a plain string — `${AUTO_LABEL}` interpolates unquoted
+  // `Automated digest` and Postgres fails on the second word.
+  const runUpdate = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
+  assert.match(runUpdate, /const AUTO_LABEL = "Automated digest"/);
+  assert.doesNotMatch(
+    runUpdate,
+    /sql\.query\(\s*`[^`]*source_label\s*=\s*\$\{AUTO_LABEL\}/,
+  );
+  assert.match(
+    runUpdate,
+    /delete from project_updates\s+where source_label = \$1[\s\S]*?\[AUTO_LABEL\]/,
+  );
+});
