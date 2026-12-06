@@ -108,6 +108,62 @@ function PutnamCountyTrackerPage() {
         </Link>
       </p>
 
+      <section className="mt-10" aria-labelledby="hearing-calendar">
+        <h2 id="hearing-calendar" className="font-display text-2xl font-semibold">
+          Hearing calendar (posted agendas)
+        </h2>
+        <p className="mt-2 text-base text-muted">
+          Agenda postings are not votes. As of the Dec 6, 2026 recheck, these meetings had not yet
+          occurred — do not treat them as adopted ordinances.
+        </p>
+        <ul className="mt-4 space-y-4 text-base leading-relaxed">
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">Dec 8, 2026 · Putnam BOCC</p>
+            <p className="mt-1 text-muted">
+              Agenda includes{" "}
+              <Link
+                to="/developments/$slug"
+                params={{ slug: "b-and-r-east-palatka-pud" }}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                PUD26-000006
+              </Link>{" "}
+              Meeting 1 of 2 (draft Ordinance 2026-022) and Gilbert Road WWTP items CPA26-000004 /
+              REZ26-000013. Source: Putnam file viewer.
+            </p>
+          </li>
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">Dec 9, 2026 · Putnam Planning Commission</p>
+            <p className="mt-1 text-muted">
+              Agenda includes{" "}
+              <Link
+                to="/developments/$slug"
+                params={{ slug: "fulwood-wright-east-river" }}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                PUD26-000003
+              </Link>{" "}
+              (Fullwood Wright / East River Road) plus CPA26-000006 / CPA26-000007. Source: Putnam
+              file viewer.
+            </p>
+          </li>
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">Dec 10, 2026 · City of Palatka Commission</p>
+            <p className="mt-1 text-muted">
+              Agenda lists first reading of Ordinance 2026-47 (temporary potable-water capacity /
+              connection pause). CivicClerk event 1488 — agenda/packet only; no minutes yet.
+            </p>
+          </li>
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">Dec 22, 2026 · Putnam BOCC (calendar)</p>
+            <p className="mt-1 text-muted">
+              Regular meeting is on the county calendar. No Dec 22 agenda packet was posted at the
+              Dec 6 recheck — do not assume PUD26-000006 appears there.
+            </p>
+          </li>
+        </ul>
+      </section>
+
       <section className="mt-10" aria-labelledby="pipeline-heading">
         <h2 id="pipeline-heading" className="font-display text-2xl font-semibold">
           Pipeline &amp; watch files

@@ -28,7 +28,12 @@ const HUB_FAQS = [
   {
     question: "Which communities are listed as selling?",
     answer:
-      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 5, 2026 check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
+      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 6, 2026 check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
+  },
+  {
+    question: "What East Palatka PUD cases are live besides Alford Farms?",
+    answer:
+      "PUD26-000006 (BNR Palatka LLC / D.R. Horton) is on the Dec 8 BOCC agenda as Meeting 1 of 2 — Planning Commission recommended a 160-unit cap. PUD26-000003 (Fullwood Wright) is on the Dec 9 Planning Commission agenda for about 175 acres on East River Road / Fulwood Road. Neither is selling; agenda items are not final ordinances.",
   },
 ] as const;
 
@@ -127,7 +132,23 @@ function DevelopmentsPage() {
           Alford Farms
         </Link>
         ? Start on the East Palatka PUD file on SR 207 — rezoning approved, ERP issued, still in the
-        county file. Need keys this year? Collection and Nobles are listed as selling.
+        county file. Also watch{" "}
+        <Link
+          to="/developments/$slug"
+          params={{ slug: "b-and-r-east-palatka-pud" }}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          PUD26-000006
+        </Link>{" "}
+        and{" "}
+        <Link
+          to="/developments/$slug"
+          params={{ slug: "fulwood-wright-east-river" }}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          PUD26-000003
+        </Link>{" "}
+        on East River Road. Need keys this year? Collection and Nobles are listed as selling.
       </p>
       <p className="mt-3 max-w-2xl text-lg text-muted">
         Every project currently published. Pipeline is still in the county file. Watch-list items

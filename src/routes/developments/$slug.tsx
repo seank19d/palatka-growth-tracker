@@ -185,19 +185,86 @@ function ProjectPage() {
           Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Putnam case PUD26-000006 — BNR Palatka LLC with D.R. Horton as agent at Putnam County
-          Blvd / East River Road. Planning Commission recommended a 160-unit cap (Nov 4, 2026);
-          Dec 8 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022. Staff materials
-          also discuss up to 189 site-built homes. Separate from Alford Farms and from PUD26-000003.
-          Not selling.
-        </p>
+        <>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            Putnam case PUD26-000006 — BNR Palatka LLC with D.R. Horton as agent at Putnam County
+            Blvd / East River Road. Planning Commission recommended a 160-unit cap (Nov 4, 2026);
+            Dec 8 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022. Staff materials
+            also discuss up to 189 site-built homes — that figure is not stored as a lot count here.
+            Separate from Alford Farms and from PUD26-000003. Not selling.
+          </p>
+          <p className="mt-2 text-base text-muted">
+            Related:{" "}
+            <Link
+              to="/developments/$slug"
+              params={{ slug: "fulwood-wright-east-river" }}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              PUD26-000003 Fullwood Wright
+            </Link>
+            {" · "}
+            <Link
+              to="/developments/$slug"
+              params={{ slug: "east-river-road" }}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              East River Road index
+            </Link>
+            {" · "}
+            <Link
+              to="/putnam-county-development-tracker"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Hearing calendar
+            </Link>
+          </p>
+        </>
       ) : project.slug === "fulwood-wright-east-river" ? (
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Putnam case PUD26-000003 — Fullwood Wright Properties on about 175 acres along East River
-          Road / Fulwood Road (old River Bend Estates area). On the Dec 9, 2026 Planning Commission
-          agenda. Staff draft unit maxima are filing figures only — not a recorded plat and not
-          selling.
+        <>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            Putnam case PUD26-000003 — Fullwood Wright Properties on about 175 acres along East
+            River Road / Fulwood Road (old River Bend Estates area). On the Dec 9, 2026 Planning
+            Commission agenda. Staff draft unit maxima are filing figures only — lot fields stay
+            blank until final action. Not a recorded plat and not selling.
+          </p>
+          <p className="mt-2 text-base text-muted">
+            Related:{" "}
+            <Link
+              to="/developments/$slug"
+              params={{ slug: "b-and-r-east-palatka-pud" }}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              PUD26-000006 BNR / Horton
+            </Link>
+            {" · "}
+            <Link
+              to="/developments/$slug"
+              params={{ slug: "east-river-road" }}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              East River Road index
+            </Link>
+          </p>
+        </>
+      ) : project.slug === "east-river-road" ? (
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+          Open the published East River Road cases:{" "}
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "b-and-r-east-palatka-pud" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            PUD26-000006 (BNR / Horton)
+          </Link>
+          {" and "}
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "fulwood-wright-east-river" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            PUD26-000003 (Fullwood Wright)
+          </Link>
+          .
         </p>
       ) : null}
 

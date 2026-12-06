@@ -176,6 +176,14 @@ export const SEED_UPDATES: {
     sourceLabel: "Putnam file viewer + Century Complete pages + CivicClerk",
     createdAt: "2026-12-06T05:30:00.000Z",
   },
+  {
+    projectSlug: "b-and-r-east-palatka-pud",
+    title: "Correction: 189-home figure is not a lot-count entitlement",
+    body: "Accuracy fix after the Dec 8 packet publish: Planning Commission recommended a 160-unit maximum for PUD26-000006, and that is the only figure stored in lot fields. Staff materials discuss an applicant desire for up to 189 site-built homes — keep that in narrative copy only. Storing 189 under “lots at rezoning” would misread desire as entitlement. Round-seven Dec 6 recheck found no newer agendas/minutes beyond the Dec 8/9 packets already logged; builders unchanged; Dec 10/22 still upcoming without new packets.",
+    kind: "whats_new",
+    sourceLabel: "Editorial correction + Putnam Dec 8 BOCC staff report",
+    createdAt: "2026-12-06T08:20:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

@@ -325,7 +325,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       [
         row.slug,
         row.latestSummary,
-        "2026-12-06T05:30:00.000Z",
+        "2026-12-06T08:20:00.000Z",
         row.unitsNote ?? null,
         row.locationLabel ?? null,
         row.status ?? null,
@@ -402,6 +402,27 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        )`,
   );
 
+  // PUD26-000006: keep PC-recommended 160 in lots_current; never store the 189
+  // applicant-desire figure in lots_rezoning (that label implies entitlement).
+  await sql.query(
+    `update projects
+     set lots_current = 160,
+         lots_rezoning = null,
+         updated_at = now()
+     where slug = 'b-and-r-east-palatka-pud'
+       and (lots_current is distinct from 160 or lots_rezoning is not null)`,
+  );
+
+  // PUD26-000003: draft staff maxima stay in copy only until final action.
+  await sql.query(
+    `update projects
+     set lots_current = null,
+         lots_rezoning = null,
+         updated_at = now()
+     where slug = 'fulwood-wright-east-river'
+       and (lots_current is not null or lots_rezoning is not null)`,
+  );
+
   // Interlachen is existing-market context, not a selling community on this tracker.
   await sql.query(
     `update projects
@@ -467,9 +488,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-06T05:30:00.000Z'
+     set value = '2026-12-06T08:20:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-06T05:30:00.000Z')`,
+       and (value is null or value < '2026-12-06T08:20:00.000Z')`,
   );
 
   await syncSources(sql);
