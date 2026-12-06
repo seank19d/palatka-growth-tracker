@@ -16,11 +16,11 @@ export const SEED_UPDATES: {
   },
   {
     projectSlug: "east-river-road",
-    title: "Second Horton site remains unconfirmed in county ordinances",
-    body: "The 189-home East River Road report is still on the watch list. We have not matched it to a published PUD case number. That is the whole update: absence of a filing is itself information. Separately, PUD26-000006 (B & R / D.R. Horton, up to 160 homes) is a different East Palatka case that did reach Planning Commission in November 2026.",
+    title: "East River Road index now points to published PUD26 cases",
+    body: "This page is a corridor index, not a separate entitlement. The Horton / Putnam County Blvd corridor matches published PUD26-000006 (BNR Palatka LLC / D.R. Horton agent; PC recommended 160 units; Dec 8 BOCC Meeting 1 of 2 under draft Ordinance 2026-022). Separately, PUD26-000003 (Fullwood Wright) is on the Dec 9 Planning Commission agenda for about 175 acres on East River Road / Fulwood Road. Open those project pages for case IDs — do not treat older rumor lot counts as entitlements here.",
     kind: "whats_new",
-    sourceLabel: "Tracker review",
-    createdAt: "2026-01-20T12:00:00.000Z",
+    sourceLabel: "Putnam Dec 8/9 agenda packets + editorial index correction",
+    createdAt: "2026-12-06T14:20:00.000Z",
   },
   {
     projectSlug: "gilbert-road-tract",
@@ -65,7 +65,7 @@ export const SEED_UPDATES: {
   {
     projectSlug: "b-and-r-east-palatka-pud",
     title: "Planning Commission recommends PUD26-000006 (up to 160 homes)",
-    body: "On November 4, 2026 the Putnam County Planning Commission recommended approval of PUD26-000006 for B and R Properties / D.R. Horton — a single-family subdivision of up to 160 homes on about 55.5 acres in East Palatka, converting a proposed manufactured-home park plan. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC makes the final call; this site has not confirmed an ordinance number yet. Keep separate from the unconfirmed East River Road watch item.",
+    body: "On November 4, 2026 the Putnam County Planning Commission recommended approval of PUD26-000006 for BNR Palatka LLC / D.R. Horton — a single-family subdivision of up to 160 homes on about 55.5 acres in East Palatka, converting a proposed manufactured-home park plan. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC makes the final call; this site has not confirmed an ordinance number yet. The East River Road corridor index points here and to PUD26-000003 — it is not a separate unmatched rumor file.",
     kind: "whats_new",
     sourceLabel: "Planning Commission meeting coverage",
     createdAt: "2026-11-05T12:00:00.000Z",
@@ -183,6 +183,14 @@ export const SEED_UPDATES: {
     kind: "whats_new",
     sourceLabel: "Editorial correction + Putnam Dec 8 BOCC staff report",
     createdAt: "2026-12-06T08:20:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Round-nine Dec 6 afternoon: no new packets; card/index accuracy fixes",
+    body: "Afternoon Dec 6, 2026 recheck after the cron SQL fix: Putnam Dec 8/9 packets unchanged, no Dec 22 agenda yet, City Dec 10 still agenda-only for Ordinance 2026-47, Collection still from $198,888 with 1408 Carr St move-in, Nobles still Sold Out / New Releases, no Horton Palatka listing, no newer Alford SJRWMD sequence. Site fixes: directory cards no longer truncate at “D.R.” initials, and the East River Road index What’s New no longer claims the corridor is unmatched to a PUD case.",
+    kind: "whats_new",
+    sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + editorial accuracy pass",
+    createdAt: "2026-12-06T14:20:00.000Z",
   },
 ];
 

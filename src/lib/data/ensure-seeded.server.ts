@@ -325,7 +325,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       [
         row.slug,
         row.latestSummary,
-        "2026-12-06T08:20:00.000Z",
+        "2026-12-06T14:20:00.000Z",
         row.unitsNote ?? null,
         row.locationLabel ?? null,
         row.status ?? null,
@@ -486,11 +486,41 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        )`,
   );
 
+  // East River Road is a corridor index for published PUD26 cases — drop pre-match rumor copy.
+  await sql.query(
+    `delete from project_updates
+     where title = 'Second Horton site remains unconfirmed in county ordinances'`,
+  );
+  await sql.query(
+    `delete from project_milestones
+     where project_id in (select id from projects where slug = 'east-river-road')
+       and (
+         title ilike '%189-home%'
+         or body ilike '%have not matched it to a published PUD%'
+         or body ilike '%No ordinance number is attached in our file yet%'
+       )`,
+  );
+  await sql.query(
+    `update project_updates
+     set body = $2
+     where title = $1`,
+    [
+      "Planning Commission recommends PUD26-000006 (up to 160 homes)",
+      "On November 4, 2026 the Putnam County Planning Commission recommended approval of PUD26-000006 for BNR Palatka LLC / D.R. Horton — a single-family subdivision of up to 160 homes on about 55.5 acres in East Palatka, converting a proposed manufactured-home park plan. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC makes the final call; this site has not confirmed an ordinance number yet. The East River Road corridor index points here and to PUD26-000003 — it is not a separate unmatched rumor file.",
+    ],
+  );
+  await sql.query(
+    `update projects
+     set name = 'BNR / D.R. Horton East Palatka PUD', updated_at = now()
+     where slug = 'b-and-r-east-palatka-pud'
+       and name is distinct from 'BNR / D.R. Horton East Palatka PUD'`,
+  );
+
   await sql.query(
     `update site_settings
-     set value = '2026-12-06T08:20:00.000Z'
+     set value = '2026-12-06T14:20:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-06T08:20:00.000Z')`,
+       and (value is null or value < '2026-12-06T14:20:00.000Z')`,
   );
 
   await syncSources(sql);

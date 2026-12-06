@@ -39,13 +39,18 @@ export function formatMoney(value: number | null | undefined): string {
   }).format(value);
 }
 
-/** First 1–2 sentences for homepage/directory cards (full narrative stays on the project page). */
+/**
+ * First 1–2 sentences for homepage/directory cards (full narrative stays on the project page).
+ * Do not treat single-letter initials (D.R., T., U.S.) as sentence ends — that used to
+ * truncate BNR / Horton cards at "D.R." on the developments hub.
+ */
 export function shortCardBlurb(text: string | null | undefined, max = 220): string {
   const t = String(text ?? "")
     .replace(/\s+/g, " ")
     .trim();
   if (!t) return "";
-  const parts = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  // Split on .!? + space only when the period is not an initial like "D." / "R." / "T.".
+  const parts = t.split(/(?<=[.!?])(?<![A-Z]\.)\s+/).filter(Boolean);
   let out = parts.slice(0, 2).join(" ");
   if (!out) out = t;
   if (out.length <= max) return out;

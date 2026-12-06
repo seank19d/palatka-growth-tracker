@@ -273,7 +273,11 @@ function ProjectPage() {
 
       <div className="mt-8">
         <StatusPipeline current={project.status} />
-        <p className="mt-2 text-base text-muted">{STATUS_META[project.status].hint}</p>
+        <p className="mt-2 text-base text-muted">
+          {project.slug === "east-river-road"
+            ? "Corridor index for published East River Road filings — not a separate entitlement."
+            : STATUS_META[project.status].hint}
+        </p>
       </div>
 
       {keysProducts?.length &&

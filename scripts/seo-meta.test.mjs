@@ -218,6 +218,20 @@ test("East River Road seed sync clears rumored lot counts", () => {
   assert.match(voice, /slug: "east-river-road"/);
 });
 
+test("round-nine retires unmatched East River rumor copy and fixes D.R. card blurbs", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /East River Road index now points to published PUD26 cases/);
+  assert.doesNotMatch(meta, /have not matched it to a published PUD case number/);
+  assert.match(meta, /Round-nine Dec 6 afternoon/);
+
+  const seed = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(seed, /Second Horton site remains unconfirmed in county ordinances/);
+  assert.match(seed, /BNR \/ D\.R\. Horton East Palatka PUD/);
+
+  const format = readFileSync(join(root, "src/lib/format.ts"), "utf8");
+  assert.match(format, /\(\?<!\[A-Z\]\\\.\)/);
+});
+
 test("about page documents freshness grades and Florida-only gate", () => {
   const about = readFileSync(join(root, "src/routes/about.tsx"), "utf8");
   assert.match(about, /FRESHNESS_STALE_DAYS/);
