@@ -13,11 +13,15 @@ function sellingAnswer(status: Project["status"]): { label: string; detail: stri
 export function ProjectAnswerBar({ project }: { project: Project }) {
   const selling = sellingAnswer(project.status);
   const lots = project.lotsCurrent ?? project.lotsRezoning;
+  const statusHint =
+    project.slug === "east-river-road"
+      ? "Corridor index for published East River Road filings — not a separate entitlement"
+      : STATUS_META[project.status].hint;
   const cells = [
     {
       label: "Status",
       value: STATUS_META[project.status].label,
-      hint: STATUS_META[project.status].hint,
+      hint: statusHint,
     },
     {
       label: "Selling homes?",
