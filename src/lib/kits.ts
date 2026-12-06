@@ -646,7 +646,7 @@ export const MOVE: KitDef = {
   path: "/move",
   kicker: "The truck",
   title: "Moving to Palatka",
-  lede: "People come from Jacksonville, St. Augustine, Ohio, a lease that’s up. The truck still sits in Florida heat, and the first night is humid whether the house is new or not. Still picking a community? The Collection (Century Complete; Cecille Ave sales address) and Nobles Crossing on Newcastle Road are listed as selling. Alford Farms in East Palatka is a Putnam PUD with an issued SJRWMD ERP and no recorded plat — not a closing date. Clay Electric and FPL both serve Putnam; the line on the parcel decides which, not the word “Palatka” on the listing. Tell me where you’re coming from and what’s waiting. I’ll put together what goes on the truck and what should already be at the house.",
+  lede: "People come from Jacksonville, St. Augustine, Ohio, a lease that’s up. The truck still sits in Florida heat, and the first night is humid whether the house is new or not. Still picking a community? The Collection (Century Complete; Cecille Ave sales address) is listed as selling. Nobles Crossing on Newcastle Road still publishes plans but recently showed a sold-out / new-releases banner — confirm inventory live. Alford Farms in East Palatka is a Putnam PUD with an issued SJRWMD ERP and no recorded plat — not a closing date. Clay Electric and FPL both serve Putnam; the line on the parcel decides which, not the word “Palatka” on the listing. Tell me where you’re coming from and what’s waiting. I’ll put together what goes on the truck and what should already be at the house.",
   seoTitle: "Moving to Palatka, Florida: what to pack and what to have waiting",
   seoDescription:
     "Moving to Palatka or East Palatka: what to pack, first-night humidity, city vs well, Collection vs Nobles Crossing vs Alford Farms timing, and Clay Electric vs FPL. Amazon links; we may earn a commission.",
@@ -749,7 +749,7 @@ export const MOVE: KitDef = {
     {
       question: "Is Palatka a good place to move right now?",
       answer:
-        "If you need keys this year, The Collection at Palatka and Nobles Crossing (Newcastle Road) are on the builder site as selling. Alford Farms in East Palatka is a 2024 PUD with an issued SJRWMD ERP and no recorded plat — not a closing date. Decode a street if you have one, and check whether you’re on city water or a well.",
+        "If you need keys this year, The Collection at Palatka is listed as selling. Nobles Crossing (Newcastle Road) still publishes plans but recently showed a sold-out / new-releases banner — confirm inventory live. Alford Farms in East Palatka is a 2024 PUD with an issued SJRWMD ERP and no recorded plat — not a closing date. Decode a street if you have one, and check whether you’re on city water or a well.",
     },
     {
       question: "I’m moving in September. Is that storm season?",
@@ -790,7 +790,7 @@ export const MOVE: KitDef = {
       return {
         kicker: "Still looking",
         headline: "Get the house straight before you fill a truck.",
-        body: "Collection and Nobles Crossing are listed as selling. Alford is still a Putnam file. Buy boxes whenever — they don’t go bad. Don’t time a lease to a sales date that isn’t public. When you have a street, check city water vs well, and whether Clay Electric or FPL serves the line.",
+        body: "Collection is listed as selling; re-check Nobles inventory on the builder page. Alford is still a Putnam file. Buy boxes whenever — they don’t go bad. Don’t time a lease to a sales date that isn’t public. When you have a street, check city water vs well, and whether Clay Electric or FPL serves the line.",
         points: [
           "Buy now or wait is the timeline tool on this site.",
           "A street decoder will tell you city vs unincorporated.",
@@ -826,7 +826,7 @@ export const MOVE: KitDef = {
       return {
         kicker: "In-town new construction",
         headline: "Get the truck right, then walk the house with a real kit in your hand.",
-        body: "In-town new construction here usually means The Collection (Cecille Ave / Carr Street footprint) or Nobles Crossing (Newcastle Road) — both Century Complete and on the builder site as selling. Heat still eats cheap boxes on the way in. Protectors on the beds the first night. The builder walkthrough is its own list — tester, caulk, a stool — and it’s worth doing before the sofa comes off the truck.",
+        body: "In-town new construction here usually means The Collection (Cecille Ave / Carr Street footprint) or Nobles Crossing (Newcastle Road) — both Century Complete. Collection is listed as selling; Nobles recently showed a sold-out / new-releases banner, so confirm inventory live. Heat still eats cheap boxes on the way in. Protectors on the beds the first night. The builder walkthrough is its own list — tester, caulk, a stool — and it’s worth doing before the sofa comes off the truck.",
         points: [
           "Take photos on walkthrough day, one room at a time.",
           "West glass in these houses works the A/C. That’s the summer list.",

@@ -200,6 +200,14 @@ export const SEED_UPDATES: {
     sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + editorial clarity pass",
     createdAt: "2026-12-06T17:10:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Round-eleven Dec 6 night: no new packets; Nobles selling copy corrected",
+    body: "Late Dec 6, 2026 public-source pass: Putnam file viewer still shows Dec 8 BOCC agenda IDs 6401/6400 and Dec 9 PC agenda ID 6399 — no Dec 22 agenda. City Dec 10 CivicClerk event 1488 still agenda/packet only (files 2517/2518) for Ordinance 2026-47 first reading; no minutes. Collection still from $198,888 with 1408 Carr St move-in; Nobles still Sold Out / New Releases from about $304,990; no Horton Palatka listing; Alford SJRWMD still 224892-1/2/3. Accuracy fix: hub/kit/pack copy no longer says Nobles is simply “listed as selling” while the builder page shows the sold-out banner; East Palatka FAQ names published PUD26 cases instead of a soft “watch” label.",
+    kind: "whats_new",
+    sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + editorial accuracy pass",
+    createdAt: "2026-12-06T20:10:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

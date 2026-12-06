@@ -148,7 +148,8 @@ function DevelopmentsPage() {
         >
           PUD26-000003
         </Link>{" "}
-        on East River Road. Need keys this year? Collection and Nobles are listed as selling.
+        on East River Road. Need keys this year? Collection is listed as selling; re-check Nobles
+        inventory on the builder page (recent sold-out / new-releases banner).
       </p>
       <p className="mt-3 max-w-2xl text-lg text-muted">
         Every project currently published. Pipeline is still in the county file. Watch-list items
