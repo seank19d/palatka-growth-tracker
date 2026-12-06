@@ -336,7 +336,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "Is D.R. Horton the builder?",
     answer:
-      "County filings name D.R. Horton, Inc. as an agent on Alford Farms, and local reports also attach Horton to a possible 189-home site at East River Road. Horton is the agent of record. It is not listed as an open Palatka community on Horton’s site. Confirm there and with the county before treating it as shoppable.",
+      "County filings name D.R. Horton, Inc. as an agent on Alford Farms and on PUD26-000006 (BNR Palatka LLC) at Putnam County Blvd / East River Road. Horton is not listed as an open Palatka model-home community on Horton’s site. Confirm there and with the county before treating either file as shoppable.",
     sortOrder: 7,
   },
   {
@@ -348,7 +348,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "What new subdivisions are being built in East Palatka?",
     answer:
-      "The clearest large planned subdivision in the East Palatka public file is Alford Farms on SR 207 (PUD24-000004). A separate reported case, PUD26-000006 (B & R / D.R. Horton, up to 160 homes), reached Planning Commission in November 2026 — BOCC final action was not independently confirmed here. East River Road remains an unconfirmed watch lead. In-town Palatka already has Century Complete product at The Collection — that is Palatka city, not East Palatka.",
+      "The clearest large planned subdivision in the East Palatka public file is Alford Farms on SR 207 (PUD24-000004). Separate cases: PUD26-000006 (BNR / Horton at Putnam County Blvd / East River Road; PC recommended 160 units; Dec 8 BOCC first reading) and PUD26-000003 (Fullwood Wright on East River Road / Fulwood Road; Dec 9 Planning agenda). In-town Palatka already has Century Complete product at The Collection — that is Palatka city, not East Palatka.",
     sortOrder: 5,
   },
   {

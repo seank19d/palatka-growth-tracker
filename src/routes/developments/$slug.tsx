@@ -70,28 +70,34 @@ export const Route = createFileRoute("/developments/$slug")({
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
-                  title: "PUD26-000006 East Palatka: B & R / Horton file",
+                  title: "PUD26-000006 East Palatka: BNR / Horton file",
                   description:
-                    "Putnam Planning Commission recommended PUD26-000006 for up to 160 homes on about 55.5 acres in East Palatka (Nov 4, 2026). Not selling; BOCC final action not confirmed here.",
+                    "BNR Palatka LLC / D.R. Horton PUD26-000006 at Putnam County Blvd / East River Road — PC recommended 160 units; Dec 8 BOCC Meeting 1 of 2. Not selling.",
                 }
-              : p.slug === "east-river-road"
+              : p.slug === "fulwood-wright-east-river"
                 ? {
-                    title: "East River Road tract — unconfirmed Putnam FL watch",
+                    title: "PUD26-000003 East River Road: Fullwood Wright file",
                     description:
-                      "Reported East River Road housing concept without a confirmed PUD case number. Separate from PUD26-000006. Not selling.",
+                      "Fullwood Wright Properties PUD26-000003 — ~175 acres on East River Road / Fulwood Road on the Dec 9 Planning agenda. Filing figures only; not selling.",
                   }
-                : p.slug === "fairway-estates"
+                : p.slug === "east-river-road"
                   ? {
-                      title: "Fairway Estates Palatka: recorded plat status",
+                      title: "East River Road corridor — Putnam FL watch index",
                       description:
-                        "Fairway Estates, City of Palatka: recorded plat at Plat Book 7 / Page 17. City Commission accepted the final plat (Res 2025-R-32). Not listed as selling here.",
+                        "East River Road index pointing to PUD26-000006 (BNR/Horton) and PUD26-000003 (Fullwood Wright). Not selling.",
                     }
-                  : {
-                      title: `${p.name} in ${p.area}, FL — status and public record`,
-                      description: truncateMetaDescription(
-                        p.latestSummary ?? `${p.name} in ${p.area}, Putnam County, Florida.`,
-                      ),
-                    };
+                  : p.slug === "fairway-estates"
+                    ? {
+                        title: "Fairway Estates Palatka: recorded plat status",
+                        description:
+                          "Fairway Estates, City of Palatka: recorded plat at Plat Book 7 / Page 17. City Commission accepted the final plat (Res 2025-R-32). Not listed as selling here.",
+                      }
+                    : {
+                        title: `${p.name} in ${p.area}, FL — status and public record`,
+                        description: truncateMetaDescription(
+                          p.latestSummary ?? `${p.name} in ${p.area}, Putnam County, Florida.`,
+                        ),
+                      };
     return seo({ ...custom, path: `/developments/${p.slug}` });
   },
   component: ProjectPage,
@@ -180,9 +186,18 @@ function ProjectPage() {
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Putnam case PUD26-000006 — Planning Commission recommended approval Nov 4, 2026 for up to
-          160 single-family homes on about 55.5 acres in East Palatka. Separate from Alford Farms.
-          Not selling; BOCC final ordinance not confirmed here.
+          Putnam case PUD26-000006 — BNR Palatka LLC with D.R. Horton as agent at Putnam County
+          Blvd / East River Road. Planning Commission recommended a 160-unit cap (Nov 4, 2026);
+          Dec 8 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022. Staff materials
+          also discuss up to 189 site-built homes. Separate from Alford Farms and from PUD26-000003.
+          Not selling.
+        </p>
+      ) : project.slug === "fulwood-wright-east-river" ? (
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+          Putnam case PUD26-000003 — Fullwood Wright Properties on about 175 acres along East River
+          Road / Fulwood Road (old River Bend Estates area). On the Dec 9, 2026 Planning Commission
+          agenda. Staff draft unit maxima are filing figures only — not a recorded plat and not
+          selling.
         </p>
       ) : null}
 

@@ -24,11 +24,11 @@ export const SEED_UPDATES: {
   },
   {
     projectSlug: "gilbert-road-tract",
-    title: "Gilbert Road: CPA26/REZ26 records request — still not residential selling",
-    body: "A Putnam BOCC informational item on October 28, 2026 referenced a records request for CPA26-000004 and REZ26-000013 covering about 97 acres on or near Gilbert Road in East Palatka, including questions about data-center or industrial use. That is not a residential PUD approval and not homes for sale. This site keeps one Gilbert watch note — older duplicate digests are collapsed.",
+    title: "Gilbert Road CPA26/REZ26: WWTP expansion agenda — not residential selling",
+    body: "Dec 8, 2026 Putnam BOCC agenda Meeting 1 of 2 lists CPA26-000004 (draft Ordinance 2026-023) and REZ26-000013 (draft Ordinance 2026-024) for about 220.97 acres at 135 Gilbert Road and adjoining East Palatka parcels — Agriculture to Public Facilities / Public use, Heavy (P-2) to expand the county wastewater treatment plant beyond 500,000 gpd. That supersedes earlier Oct 28, 2026 informational copy about records requests. Not a residential PUD and not homes for sale. This site keeps one Gilbert watch note — older duplicate digests are collapsed.",
     kind: "whats_new",
-    sourceLabel: "Putnam BOCC informational item / meeting summary",
-    createdAt: "2026-10-28T18:00:00.000Z",
+    sourceLabel: "Putnam BOCC Dec 8, 2026 agenda packet (file viewer)",
+    createdAt: "2026-12-06T05:26:00.000Z",
   },
   {
     projectSlug: "collection-at-palatka",
@@ -151,6 +151,30 @@ export const SEED_UPDATES: {
     sourceLabel:
       "Century Complete pages + CivicClerk Dec 10 agenda + Putnam BOCC / Planning calendars",
     createdAt: "2026-12-06T02:20:00.000Z",
+  },
+  {
+    projectSlug: "b-and-r-east-palatka-pud",
+    title: "Dec 8 BOCC agenda: PUD26-000006 first reading (Meeting 1 of 2)",
+    body: "The Dec 8, 2026 Putnam BOCC agenda packet lists PUD26-000006 for BNR Palatka LLC (agent D.R. Horton / Crain T. Rogers) as Meeting 1 of 2 under draft Ordinance 2026-022 — about 55.5 acres at Putnam County Blvd / East River Road / W. Louis Broer Rd (parcel 05-10-27-0000-0070-0000). Staff materials discuss an applicant desire for up to 189 fee-simple site-built homes after a prior 160-unit leased manufactured-home settlement; Planning Commission recommended a 160-unit cap with lot-size, turn-lane, and phasing conditions. This is agenda material, not a final ordinance or plat.",
+    kind: "whats_new",
+    sourceLabel: "Putnam BOCC Dec 8, 2026 agenda packet (file viewer)",
+    createdAt: "2026-12-06T05:25:00.000Z",
+  },
+  {
+    projectSlug: "fulwood-wright-east-river",
+    title: "Dec 9 Planning agenda: PUD26-000003 Fullwood Wright on East River Road",
+    body: "The Dec 9, 2026 Putnam Planning Commission agenda includes PUD26-000003 for Fullwood Wright Properties, LLC — about 175 acres along East River Road / Fulwood Road in East Palatka (old River Bend Estates / REZ08-000006 area) seeking a new single-family PUD. Staff draft figures discuss maxima around 512–540 units; those are filing numbers only. Separate from PUD26-000006 (BNR / Horton) nearer Putnam County Blvd. Not selling.",
+    kind: "whats_new",
+    sourceLabel: "Putnam Planning Commission Dec 9, 2026 agenda packet (file viewer)",
+    createdAt: "2026-12-06T05:27:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Round-six Dec 6 pass: Dec 8/9 packets published; builders steady",
+    body: "Round-six public-source pass Dec 6, 2026: Putnam file viewer now carries the Dec 8 BOCC agenda (PUD26-000006 first reading; Gilbert WWTP CPA/REZ) and the Dec 9 Planning Commission agenda (PUD26-000003 Fullwood Wright; CPA26-000006 River Villas / CPA26-000007 Pilothouse). Century Complete Collection still from $198,888 with 1408 Carr St move-in; Nobles still Sold Out / New Releases from about $304,990. No newer Alford Farms SJRWMD decision or recorded plat. City Dec 10 water-capacity first reading remains upcoming.",
+    kind: "whats_new",
+    sourceLabel: "Putnam file viewer + Century Complete pages + CivicClerk",
+    createdAt: "2026-12-06T05:30:00.000Z",
   },
 ];
 

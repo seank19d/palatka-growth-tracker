@@ -76,12 +76,30 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is PUD26-000006 the same as Alford Farms?",
       answer:
-        "No. Alford Farms is PUD24-000004 on SR 207 / Alford Road. PUD26-000006 is a separate B and R Properties / D.R. Horton proposal for up to 160 single-family homes on about 55.5 acres in East Palatka. Planning Commission recommended approval on November 4, 2026; BOCC final action was not independently confirmed here.",
+        "No. Alford Farms is PUD24-000004 on SR 207 / Alford Road. PUD26-000006 is a separate BNR Palatka LLC / D.R. Horton (agent) case on about 55.5 acres at Putnam County Blvd / East River Road. Planning Commission recommended a 160-unit cap on November 4, 2026; the Dec 8, 2026 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022 — not a final adoption here.",
     },
     {
-      question: "Is the B & R / Horton East Palatka PUD selling yet?",
+      question: "Is the BNR / Horton East Palatka PUD selling yet?",
       answer:
-        "No. As of the December 2026 review on this site, it is a rezoning recommendation in the county file — not a recorded plat and not a sales opening.",
+        "No. As of the December 2026 review on this site, it is a rezoning case in the county file (BOCC first reading scheduled Dec 8) — not a recorded plat and not a sales opening.",
+    },
+    {
+      question: "Is it 160 homes or 189?",
+      answer:
+        "Planning Commission recommended a 160-unit maximum. Dec 8 BOCC staff materials discuss an applicant desire for up to 189 fee-simple site-built homes. Treat 189 as discussion in the packet until a final ordinance confirms a number.",
+    },
+  ],
+
+  "fulwood-wright-east-river": [
+    {
+      question: "Is PUD26-000003 the same as PUD26-000006?",
+      answer:
+        "No. PUD26-000003 is Fullwood Wright Properties on about 175 acres along East River Road / Fulwood Road (old River Bend Estates area). PUD26-000006 is BNR / Horton nearer Putnam County Blvd. Different applicants and acreages.",
+    },
+    {
+      question: "Are Fullwood Wright / East River Road homes for sale?",
+      answer:
+        "No. The Dec 9, 2026 Planning Commission agenda carries the filing — not a recorded plat or sales opening. Staff draft unit maxima are not confirmed entitlements.",
     },
   ],
 
@@ -119,7 +137,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is D.R. Horton building on East River Road?",
       answer:
-        "Local reports have described a roughly 189-home Horton plan near Putnam County Blvd and East River Road. No ordinance number is attached yet. Status stays reported until a county case is in the file.",
+        "The Horton / Putnam County Blvd corridor is published as PUD26-000006 (BNR Palatka LLC / D.R. Horton agent). Staff materials discuss up to 189 site-built homes; Planning Commission recommended a 160-unit cap. Separately, PUD26-000003 (Fullwood Wright) is a different East River Road / Fulwood Road filing on the Dec 9 Planning agenda. Neither is selling here.",
     },
   ],
 };
