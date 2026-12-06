@@ -518,9 +518,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-06T14:20:00.000Z'
+     set value = '2026-12-06T17:10:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-06T14:20:00.000Z')`,
+       and (value is null or value < '2026-12-06T17:10:00.000Z')`,
   );
 
   await syncSources(sql);
