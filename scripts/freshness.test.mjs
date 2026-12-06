@@ -38,6 +38,20 @@ function summarizeFreshness(reports) {
   };
 }
 
+function formatFreshnessLine(summary, stalePreview = 4) {
+  const parts = [
+    `${summary.fresh} fresh`,
+    `${summary.aging} aging`,
+    `${summary.stale} stale`,
+  ];
+  if (summary.unknown) parts.push(`${summary.unknown} unchecked`);
+  let line = `Data freshness: ${parts.join(" · ")}`;
+  if (summary.staleSlugs.length) {
+    line += ` (review: ${summary.staleSlugs.slice(0, stalePreview).join(", ")})`;
+  }
+  return `${line}.`;
+}
+
 test("gradeFreshness thresholds", () => {
   assert.equal(gradeFreshness(0), "fresh");
   assert.equal(gradeFreshness(14), "fresh");
@@ -65,6 +79,20 @@ test("buildFreshnessReport flags stale source checks", () => {
   assert.deepEqual(summary.staleSlugs, ["east-river-road"]);
 });
 
+test("formatFreshnessLine summarizes grades for landings", () => {
+  const line = formatFreshnessLine({
+    total: 3,
+    fresh: 1,
+    aging: 1,
+    stale: 1,
+    unknown: 0,
+    staleSlugs: ["east-river-road"],
+  });
+  assert.match(line, /^Data freshness: 1 fresh · 1 aging · 1 stale/);
+  assert.match(line, /review: east-river-road/);
+  assert.match(line, /\.$/);
+});
+
 test("freshness.ts is exported from the app data layer", async () => {
   const { readFileSync } = await import("node:fs");
   const { dirname, join } = await import("node:path");
@@ -73,5 +101,6 @@ test("freshness.ts is exported from the app data layer", async () => {
   const src = readFileSync(join(root, "src/lib/data/freshness.ts"), "utf8");
   assert.match(src, /export function buildFreshnessReport/);
   assert.match(src, /export function summarizeFreshness/);
+  assert.match(src, /export function formatFreshnessLine/);
   assert.match(src, /FRESHNESS_STALE_DAYS/);
 });

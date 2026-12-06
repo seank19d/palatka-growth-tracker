@@ -117,6 +117,7 @@ export function itemListJsonLd(
 export const ORG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "NewsMediaOrganization",
+  "@id": `${SITE_URL}/#organization`,
   name: APP_NAME,
   url: SITE_URL,
   logo: {
@@ -139,4 +140,17 @@ export const ORG_JSON_LD = {
     addressCountry: "US",
   },
 };
+
+/** Sitewide WebSite node — pairs with ORG_JSON_LD for crawlers. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: APP_NAME,
+    url: SITE_URL,
+    description: APP_DESCRIPTION,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en-US",
+  };
+}
 

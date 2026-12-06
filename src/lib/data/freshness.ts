@@ -64,3 +64,21 @@ export function summarizeFreshness(reports: FreshnessReport[]) {
     staleSlugs: reports.filter((r) => r.grade === "stale").map((r) => r.slug),
   };
 }
+
+/** One-line status for landing pages (screen readers + scanners). */
+export function formatFreshnessLine(
+  summary: ReturnType<typeof summarizeFreshness>,
+  stalePreview = 4,
+): string {
+  const parts = [
+    `${summary.fresh} fresh`,
+    `${summary.aging} aging`,
+    `${summary.stale} stale`,
+  ];
+  if (summary.unknown) parts.push(`${summary.unknown} unchecked`);
+  let line = `Data freshness: ${parts.join(" · ")}`;
+  if (summary.staleSlugs.length) {
+    line += ` (review: ${summary.staleSlugs.slice(0, stalePreview).join(", ")})`;
+  }
+  return `${line}.`;
+}
