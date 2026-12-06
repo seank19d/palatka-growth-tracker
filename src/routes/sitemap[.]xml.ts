@@ -48,7 +48,8 @@ export const Route = createFileRoute("/sitemap.xml")({
               p.slug === "alford-farms" ||
               p.slug === "collection-at-palatka" ||
               p.slug === "nobles-crossing" ||
-              p.slug === "b-and-r-east-palatka-pud"
+              p.slug === "b-and-r-east-palatka-pud" ||
+              p.slug === "fulwood-wright-east-river"
                 ? "0.95"
                 : "0.7",
           })),

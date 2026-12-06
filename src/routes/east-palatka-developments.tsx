@@ -20,7 +20,7 @@ const PAGE_FAQS = [
   {
     question: "What is the difference between Alford Farms and PUD26-000006?",
     answer:
-      "Alford Farms is PUD24-000004 on SR 207 / Alford Road with an issued SJRWMD ERP. PUD26-000006 is a separate B & R / D.R. Horton East Palatka recommendation for up to 160 homes — BOCC final action was not independently confirmed here as of the December 6, 2026 round-five pass (next regular BOCC listed December 22).",
+      "Alford Farms is PUD24-000004 on SR 207 / Alford Road with an issued SJRWMD ERP. PUD26-000006 is a separate BNR / D.R. Horton case at Putnam County Blvd / East River Road (PC recommended 160 units; Dec 8 BOCC first reading scheduled). PUD26-000003 (Fullwood Wright) is another East River Road filing on the Dec 9 Planning agenda.",
   },
 ] as const;
 
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/east-palatka-developments")({
     seo({
       title: "East Palatka subdivisions and planned housing",
       description:
-        "East Palatka pipeline: Alford Farms PUD24-000004 (ERP issued/transferred), reported PUD26-000006, and unconfirmed East River Road — entitlements, not homes for sale.",
+        "East Palatka pipeline: Alford Farms PUD24-000004, PUD26-000006 (BNR/Horton; Dec 8 BOCC first reading), and PUD26-000003 (Fullwood Wright) — entitlements and agenda filings, not homes for sale.",
       path: "/east-palatka-developments",
     }),
   component: EastPalatkaDevelopmentsPage,
@@ -84,6 +84,13 @@ function EastPalatkaDevelopmentsPage() {
           className="font-medium text-primary underline-offset-4 hover:underline"
         >
           PUD26-000006 file
+        </Link>
+        <Link
+          to="/developments/$slug"
+          params={{ slug: "fulwood-wright-east-river" }}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          PUD26-000003 file
         </Link>
         <Link to="/whats-new" className="font-medium text-primary underline-offset-4 hover:underline">
           Latest updates

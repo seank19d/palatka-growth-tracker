@@ -160,6 +160,25 @@ test("round-five seed notes water-capacity agenda without calling it adopted", (
   assert.match(meta, /Round-five Dec 6 pass/);
 });
 
+test("round-six seed publishes Dec 8/9 Putnam packet facts carefully", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /PUD26-000006 first reading/);
+  assert.match(meta, /draft Ordinance 2026-022/);
+  assert.match(meta, /not a final ordinance/);
+  assert.match(meta, /PUD26-000003 Fullwood Wright/);
+  assert.match(meta, /WWTP expansion/);
+
+  const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
+  assert.match(projects, /slug: "fulwood-wright-east-river"/);
+  assert.match(projects, /BNR Palatka LLC/);
+  assert.match(projects, /lotsRezoning: 189/);
+
+  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
+  assert.match(voice, /slug: "fulwood-wright-east-river"/);
+  assert.match(voice, /220\.97 acres at 135 Gilbert Road/);
+  assert.doesNotMatch(voice, /next regular BOCC listed Dec 22/);
+});
+
 test("Gilbert Road has a single curated What's New note after seed sync", () => {
   const seed = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(seed, /Keep a single Gilbert Road What's New note/);

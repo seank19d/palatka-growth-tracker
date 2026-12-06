@@ -21,7 +21,12 @@ const PAGE_FAQS = [
   {
     question: "Has PUD26-000006 been approved by the Board of County Commissioners?",
     answer:
-      "Not in sources independently confirmed here. Putnam County Planning Commission recommended approval on November 4, 2026. As of the December 6, 2026 round-five pass, no BOCC ordinance was verified; the next regular BOCC meeting was still listed for December 22, 2026.",
+      "Not as a final ordinance in sources confirmed here. Planning Commission recommended a 160-unit cap on November 4, 2026. The December 8, 2026 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022 for BNR Palatka LLC / D.R. Horton — first reading material, not a recorded plat or sales opening.",
+  },
+  {
+    question: "What is PUD26-000003 on East River Road?",
+    answer:
+      "A separate Dec 9, 2026 Planning Commission agenda item for Fullwood Wright Properties, LLC — about 175 acres along East River Road / Fulwood Road (old River Bend Estates area). Staff draft figures discuss maxima around 512–540 units; those are filing numbers only and are not homes for sale.",
   },
   {
     question: "Is the City of Palatka pausing new water connections?",

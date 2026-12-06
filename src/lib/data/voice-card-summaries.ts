@@ -40,10 +40,12 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "gilbert-road-tract",
     latestSummary:
-      "Gilbert Road remains a watch item, not a residential sales community. An Oct 28, 2026 Putnam BOCC informational item referenced records requests for CPA26-000004 and REZ26-000013 (~97 acres on or near Gilbert Road in East Palatka) in connection with data-center / industrial questions — not a confirmed residential PUD or home-sale opening. Status stays concept until a Florida residential case and housing scope are independently confirmed.",
+      "Gilbert Road is not a residential sales community. The Dec 8, 2026 Putnam BOCC agenda (Meeting 1 of 2) carries CPA26-000004 (draft Ordinance 2026-023) and REZ26-000013 (draft Ordinance 2026-024) for about 220.97 acres at 135 Gilbert Road and adjoining parcels in East Palatka — a future-land-use change from Agriculture to Public Facilities and a rezone from AG to Public use, Heavy (P-2) to expand the county wastewater treatment plant beyond 500,000 gpd. That is a Type 4 community facility, not homes for sale. Earlier Oct 28, 2026 informational copy about records requests is superseded by these agenda materials.",
     status: "concept",
     confidence: "watch",
-    countyCase: "CPA26-000004 / REZ26-000013 (reported)",
+    countyCase: "CPA26-000004 / REZ26-000013",
+    locationLabel: "135 Gilbert Road area, East Palatka",
+    acres: 220.97,
   },
   {
     slug: "nobles-crossing",
@@ -56,14 +58,15 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "east-river-road",
     latestSummary:
-      "Community reports describe a possible D.R. Horton plan near Putnam County Boulevard and East River Road in East Palatka. No published PUD ordinance or SJRWMD file number has been matched here. The rumored ~189-home figure is not treated as a confirmed lot count on this site. Keep separate from PUD26-000006 (B & R / Horton, up to 160 homes — Planning Commission recommendation Nov 4, 2026). Not selling.",
+      "East River Road is no longer an orphan rumor file. The Horton / Putnam County Blvd corridor matches published PUD26-000006 (BNR Palatka LLC / D.R. Horton agent) — Dec 8, 2026 BOCC Meeting 1 of 2; Planning Commission recommended a 160-unit cap even though staff materials discuss an applicant desire for up to 189 site-built homes. Separately, Dec 9 Planning Commission agenda PUD26-000003 (Fullwood Wright Properties, LLC) seeks a new single-family PUD on about 175 acres along East River Road / Fulwood Road (old River Bend Estates area) with staff-noted maxima around 512–540 units in the draft agreement — not an approved ordinance and not selling. Use the dedicated project pages for case IDs; keep lot fields blank here.",
     unitsNote:
-      "Reported concept only. Lot counts stay blank until a county case and layout appear in the public file.",
+      "Watch index only. Confirmed East River Road filings live on PUD26-000006 and PUD26-000003 pages — do not treat rumored unit counts as entitlements here.",
     status: "concept",
     confidence: "watch",
     lotsCurrent: null,
     lotsRezoning: null,
-    builder: "D.R. Horton (reported)",
+    builder: null,
+    locationLabel: "East River Road corridor, East Palatka",
   },
   {
     slug: "beverlys-crossing",
@@ -75,12 +78,38 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "b-and-r-east-palatka-pud",
     latestSummary:
-      "A second East Palatka Horton-linked PUD is now in the county file as PUD26-000006 (also styled PUD 26-00006 in some write-ups). On November 4, 2026 the Putnam County Planning Commission recommended approval for B and R Properties / D.R. Horton to create a single-family subdivision of up to 160 homes on about 55.5 acres, converting land previously planned as a manufactured-home park. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes installed with initial Phase 1 infrastructure. The Board of County Commissioners makes the final decision — this site has not independently confirmed a BOCC ordinance number yet (round-five Dec 6, 2026 check; next regular BOCC listed Dec 22). This is separate from Alford Farms (PUD24-000004) and from the unconfirmed East River Road watch item. Not selling.",
+      "PUD26-000006 (BNR Palatka LLC; agent Crain T. Rogers / D.R. Horton, Inc.) is on the Dec 8, 2026 Putnam BOCC agenda as Meeting 1 of 2 under draft Ordinance 2026-022 — not a final adoption. About 55.5 acres at the northwest corner of Putnam County Boulevard and W. Louis Broer Road, bordered by East River Road (parcel 05-10-27-0000-0070-0000). Staff report: prior settlement PUD23-000001 allowed 160 leased manufactured homes; applicant now seeks fee-simple site-built homes, with staff text discussing up to 189 units. Planning Commission (Nov 4, 2026) unanimously recommended approval subject to an amended development agreement capping units at 160, with 5,000 sq ft / 50-foot lots, Phase 1 turn lanes, and Phase 1 at least 80 homes. No recorded plat and not selling. Separate from Alford Farms and from Dec 9’s PUD26-000003 Fullwood Wright filing.",
     unitsNote:
-      "Planning Commission materials and meeting summaries describe a single-family subdivision of up to 160 homes on about 55.5 acres, converting a proposed manufactured-home park plan. Conditions reported with the recommendation include 5,000 sq ft minimum lots, 50-foot minimum width, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC final action was not independently confirmed in the Dec 6, 2026 round-five pass (next regular BOCC listed Dec 22).",
+      "Planning Commission recommended a 160-unit maximum (Nov 4, 2026). Dec 8 BOCC staff materials also discuss an applicant desire for up to 189 site-built homes; concept sheets in the packet show 188/189 figures. Until a final ordinance and plat are confirmed, treat 160 as the PC-recommended cap and 189 as applicant/staff discussion — not an adopted entitlement.",
     status: "rezoning",
     countyCase: "PUD26-000006",
+    confidence: "confirmed",
+    locationLabel: "Putnam County Blvd / East River Road / W. Louis Broer Rd, East Palatka",
+    acres: 55.5,
+    lotsCurrent: 160,
+    lotsRezoning: 189,
+    builder: "D.R. Horton, Inc. (agent)",
+    developer: "BNR Palatka LLC",
+    lat: 29.6755,
+    lng: -81.582,
+  },
+  {
+    slug: "fulwood-wright-east-river",
+    latestSummary:
+      "PUD26-000003 (Fullwood Wright Properties, LLC; agent Douglas Law Firm) appears on the Dec 9, 2026 Putnam Planning Commission agenda: rezone about 175 acres from PUD to PUD for a new single-family subdivision along East River Road / Fulwood Road in East Palatka (old River Bend Estates / REZ08-000006 area; Urban Reserve FLU). Staff analysis cites a draft development-agreement maximum of 540 units (4.0/acre) and a phasing schedule nearer 512 units — those are filing figures, not a BOCC ordinance or recorded plat. Not selling. Separate from PUD26-000006 (BNR / Horton) closer to Putnam County Blvd.",
+    unitsNote:
+      "Dec 9, 2026 Planning Commission staff report discusses up to 540 units over ~175 acres in the draft agreement, with phasing nearer 512. Underlying River Bend Estates policy language references a larger historic area cap. None of those figures are confirmed entitlements on this site until final action and a plat.",
+    status: "rezoning",
+    countyCase: "PUD26-000003",
     confidence: "reported",
+    locationLabel: "East River Road / Fulwood Road, East Palatka",
+    acres: 175,
+    lotsCurrent: null,
+    lotsRezoning: 540,
+    builder: null,
+    developer: "Fullwood Wright Properties, LLC",
+    lat: 29.682,
+    lng: -81.595,
   },
 ];
 
