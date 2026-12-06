@@ -113,8 +113,9 @@ function PutnamCountyTrackerPage() {
           Hearing calendar (posted agendas)
         </h2>
         <p className="mt-2 text-base text-muted">
-          Agenda postings are not votes. Late Dec 6, 2026 recheck: these meetings had not yet
-          occurred — do not treat them as adopted ordinances.
+          Agenda postings are not votes. Night Dec 6, 2026 recheck (6:11 p.m. ET pass): these
+          meetings had not yet occurred — do not treat them as adopted ordinances. Open the posted
+          packets below.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
           <li className="border-t border-border pt-4">
@@ -129,7 +130,16 @@ function PutnamCountyTrackerPage() {
                 PUD26-000006
               </Link>{" "}
               Meeting 1 of 2 (draft Ordinance 2026-022) and Gilbert Road WWTP items CPA26-000004 /
-              REZ26-000013. Source: Putnam file viewer.
+              REZ26-000013.{" "}
+              <a
+                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Dec 8 BOCC agenda packet
+              </a>{" "}
+              (file viewer ID 6401).
             </p>
           </li>
           <li className="border-t border-border pt-4">
@@ -144,21 +154,57 @@ function PutnamCountyTrackerPage() {
                 PUD26-000003
               </Link>{" "}
               (Fullwood Wright / East River Road) plus CPA26-000006 (River Villas) and CPA26-000007
-              (Pilothouse). Source: Putnam file viewer; public-hearing notice also on NoticeRegistry.
+              (Pilothouse).{" "}
+              <a
+                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6399"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Dec 9 Planning agenda packet
+              </a>{" "}
+              (file viewer ID 6399). Public-hearing notice also on{" "}
+              <a
+                href="https://www.noticeregistry.com/case/CPA26-000006%3B%20CPA26-000007%3B%20PUD26-000003"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                NoticeRegistry
+              </a>
+              .
             </p>
           </li>
           <li className="border-t border-border pt-4">
             <p className="font-medium">Dec 10, 2026 · 6:00 p.m. · City of Palatka Commission</p>
             <p className="mt-1 text-muted">
               Agenda lists first reading of Ordinance 2026-47 (temporary potable-water capacity /
-              connection pause). CivicClerk event 1488 — agenda/packet only; no minutes yet.
+              connection pause).{" "}
+              <a
+                href="https://palatkafl.portal.civicclerk.com/event/1488/files"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CivicClerk event 1488 files
+              </a>{" "}
+              — agenda/packet only (2517/2518); no minutes yet.
             </p>
           </li>
           <li className="border-t border-border pt-4">
             <p className="font-medium">Dec 22, 2026 · 9:00 a.m. · Putnam BOCC (calendar)</p>
             <p className="mt-1 text-muted">
-              Regular meeting is on the county calendar. No Dec 22 agenda packet was posted at the
-              Dec 6 night recheck — do not assume PUD26-000006 appears there.
+              Regular meeting is on the{" "}
+              <a
+                href="https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting/2026-12-22/"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                county calendar
+              </a>
+              . No Dec 22 agenda packet was posted at the Dec 6 night recheck — do not assume
+              PUD26-000006 appears there.
             </p>
           </li>
         </ul>
