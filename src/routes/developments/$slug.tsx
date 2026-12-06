@@ -213,6 +213,7 @@ function ProjectPage() {
             {" · "}
             <Link
               to="/putnam-county-development-tracker"
+              hash="hearing-calendar"
               className="font-medium text-primary underline-offset-4 hover:underline"
             >
               Hearing calendar
