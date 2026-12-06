@@ -12,7 +12,7 @@ import {
   clearStaleChunkReloadFlag,
 } from "@/lib/error-component";
 import { APP_NAME } from "@/lib/constants";
-import { ORG_JSON_LD, SITE_URL } from "@/lib/seo";
+import { ORG_JSON_LD, SITE_URL, websiteJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { SovrnCommerceScript } from "@/components/sovrn-commerce-script";
 import appCss from "../styles.css?url";
@@ -75,7 +75,7 @@ function RootDocument() {
           name="impact-site-verification"
           {...{ value: "091c2f2d-0ac9-4147-90fd-942e7b79d13f" }}
         />
-        <JsonLd data={ORG_JSON_LD} />
+        <JsonLd data={[ORG_JSON_LD, websiteJsonLd()]} />
         {plausible ? (
           <script defer data-domain={plausible} src="https://plausible.io/js/script.js" />
         ) : null}
@@ -85,7 +85,7 @@ function RootDocument() {
         <AuthProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-3 focus:py-2"
+            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#7ba540]"
           >
             Skip to content
           </a>

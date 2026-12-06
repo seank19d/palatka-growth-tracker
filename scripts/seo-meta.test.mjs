@@ -111,7 +111,14 @@ test("decide meta no longer promises a kit hub", () => {
 test("itemListJsonLd helper and landing pages ship structured data + cross-links", () => {
   const seo = readFileSync(join(root, "src/lib/seo.ts"), "utf8");
   assert.match(seo, /export function itemListJsonLd/);
+  assert.match(seo, /export function websiteJsonLd/);
   assert.match(seo, /"@type": "ItemList"/);
+  assert.match(seo, /"@type": "WebSite"/);
+  assert.match(seo, /#organization/);
+
+  const rootDoc = readFileSync(join(root, "src/routes/__root.tsx"), "utf8");
+  assert.match(rootDoc, /websiteJsonLd/);
+  assert.match(rootDoc, /focus-visible:not-sr-only/);
 
   for (const file of [
     "src/routes/palatka-new-construction.tsx",
@@ -121,12 +128,14 @@ test("itemListJsonLd helper and landing pages ship structured data + cross-links
     const src = readFileSync(join(root, file), "utf8");
     assert.match(src, /itemListJsonLd/);
     assert.match(src, /breadcrumbJsonLd/);
+    assert.match(src, /formatFreshnessLine/);
   }
 
   const selling = readFileSync(join(root, "src/routes/palatka-new-construction.tsx"), "utf8");
   assert.match(selling, /faqJsonLd/);
   assert.match(selling, /to="\/east-palatka-developments"/);
   assert.match(selling, /to="\/putnam-county-development-tracker"/);
+  assert.match(selling, /Ordinance 2026-47/);
 
   const east = readFileSync(join(root, "src/routes/east-palatka-developments.tsx"), "utf8");
   assert.match(east, /faqJsonLd/);
@@ -140,6 +149,15 @@ test("itemListJsonLd helper and landing pages ship structured data + cross-links
   assert.match(putnam, /summarizeFreshness/);
   assert.match(putnam, /faqJsonLd/);
   assert.match(putnam, /to="\/palatka-new-construction"/);
+  assert.match(putnam, /Ordinance 2026-47/);
+});
+
+test("round-five seed notes water-capacity agenda without calling it adopted", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /temporary city water-capacity pause/);
+  assert.match(meta, /Ordinance 2026-47/);
+  assert.match(meta, /not an adopted ordinance/);
+  assert.match(meta, /Round-five Dec 6 pass/);
 });
 
 test("Gilbert Road has a single curated What's New note after seed sync", () => {

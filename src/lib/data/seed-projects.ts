@@ -82,8 +82,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
     ],
     latestSummary:
-      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — rechecked Dec 5, 2026 (round three); no newer District decision found. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
-    latestSummaryAt: "2026-12-05T23:45:00.000Z",
+      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — rechecked Dec 6, 2026 (round five); no newer District decision found. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
+    latestSummaryAt: "2026-12-06T02:20:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,
@@ -161,7 +161,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 2026 builder-page check, plan asks started around $214,990–$239,990, with at least one move-in-ready home advertised from about $198,888. Inventory addresses have included Carr Street; the builder sales address is listed as 2706 Cecille Ave. Verify live — prices change.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 6, 2026 builder-page recheck, plan asks started around $214,990–$239,990, with at least one move-in-ready home (1408 Carr St) advertised from $198,888. The builder directions address is listed as 2706 Cecille Ave. Verify live — prices change.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -176,8 +176,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 5, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory including 1408 Carr St, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-05T23:45:00.000Z",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 6, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory including 1408 Carr St, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+    latestSummaryAt: "2026-12-06T02:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -212,7 +212,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A Dec 5, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A Dec 6, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -227,8 +227,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 5, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
-    latestSummaryAt: "2026-12-05T23:45:00.000Z",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 6, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
+    latestSummaryAt: "2026-12-06T02:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -372,7 +372,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: 160,
     lotsRezoning: 160,
     unitsNote:
-      "Planning Commission materials and meeting summaries describe a single-family subdivision of up to 160 homes on about 55.5 acres, converting a proposed manufactured-home park plan. Conditions reported with the recommendation include 5,000 sq ft minimum lots, 50-foot minimum width, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC final action was not independently confirmed in the Dec 5, 2026 round-three pass (next regular BOCC listed Dec 22).",
+      "Planning Commission materials and meeting summaries describe a single-family subdivision of up to 160 homes on about 55.5 acres, converting a proposed manufactured-home park plan. Conditions reported with the recommendation include 5,000 sq ft minimum lots, 50-foot minimum width, a 160-unit cap, and turn lanes with Phase 1 infrastructure. BOCC final action was not independently confirmed in the Dec 6, 2026 round-five pass (next regular BOCC listed Dec 22).",
     commercialSqft: null,
     builder: "D.R. Horton (named as representative)",
     developer: "B and R Properties",
@@ -393,10 +393,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         url: "https://www.putnam-fl.gov/241/Planning-Zoning",
       },
       { label: "Putnam County official site", url: "https://www.putnam-fl.gov/" },
+      {
+        label: "Putnam BOCC calendar — Dec 22, 2026 regular meeting",
+        url: "https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting/2026-12-22/",
+      },
     ],
     latestSummary:
-      "A second East Palatka Horton-linked PUD is now in the county file as PUD26-000006 (also styled PUD 26-00006 in some write-ups). On November 4, 2026 the Putnam County Planning Commission recommended approval for B and R Properties / D.R. Horton to create a single-family subdivision of up to 160 homes on about 55.5 acres, converting land previously planned as a manufactured-home park. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes installed with initial Phase 1 infrastructure. The Board of County Commissioners makes the final decision — this site has not independently confirmed a BOCC ordinance number yet (round-three Dec 5, 2026 check; next regular BOCC listed Dec 22). This is separate from Alford Farms (PUD24-000004) and from the unconfirmed East River Road watch item. Not selling.",
-    latestSummaryAt: "2026-12-05T23:45:00.000Z",
+      "A second East Palatka Horton-linked PUD is now in the county file as PUD26-000006 (also styled PUD 26-00006 in some write-ups). On November 4, 2026 the Putnam County Planning Commission recommended approval for B and R Properties / D.R. Horton to create a single-family subdivision of up to 160 homes on about 55.5 acres, converting land previously planned as a manufactured-home park. Reported conditions include 5,000 sq ft / 50-foot minimum lots, a 160-unit cap, and turn lanes installed with initial Phase 1 infrastructure. The Board of County Commissioners makes the final decision — this site has not independently confirmed a BOCC ordinance number yet (round-five Dec 6, 2026 check; next regular BOCC listed Dec 22). This is separate from Alford Farms (PUD24-000004) and from the unconfirmed East River Road watch item. Not selling.",
+    latestSummaryAt: "2026-12-06T02:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,

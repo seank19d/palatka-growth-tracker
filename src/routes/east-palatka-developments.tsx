@@ -3,6 +3,11 @@ import { Kicker } from "@/components/brand/kicker";
 import { StatusBadge, ConfidenceBadge } from "@/components/projects/status-badge";
 import { JsonLd } from "@/components/json-ld";
 import { fetchProjects } from "@/lib/data/api";
+import {
+  buildFreshnessReport,
+  formatFreshnessLine,
+  summarizeFreshness,
+} from "@/lib/data/freshness";
 import { formatDateShort, formatNumber, shortCardBlurb } from "@/lib/format";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
@@ -15,7 +20,7 @@ const PAGE_FAQS = [
   {
     question: "What is the difference between Alford Farms and PUD26-000006?",
     answer:
-      "Alford Farms is PUD24-000004 on SR 207 / Alford Road with an issued SJRWMD ERP. PUD26-000006 is a separate B & R / D.R. Horton East Palatka recommendation for up to 160 homes — BOCC final action was not independently confirmed here.",
+      "Alford Farms is PUD24-000004 on SR 207 / Alford Road with an issued SJRWMD ERP. PUD26-000006 is a separate B & R / D.R. Horton East Palatka recommendation for up to 160 homes — BOCC final action was not independently confirmed here as of the December 6, 2026 round-five pass (next regular BOCC listed December 22).",
   },
 ] as const;
 
@@ -34,6 +39,7 @@ export const Route = createFileRoute("/east-palatka-developments")({
 function EastPalatkaDevelopmentsPage() {
   const projects = Route.useLoaderData();
   const east = projects.filter((p) => p.area === "East Palatka");
+  const freshness = summarizeFreshness(buildFreshnessReport(east));
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
       <JsonLd
@@ -60,6 +66,9 @@ function EastPalatkaDevelopmentsPage() {
       <p className="mt-3 text-lg leading-relaxed text-muted">
         Entitled and reported files on the St. Augustine side of the river. A PUD case or SJRWMD
         permit is not a recorded plat and not a sales opening.
+      </p>
+      <p className="mt-3 text-sm text-subtle" role="status">
+        {formatFreshnessLine(freshness)}
       </p>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <Link

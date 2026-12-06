@@ -5,7 +5,11 @@ import { JsonLd } from "@/components/json-ld";
 import { EXISTING_MARKET_SLUGS, PIPELINE_STATUSES } from "@/lib/constants";
 import { fetchProjects } from "@/lib/data/api";
 import { formatDateShort, shortCardBlurb } from "@/lib/format";
-import { buildFreshnessReport, summarizeFreshness } from "@/lib/data/freshness";
+import {
+  buildFreshnessReport,
+  formatFreshnessLine,
+  summarizeFreshness,
+} from "@/lib/data/freshness";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
 const PAGE_FAQS = [
@@ -17,7 +21,12 @@ const PAGE_FAQS = [
   {
     question: "Has PUD26-000006 been approved by the Board of County Commissioners?",
     answer:
-      "Not in sources independently confirmed here. Putnam County Planning Commission recommended approval on November 4, 2026. A BOCC ordinance number was not verified on the December 5, 2026 round-three pass.",
+      "Not in sources independently confirmed here. Putnam County Planning Commission recommended approval on November 4, 2026. As of the December 6, 2026 round-five pass, no BOCC ordinance was verified; the next regular BOCC meeting was still listed for December 22, 2026.",
+  },
+  {
+    question: "Is the City of Palatka pausing new water connections?",
+    answer:
+      "The December 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 — a temporary moratorium on new potable water capacity commitments and new or upsized connections pending R.C. Willis plant improvements, with exemptions and a 12-month sunset. That meeting had not occurred at the December 6 check, so the ordinance was not treated as adopted here.",
   },
 ] as const;
 
@@ -74,12 +83,7 @@ function PutnamCountyTrackerPage() {
         district permit IDs beat marketing names.
       </p>
       <p className="mt-3 text-sm text-subtle" role="status">
-        Data freshness: {freshness.fresh} fresh · {freshness.aging} aging · {freshness.stale} stale
-        {freshness.unknown ? ` · ${freshness.unknown} unchecked` : ""}
-        {freshness.staleSlugs.length
-          ? ` (review: ${freshness.staleSlugs.slice(0, 4).join(", ")})`
-          : ""}
-        .
+        {formatFreshnessLine(freshness)}
       </p>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <Link

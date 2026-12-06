@@ -3,6 +3,11 @@ import { Kicker } from "@/components/brand/kicker";
 import { StatusBadge, ConfidenceBadge } from "@/components/projects/status-badge";
 import { JsonLd } from "@/components/json-ld";
 import { fetchProjects } from "@/lib/data/api";
+import {
+  buildFreshnessReport,
+  formatFreshnessLine,
+  summarizeFreshness,
+} from "@/lib/data/freshness";
 import { formatDateShort, shortCardBlurb } from "@/lib/format";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
@@ -12,12 +17,17 @@ const PAGE_FAQS = [
   {
     question: "Which Palatka new-construction communities are listed as selling?",
     answer:
-      "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 5, 2026 builder-page check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.",
+      "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 6, 2026 builder-page check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.",
   },
   {
     question: "Is Alford Farms selling in Palatka?",
     answer:
       "No. Alford Farms is an East Palatka PUD file (PUD24-000004) with an issued SJRWMD ERP — not a recorded plat and not a public sales opening. Use the East Palatka developments page for pipeline files.",
+  },
+  {
+    question: "Could a city water pause affect new Palatka connections?",
+    answer:
+      "The Dec 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 for a temporary moratorium on new potable water capacity commitments and new or upsized meters pending Willis plant work. It was not adopted as of the Dec 6, 2026 check — watch the CivicClerk packet for the vote and any exemptions.",
   },
 ] as const;
 
@@ -36,6 +46,7 @@ export const Route = createFileRoute("/palatka-new-construction")({
 function PalatkaNewConstructionPage() {
   const projects = Route.useLoaderData();
   const selling = projects.filter((p) => SELLING_SLUGS.has(p.slug) || p.status === "selling");
+  const freshness = summarizeFreshness(buildFreshnessReport(selling));
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
       <JsonLd
@@ -62,6 +73,9 @@ function PalatkaNewConstructionPage() {
       <p className="mt-3 text-lg leading-relaxed text-muted">
         Builder-listed inventory in Palatka city — not East Palatka pipeline files. Prices and
         availability change; every figure below is a dated advertised snapshot, not a quote.
+      </p>
+      <p className="mt-3 text-sm text-subtle" role="status">
+        {formatFreshnessLine(freshness)}
       </p>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <Link to="/decide" className="font-medium text-primary underline-offset-4 hover:underline">

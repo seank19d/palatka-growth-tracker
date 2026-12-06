@@ -135,6 +135,23 @@ export const SEED_UPDATES: {
       "Century Complete pages + CivicClerk Dec 10 agenda + Putnam BOCC calendar",
     createdAt: "2026-12-05T23:55:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Dec 10 agenda: 1st reading for temporary city water-capacity pause",
+    body: "The City of Palatka Dec 10, 2026 Commission agenda (CivicClerk event 1488) lists first reading of Ordinance 2026-47: a temporary moratorium on new potable water capacity commitments and new or upsized potable water service connections and meters pending capital improvements at the R.C. Willis Water Treatment Plant, with exemptions, 30-day Commission reviews, termination criteria, appeals, and a 12-month sunset. As of the Dec 6, 2026 check the meeting had not occurred — this is not an adopted ordinance. Separately, no mayor-signed annexation packets for 503 E Harris St / 1273 Old Jacksonville Rd were independently opened beyond the Nov 12 survey/signature-path update.",
+    kind: "whats_new",
+    sourceLabel: "City of Palatka CivicClerk Dec 10 agenda (event 1488 / file 2517)",
+    createdAt: "2026-12-06T02:15:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Round-five Dec 6 pass: water agenda noted; builders and PUD26 unchanged",
+    body: "Round-five public-source pass early Dec 6, 2026: Century Complete Collection still from $198,888 at 2706 Cecille Ave with 1408 Carr St move-in inventory; Nobles Crossing still Sold Out / New Releases Coming Soon from about $304,990. No newer Alford Farms SJRWMD decision or recorded plat after 224892-2 / 224892-3. PUD26-000006 still lacks a confirmed BOCC ordinance (regular BOCC listed Dec 22). Dec 9 Planning Commission notice lists CPA26-000006 / CPA26-000007 / PUD26-000003 — different case numbers from PUD26-000006; scope not verified here. City Dec 10 meeting still ahead; water-capacity 1st reading logged separately.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete pages + CivicClerk Dec 10 agenda + Putnam BOCC / Planning calendars",
+    createdAt: "2026-12-06T02:20:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

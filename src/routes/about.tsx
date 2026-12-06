@@ -68,22 +68,24 @@ function AboutPage() {
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
             Putnam FL development tracker
-          </Link>{" "}
-          shows a live freshness summary. Related landings:{" "}
+          </Link>
+          ,{" "}
           <Link
             to="/palatka-new-construction"
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
             new construction
           </Link>
-          ,{" "}
+          , and{" "}
           <Link
             to="/east-palatka-developments"
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
             East Palatka
-          </Link>
-          .
+          </Link>{" "}
+          landings each show a live freshness summary for the files on that page. City utility
+          agendas (for example a proposed potable-water capacity pause) are logged only when the
+          CivicClerk packet is public — agenda items are not treated as adopted votes.
         </p>
         <h2 className="pt-4 font-display text-2xl font-semibold">Corrections and tips</h2>
         <p>
