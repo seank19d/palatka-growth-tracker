@@ -192,6 +192,14 @@ export const SEED_UPDATES: {
     sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + editorial accuracy pass",
     createdAt: "2026-12-06T14:20:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Round-ten Dec 6 evening: still no new packets; hearing calendar clarity",
+    body: "Evening Dec 6, 2026 public-source pass: Putnam Dec 8/9 packets unchanged by file size/ID, no Dec 22 agenda, City Dec 10 still agenda/packet only for Ordinance 2026-47 (no minutes), Collection still from $198,888 with 1408 Carr St move-in, Nobles still Sold Out / New Releases, no Horton Palatka listing, Alford SJRWMD still 224892-1/2/3. Site clarity: hearing calendar now shows posted meeting times and names CPA26-000006 River Villas / CPA26-000007 Pilothouse; project File facts no longer leave empty grey grid cells.",
+    kind: "whats_new",
+    sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + editorial clarity pass",
+    createdAt: "2026-12-06T17:10:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

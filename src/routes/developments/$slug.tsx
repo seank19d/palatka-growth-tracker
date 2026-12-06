@@ -298,9 +298,9 @@ function ProjectPage() {
       <section className="mt-10">
         <h2 className="font-display text-2xl font-semibold">File facts</h2>
         <p className="mt-1 text-base text-muted">Numbers from the public file.</p>
-        <dl className="mt-4 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {facts.map((f) => (
-            <div key={f.label} className="bg-card px-4 py-3">
+            <div key={f.label} className="border border-border bg-card px-4 py-3">
               <dt className="text-xs uppercase tracking-[0.14em] text-subtle">{f.label}</dt>
               <dd className="mt-1 text-base font-medium">{f.value}</dd>
             </div>

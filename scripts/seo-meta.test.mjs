@@ -232,6 +232,26 @@ test("round-nine retires unmatched East River rumor copy and fixes D.R. card blu
   assert.match(format, /\(\?<!\[A-Z\]\\\.\)/);
 });
 
+test("round-ten hearing calendar names River Villas / Pilothouse and drops empty file-fact cells", () => {
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /9:00 a\.m\./);
+  assert.match(putnam, /4:00 p\.m\./);
+  assert.match(putnam, /6:00 p\.m\./);
+  assert.match(putnam, /River Villas/);
+  assert.match(putnam, /Pilothouse/);
+  assert.match(putnam, /Evening Dec 6, 2026 recheck/);
+
+  const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
+  assert.match(slug, /grid gap-3 sm:grid-cols-2 lg:grid-cols-3/);
+  assert.doesNotMatch(slug, /gap-px overflow-hidden border border-border bg-border/);
+
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Round-ten Dec 6 evening/);
+});
+
 test("about page documents freshness grades and Florida-only gate", () => {
   const about = readFileSync(join(root, "src/routes/about.tsx"), "utf8");
   assert.match(about, /FRESHNESS_STALE_DAYS/);
