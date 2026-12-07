@@ -242,7 +242,7 @@ test("round-ten hearing calendar names River Villas / Pilothouse and drops empty
   assert.match(putnam, /6:00 p\.m\./);
   assert.match(putnam, /River Villas/);
   assert.match(putnam, /Pilothouse/);
-  assert.match(putnam, /Afternoon Dec 7, 2026 recheck/);
+  assert.match(putnam, /Evening Dec 7, 2026 recheck/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
   assert.match(slug, /grid gap-3 sm:grid-cols-2 lg:grid-cols-3/);
@@ -285,7 +285,7 @@ test("round-twelve deep-links agenda packets and retires dead Planning URL", () 
   assert.match(putnam, /action=view&id=6399/);
   assert.match(putnam, /noticeregistry\.com\/case/);
   assert.match(putnam, /board-of-county-commissioners-meeting\/2026-12-22/);
-  assert.match(putnam, /Afternoon Dec 7, 2026 recheck/);
+  assert.match(putnam, /Evening Dec 7, 2026 recheck/);
 
   const seed = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.doesNotMatch(seed, /putnam-fl\.gov\/241\/Planning-Zoning/);
@@ -298,30 +298,40 @@ test("round-twelve deep-links agenda packets and retires dead Planning URL", () 
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /official_links = \$2::jsonb/);
-  assert.match(ensure, /2026-12-07T20:15:00\.000Z/);
+  assert.match(ensure, /2026-12-07T23:10:00\.000Z/);
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /Round-twelve Dec 6 night/);
 });
 
-test("round-thirteen notes CivicClerk Dec 10 re-post with files 2519/2521", () => {
-  const putnam = readFileSync(
-    join(root, "src/routes/putnam-county-development-tracker.tsx"),
-    "utf8",
-  );
-  assert.match(putnam, /2519\/2521/);
-  assert.doesNotMatch(putnam, /2517\/2518/);
-  assert.match(putnam, /re-posted Dec 7/);
-  assert.match(putnam, /not treated as adopted/);
-
+test("round-thirteen seed logs CivicClerk Dec 10 re-post with files 2519/2521", () => {
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /City re-posts Dec 10 packet for Ord\. 2026-47/);
   assert.match(meta, /files 2519\/2521/);
   assert.match(meta, /Moratorium_CMW_20261202/);
   assert.match(meta, /first reading only, not an adopted ordinance/);
+});
+
+test("round-fourteen updates live CivicClerk Dec 10 files to 2522/2523", () => {
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /2522\/2523/);
+  assert.doesNotMatch(putnam, /2519\/2521/);
+  assert.doesNotMatch(putnam, /2517\/2518/);
+  assert.match(putnam, /re-posted Dec 7 evening/);
+  assert.match(putnam, /not treated as adopted/);
+
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /CivicClerk Dec 10 files move to 2522\/2523/);
+  assert.match(meta, /files 2522\/2523/);
+  assert.match(meta, /Ord\. 2026-47 unchanged/);
+  assert.match(meta, /Resolution 2026-R-204/);
+  assert.match(meta, /not new-home inventory/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-07T20:15:00\.000Z/);
+  assert.match(ensure, /2026-12-07T23:10:00\.000Z/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

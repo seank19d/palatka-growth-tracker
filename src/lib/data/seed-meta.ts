@@ -224,6 +224,15 @@ export const SEED_UPDATES: {
     sourceLabel: "City of Palatka CivicClerk event 1488 (files 2519/2521) + Putnam / builder recheck",
     createdAt: "2026-12-07T20:15:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Dec 7 evening: CivicClerk Dec 10 files move to 2522/2523; Ord. 2026-47 unchanged",
+    body: "Evening Dec 7, 2026 public-source pass: City of Palatka CivicClerk event 1488 re-posted the Dec 10 Commission agenda/packet again at about 3:44 p.m. ET (files 2522/2523, replacing 2519/2521). Ordinance 2026-47 remains first reading only — same CMW_20261202 draft attachment and unchanged ordinance body versus the afternoon packet; the meeting still had not occurred. The larger packet also adds FDEP sewer-grant Amendment No. 2 / Resolution 2026-R-204 wastewater rehab materials (not new-home inventory). Putnam Dec 8/9 still IDs 6401/6400 and 6399; no Dec 22 agenda; no Dec 8 minutes; Ordinance 2026-022 not found; Collection still from $198,888 / 1408 Carr St; Nobles still Sold Out / New Releases from about $304,990; no Horton Palatka listing; Alford SJRWMD still 224892-1/2/3.",
+    kind: "whats_new",
+    sourceLabel:
+      "City of Palatka CivicClerk event 1488 (files 2522/2523) — https://palatkafl.portal.civicclerk.com/event/1488/files",
+    createdAt: "2026-12-07T23:10:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
