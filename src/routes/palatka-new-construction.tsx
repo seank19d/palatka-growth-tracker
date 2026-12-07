@@ -27,7 +27,7 @@ const PAGE_FAQS = [
   {
     question: "Could a city water pause affect new Palatka connections?",
     answer:
-      "The Dec 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 for a temporary moratorium on new potable water capacity commitments and new or upsized meters pending Willis plant work. CivicClerk re-posted that packet on Dec 7, 2026 (files 2519/2521); it was still not adopted as of that afternoon check — watch the CivicClerk packet for the vote and any exemptions.",
+      "The Dec 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 for a temporary moratorium on new potable water capacity commitments and new or upsized meters pending Willis plant work. CivicClerk re-posted that packet again on Dec 7, 2026 (files 2522/2523); it was still not adopted as of that evening check — watch the CivicClerk packet for the vote and any exemptions.",
   },
 ] as const;
 

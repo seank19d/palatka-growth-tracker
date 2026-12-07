@@ -31,7 +31,7 @@ const PAGE_FAQS = [
   {
     question: "Is the City of Palatka pausing new water connections?",
     answer:
-      "The December 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 — a temporary moratorium on new potable water capacity commitments and new or upsized connections pending R.C. Willis plant improvements, with exemptions and a 12-month sunset. CivicClerk re-posted the agenda/packet on December 7, 2026 (files 2519/2521); the meeting still had not occurred at that afternoon check, so the ordinance was not treated as adopted here.",
+      "The December 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 — a temporary moratorium on new potable water capacity commitments and new or upsized connections pending R.C. Willis plant improvements, with exemptions and a 12-month sunset. CivicClerk re-posted the agenda/packet again on December 7, 2026 (files 2522/2523); the meeting still had not occurred at that evening check, so the ordinance was not treated as adopted here.",
   },
 ] as const;
 
@@ -113,7 +113,7 @@ function PutnamCountyTrackerPage() {
           Hearing calendar (posted agendas)
         </h2>
         <p className="mt-2 text-base text-muted">
-          Agenda postings are not votes. Afternoon Dec 7, 2026 recheck (3:12 p.m. ET pass): these
+          Agenda postings are not votes. Evening Dec 7, 2026 recheck (6:06 p.m. ET pass): these
           meetings had not yet occurred — do not treat them as adopted ordinances. Open the posted
           packets below.
         </p>
@@ -188,7 +188,7 @@ function PutnamCountyTrackerPage() {
               >
                 CivicClerk event 1488 files
               </a>{" "}
-              — agenda/packet re-posted Dec 7 (2519/2521); no minutes yet.
+              — agenda/packet re-posted Dec 7 evening (2522/2523); no minutes yet.
             </p>
           </li>
           <li className="border-t border-border pt-4">
@@ -203,7 +203,7 @@ function PutnamCountyTrackerPage() {
               >
                 county calendar
               </a>
-              . No Dec 22 agenda packet was posted at the Dec 7 afternoon recheck — do not assume
+              . No Dec 22 agenda packet was posted at the Dec 7 evening recheck — do not assume
               PUD26-000006 appears there.
             </p>
           </li>
