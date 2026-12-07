@@ -216,6 +216,14 @@ export const SEED_UPDATES: {
     sourceLabel: "Putnam file viewer + CivicClerk + Century Complete + link accuracy pass",
     createdAt: "2026-12-06T23:15:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Dec 7: City re-posts Dec 10 packet for Ord. 2026-47 (still 1st reading)",
+    body: "Afternoon Dec 7, 2026 public-source pass: City of Palatka CivicClerk event 1488 re-posted the Dec 10 Commission agenda/packet at about 12:56 p.m. ET (new files 2519/2521, replacing 2517/2518). The packet attachment for Ordinance 2026-47 is now labeled Potable Water Permit Moratorium_CMW_20261202 (was REV2); agenda wording for the temporary potable-water capacity / connection pause is unchanged, and the meeting still had not occurred — this remains first reading only, not an adopted ordinance. Putnam Dec 8/9 still IDs 6401/6400 and 6399; no Dec 22 agenda; no Dec 8 minutes; Ordinance 2026-022 not found; Collection still from $198,888 / 1408 Carr St; Nobles still Sold Out / New Releases from about $304,990; no Horton Palatka listing; Alford SJRWMD still 224892-1/2/3.",
+    kind: "whats_new",
+    sourceLabel: "City of Palatka CivicClerk event 1488 (files 2519/2521) + Putnam / builder recheck",
+    createdAt: "2026-12-07T20:15:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
