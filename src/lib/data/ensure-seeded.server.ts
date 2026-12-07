@@ -325,7 +325,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       [
         row.slug,
         row.latestSummary,
-        "2026-12-06T23:15:00.000Z",
+        "2026-12-07T20:15:00.000Z",
         row.unitsNote ?? null,
         row.locationLabel ?? null,
         row.status ?? null,
@@ -526,9 +526,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-06T23:15:00.000Z'
+     set value = '2026-12-07T20:15:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-06T23:15:00.000Z')`,
+       and (value is null or value < '2026-12-07T20:15:00.000Z')`,
   );
 
   await syncSources(sql);
