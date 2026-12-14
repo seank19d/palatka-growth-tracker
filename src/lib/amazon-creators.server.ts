@@ -158,9 +158,11 @@ export async function refreshCatalogFromAmazon(): Promise<{ ok: boolean; updated
       if (!row.asin) continue;
       const item = byAsin.get(row.asin);
       if (!item) continue;
+      // Set exactly what the API returned — do not keep a stale coalesce when
+      // Amazon omits a price. Null clears the label so the UI falls back to CTA.
       await sql.query(
         `update affiliate_products
-         set price_label = coalesce($2, price_label),
+         set price_label = $2,
              last_synced_at = now()
          where id = $1`,
         [row.id, item.priceLabel],

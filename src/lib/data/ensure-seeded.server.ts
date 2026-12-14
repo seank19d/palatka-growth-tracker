@@ -554,6 +554,17 @@ async function syncProducts(sql: Awaited<ReturnType<typeof getSql>>) {
       [p.asin, p.title, p.category, p.blurb, p.searchQuery, p.sortOrder],
     );
   }
+  // Associates rules: never leave last-known / seeded prices on the shelf when
+  // Creators API has not refreshed them recently. UI falls back to check-price CTA.
+  await sql.query(
+    `update affiliate_products
+     set price_label = null
+     where price_label is not null
+       and (
+         last_synced_at is null
+         or last_synced_at < now() - interval '24 hours'
+       )`,
+  );
 }
 
 async function syncSources(sql: Awaited<ReturnType<typeof getSql>>) {

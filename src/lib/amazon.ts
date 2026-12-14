@@ -3,6 +3,31 @@ const ASIN_RE = /^[A-Z0-9]{10}$/;
 /** Sovrn Commerce skips monetization when this class is on the `<a>` or a parent. */
 export const AMAZON_NOREWRITE_CLASS = "norewrite";
 
+/**
+ * Max age for displaying a Creators API price. Amazon Associates rules forbid
+ * showing stale prices; without a fresh API sync, UIs must use a check-price CTA.
+ */
+export const AMAZON_PRICE_FRESH_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Returns a displayable Amazon price only when it was synced from the Creators
+ * API within {@link AMAZON_PRICE_FRESH_MS}. Seeded / last-known labels must not
+ * reach the UI.
+ */
+export function freshAmazonPriceLabel(
+  priceLabel: string | null | undefined,
+  lastSyncedAt: string | Date | null | undefined,
+  now = Date.now(),
+): string | null {
+  const label = priceLabel?.trim() || null;
+  if (!label) return null;
+  if (lastSyncedAt == null || lastSyncedAt === "") return null;
+  const synced = new Date(lastSyncedAt).getTime();
+  if (!Number.isFinite(synced)) return null;
+  if (now - synced > AMAZON_PRICE_FRESH_MS) return null;
+  return label;
+}
+
 export function amazonTag(): string {
   if (typeof process === "undefined") return "phr0dc-20";
   return (

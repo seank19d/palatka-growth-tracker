@@ -105,22 +105,34 @@ export function ProductBlock({
       {note && <p className="phr-commerce-note">{note}</p>}
       <p className="phr-commerce-disclosure">{SHORT_AFFILIATE_DISCLOSURE}</p>
       <ul className={cn("phr-product-list", grid && "phr-product-grid")}>
-        {products.map((p) => (
+        {products.map((p) => {
+          // priceLabel is only set when queries.server gated a fresh Creators
+          // API sync. Default: no dollar amount — check-price CTA only.
+          const livePrice = p.priceLabel?.trim() || null;
+          const action = livePrice
+            ? `${livePrice} on Amazon`
+            : "Check price on Amazon";
+          return (
           <li key={p.id}>
             <a href={p.url} target="_blank" rel="noopener noreferrer sponsored"
               onClick={() => logClick(p.id)}
               className={cn(AMAZON_NOREWRITE_CLASS, "phr-product-link")}
-              aria-label={`${p.title}: see options on Amazon (opens in a new tab)`}>
+              aria-label={`${p.title}: ${action} (opens in a new tab)`}>
               <ProductThumb title={p.title} />
               <span className="phr-product-copy">
                 <span className="phr-product-title">{p.title}</span>
                 <span className="phr-product-benefit">{p.blurb}</span>
-                <span className="phr-product-action">See options on Amazon <span aria-hidden>↗</span></span>
-                <span className="phr-product-detail">Compare current prices &amp; availability</span>
+                <span className="phr-product-action">{action} <span aria-hidden>↗</span></span>
+                <span className="phr-product-detail">
+                  {livePrice
+                    ? "Live price from Amazon · availability may change"
+                    : "Prices and availability change on Amazon"}
+                </span>
               </span>
             </a>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <p className="phr-commerce-note">Links open Amazon in a new tab. Choose an option and complete your purchase there. Items are sold separately; prices and availability may change.</p>
     </aside>
