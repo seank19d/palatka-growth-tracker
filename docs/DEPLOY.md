@@ -22,8 +22,10 @@ Do not commit a `.env` file.
 | `AMAZON_CREDENTIAL_SECRET` | Optional | Creators API secret (shown once). |
 | `AMAZON_CREDENTIAL_VERSION` | Optional | Usually `3.1` for the US. Token endpoint is chosen from this. |
 | `ADMIN_EMAILS` | Recommended | Comma-separated emails allowed into `/admin`. If unset, **any signed-in user** can open the console (useful in preview). |
-| `RESEND_API_KEY` | Optional | Email on repeated scrape failure. |
+| `RESEND_API_KEY` | Optional | Email on scrape failure + weekly digest / confirm mail. |
 | `ALERT_EMAIL` | Optional | Inbox for those alerts. |
+| `RESEND_DIGEST_FROM` | For weekly digest | e.g. `Palatka Homes Report <digest@palatkahomesreport.com>` after Resend domain verify. |
+| `DIGEST_MAILING_ADDRESS` | Required for weekly send | CAN-SPAM postal address in digest footers. Send skips when unset. |
 | `VITE_PLAUSIBLE_DOMAIN` | Optional | If set, loads Plausible on public pages. |
 | `VITE_SOVRN_API_KEY` | Optional | Sovrn Commerce (vglnk) public client key. Code falls back to the live campaign key. |
 

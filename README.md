@@ -32,6 +32,8 @@ Set these in the Vercel project if you want persistence, cron, and sign-in:
 | `XAI_API_KEY` | Optional | Grok summaries of new source items. |
 | `RESEND_API_KEY` / `ALERT_EMAIL` | For form + scrape alerts | Email tip/file-alert submissions and scrape failures. Set `ALERT_EMAIL` to your inbox (e.g. seank19d@gmail.com). |
 | `RESEND_FROM` | Optional | Override From. Default `Palatka Homes Report <onboarding@resend.dev>` until the custom domain is verified on Resend. |
+| `RESEND_DIGEST_FROM` | For weekly digest | Preferred: `Palatka Homes Report <digest@palatkahomesreport.com>` after the domain is verified in Resend (SPF/DKIM/DMARC on Cloudflare DNS). |
+| `DIGEST_MAILING_ADDRESS` | Required for weekly send | CAN-SPAM postal address shown in every digest footer. Weekly send skips with a logged warning when unset — do not invent an address. |
 | `VITE_PLAUSIBLE_DOMAIN` | Optional | Plausible analytics. |
 | `VITE_SOVRN_API_KEY` | Optional | Sovrn Commerce (vglnk) public client key. Built-in fallback is the live campaign key. |
 
@@ -54,4 +56,11 @@ Schema and seed load automatically into PGLite. `npm run build` must succeed bef
 0 12 * * *  →  /api/cron/update
 ```
 
-The job writes What’s New when Palatka-area housing sources move. A public page load will kick the same job if a check is more than 18 hours late. GitHub Actions is a backup only if `CRON_SECRET` is set on the repo.
+The job writes What’s New when Palatka-area housing sources move. On **Fridays (UTC)** it also runs the weekly housing digest send (Hobby plan allows only one cron). A public page load will kick the same job if a check is more than 18 hours late. GitHub Actions is a backup only if `CRON_SECRET` is set on the repo.
+
+### Weekly digest
+
+- Signup UI on home, What’s New, and the footer → double opt-in confirm email → Friday digest built from the past 7 days of reader-facing What’s New.
+- One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) and CAN-SPAM footer.
+- Admin preview / test send: `GET|POST /api/internal/digest-preview` with `Authorization: Bearer $CRON_SECRET`.
+- Dedicated `GET /api/cron/digest` also exists (same Bearer auth) if the plan later allows a second cron.
