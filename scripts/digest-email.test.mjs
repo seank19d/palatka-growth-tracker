@@ -61,7 +61,7 @@ test("buildDigestItems maps project links and drops log rows", () => {
   assert.match(digestSubject(items, "2026-W51"), /Palatka housing this week/);
 });
 
-test("renderDigestHtml includes unsubscribe, mailing address, no $ prices", () => {
+test("renderDigestHtml is news-only: unsubscribe + signup reason, no Amazon/affiliate", () => {
   const items = buildDigestItems([
     {
       id: 3,
@@ -77,21 +77,34 @@ test("renderDigestHtml includes unsubscribe, mailing address, no $ prices", () =
     items,
     weekLabel: "2026-W51",
     unsubscribeUrl: "https://www.palatkahomesreport.com/digest/unsubscribe?token=abc",
-    mailingAddress: "Palatka Homes Report, 123 Example St, Palatka, FL 32177",
-    includeKitLink: true,
   });
   assert.match(html, /Unsubscribe/);
-  assert.match(html, /123 Example St/);
-  assert.match(html, /check price on Amazon/i);
+  assert.match(
+    html,
+    /You signed up for the Palatka Homes Report weekly digest at/,
+  );
+  assert.match(html, /palatkahomesreport\.com/);
+  assert.doesNotMatch(html, /amazon\.com/i);
+  assert.doesNotMatch(html, /amzn\.to/i);
+  assert.doesNotMatch(html, /\/house\b/);
+  assert.doesNotMatch(html, /affiliate/i);
+  assert.doesNotMatch(html, /Associate/i);
   assert.doesNotMatch(html, /\$\d/);
+  assert.doesNotMatch(html, /mailing address|Example St|DIGEST_MAILING/i);
+
   const text = renderDigestText({
     items,
     weekLabel: "2026-W51",
     unsubscribeUrl: "https://www.palatkahomesreport.com/digest/unsubscribe?token=abc",
-    mailingAddress: "Palatka Homes Report, 123 Example St, Palatka, FL 32177",
   });
   assert.match(text, /Unsubscribe:/);
-  assert.match(text, /123 Example St/);
+  assert.match(
+    text,
+    /You signed up for the Palatka Homes Report weekly digest at palatkahomesreport\.com/,
+  );
+  assert.doesNotMatch(text, /amazon\.com/i);
+  assert.doesNotMatch(text, /affiliate/i);
+  assert.doesNotMatch(text, /\/house\b/);
 });
 
 test("signup / confirm / unsubscribe routes and migration exist", () => {
@@ -107,10 +120,17 @@ test("signup / confirm / unsubscribe routes and migration exist", () => {
   assert.match(sub, /unsubscribeDigest/);
 
   const send = readFileSync(join(root, "src/lib/digest/send.server.ts"), "utf8");
-  assert.match(send, /DIGEST_MAILING_ADDRESS/);
+  assert.doesNotMatch(send, /DIGEST_MAILING_ADDRESS/);
+  assert.doesNotMatch(send, /mailingAddress/);
+  assert.doesNotMatch(send, /includeKitLink/);
   assert.match(send, /List-Unsubscribe-Post/);
   assert.match(send, /domain_unverified/);
   assert.match(send, /sendResendBatch/);
+
+  const build = readFileSync(join(root, "src/lib/digest/build.ts"), "utf8");
+  assert.match(build, /stripAffiliateUrls/);
+  assert.doesNotMatch(build, /includeKitLink|mailingAddress/);
+  assert.doesNotMatch(build, /Browse home essentials|Moving soon\?/);
 
   assert.ok(readFileSync(join(root, "src/routes/api/digest/subscribe.ts"), "utf8"));
   assert.ok(readFileSync(join(root, "src/routes/digest/confirm.tsx"), "utf8"));
@@ -127,9 +147,6 @@ test("signup / confirm / unsubscribe routes and migration exist", () => {
   assert.match(home, /DigestSignupForm/);
   const whats = readFileSync(join(root, "src/routes/whats-new.tsx"), "utf8");
   assert.match(whats, /DigestSignupForm/);
-
-  const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
-  assert.match(product, /Check price on Amazon/);
 });
 
 test("daily cron piggybacks Friday digest; dedicated digest cron remains", () => {

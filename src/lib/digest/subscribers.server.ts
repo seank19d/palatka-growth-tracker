@@ -110,9 +110,13 @@ export async function subscribeDigest(input: {
 
   if (!mail.ok) {
     console.error("[digest] confirm email failed", mail.error);
+    const domainHint =
+      /verify a domain|own email address/i.test(mail.error || "")
+        ? " Confirm mail needs a Resend-verified sending domain (palatkahomesreport.com) before it can reach addresses other than the Resend account owner."
+        : " Try again in a few minutes.";
     return {
       ok: false,
-      error: "Could not send the confirmation email. Try again in a few minutes.",
+      error: `Could not send the confirmation email.${domainHint}`,
     };
   }
 

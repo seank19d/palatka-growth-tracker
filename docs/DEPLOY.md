@@ -25,7 +25,6 @@ Do not commit a `.env` file.
 | `RESEND_API_KEY` | Optional | Email on scrape failure + weekly digest / confirm mail. |
 | `ALERT_EMAIL` | Optional | Inbox for those alerts. |
 | `RESEND_DIGEST_FROM` | For weekly digest | e.g. `Palatka Homes Report <digest@palatkahomesreport.com>` after Resend domain verify. |
-| `DIGEST_MAILING_ADDRESS` | Required for weekly send | CAN-SPAM postal address in digest footers. Send skips when unset. |
 | `VITE_PLAUSIBLE_DOMAIN` | Optional | If set, loads Plausible on public pages. |
 | `VITE_SOVRN_API_KEY` | Optional | Sovrn Commerce (vglnk) public client key. Code falls back to the live campaign key. |
 
