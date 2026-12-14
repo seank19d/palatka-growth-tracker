@@ -524,11 +524,112 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        and name is distinct from 'BNR / D.R. Horton East Palatka PUD'`,
   );
 
+  // Rewrite log-style What's New titles/bodies so public readers do not see
+  // internal "round-N public-source pass" wording.
+  const whatsNewRewrites: [string, string, string][] = [
+    [
+      "Dec 5 evening recheck: builders unchanged; PUD26 still awaiting BOCC",
+      "Dec 5: Collection and Nobles steady; PUD26 still awaiting BOCC",
+      "Century Complete still listed The Collection from $198,888 at 2706 Cecille Ave with Carr Street move-in inventory, and Nobles Crossing still showed the sold-out / new-releases banner with plans from about $304,990. No new Alford Farms plat or SJRWMD decision appeared after the September transfer/amenity permits. PUD26-000006 remained a Planning Commission recommendation without a confirmed BOCC ordinance.",
+    ],
+    [
+      "Round-three Dec 5 pass: Collection/Nobles steady; PUD26 still no BOCC ordinance",
+      "Dec 5: Collection still from $198,888; Dec 9 Planning notice appears",
+      "The Collection still advertised from $198,888 at 2706 Cecille Ave with 1408 Carr St move-in inventory; Nobles Crossing still showed Sold Out / New Releases Coming Soon from about $304,990. No newer Alford Farms SJRWMD decision or recorded plat appeared after 224892-2 / 224892-3. PUD26-000006 remained a Nov 4 Planning Commission recommendation without a BOCC ordinance. A separate Dec 9 Planning Commission notice listed CPA26-000006 / CPA26-000007 / PUD26-000003 — different case numbers from PUD26-000006.",
+    ],
+    [
+      "Round-four Dec 5 late pass: no new signed packets; Dec 22 BOCC still ahead",
+      "Dec 5: City Dec 10 agenda posted; no signed annexation packets yet",
+      "No independently opened mayor-signed ordinance packets for 503 E Harris St / 1273 Old Jacksonville Rd beyond the Nov 12 survey/signature-path update. The City Dec 10 CivicClerk agenda was posted before that meeting occurred. Putnam’s regular BOCC remained listed for Dec 22 with no confirmed ordinance for PUD26-000006. Collection still from $198,888 (1408 Carr St move-in); Nobles still Sold Out / New Releases from about $304,990.",
+    ],
+    [
+      "Round-five Dec 6 pass: water agenda noted; builders and PUD26 unchanged",
+      "Dec 6: Water agenda noted; builders and PUD26 unchanged",
+      "Collection still from $198,888 at 2706 Cecille Ave with 1408 Carr St move-in inventory; Nobles Crossing still Sold Out / New Releases from about $304,990. No newer Alford Farms SJRWMD decision or recorded plat after 224892-2 / 224892-3. PUD26-000006 still lacked a BOCC ordinance. Dec 9 Planning notice listed CPA26-000006 / CPA26-000007 / PUD26-000003 separately from PUD26-000006. City Dec 10 water-capacity first reading was still ahead.",
+    ],
+    [
+      "Round-six Dec 6 pass: Dec 8/9 packets published; builders steady",
+      "Dec 6: Putnam posts Dec 8 BOCC and Dec 9 Planning packets",
+      "Putnam’s file viewer published the Dec 8 BOCC agenda (PUD26-000006 first reading; Gilbert WWTP CPA/REZ) and the Dec 9 Planning Commission agenda (PUD26-000003 Fullwood Wright; CPA26-000006 River Villas / CPA26-000007 Pilothouse). Collection still from $198,888 with 1408 Carr St move-in; Nobles still Sold Out / New Releases from about $304,990. No newer Alford Farms SJRWMD decision or recorded plat. City Dec 10 water-capacity first reading remained upcoming.",
+    ],
+    [
+      "Round-nine Dec 6 afternoon: no new packets; card/index accuracy fixes",
+      "Dec 6: East River Road index tied to published PUD26 cases",
+      "No newer Putnam Dec 8/9 packets, no Dec 22 agenda yet, and City Dec 10 still agenda-only for Ordinance 2026-47. Collection still from $198,888 with 1408 Carr St move-in; Nobles still Sold Out / New Releases. Directory cards now keep full builder names (no “D.R.” truncation), and the East River Road index no longer claims the corridor is unmatched to a PUD case.",
+    ],
+    [
+      "Round-ten Dec 6 evening: still no new packets; hearing calendar clarity",
+      "Dec 6: Hearing calendar names River Villas and Pilothouse",
+      "Putnam Dec 8/9 packets and City Dec 10 Ord. 2026-47 materials were unchanged. Collection still from $198,888 with 1408 Carr St move-in; Nobles still Sold Out / New Releases; Alford SJRWMD still 224892-1/2/3. The hearing calendar now shows posted meeting times and names CPA26-000006 River Villas / CPA26-000007 Pilothouse; project File facts no longer leave empty grey grid cells.",
+    ],
+    [
+      "Round-eleven Dec 6 night: no new packets; Nobles selling copy corrected",
+      "Dec 6: Nobles copy notes sold-out banner; East Palatka FAQ names PUD26 cases",
+      "Putnam still showed Dec 8 BOCC packets 6401/6400 and Dec 9 Planning packet 6399 — no Dec 22 agenda. City Dec 10 remained agenda/packet only for Ord. 2026-47. Collection still from $198,888 with 1408 Carr St move-in; Nobles still Sold Out / New Releases from about $304,990. Hub and kit copy no longer say Nobles is simply “listed as selling” while the builder page shows the sold-out banner; East Palatka FAQ names the published PUD26 cases.",
+    ],
+    [
+      "Round-twelve Dec 6 night: agenda deep links; fix dead Planning URL",
+      "Dec 6: Agenda packet deep links; Planning & Zoning URL fixed",
+      "Hearing calendar and project Verify links now open the posted Putnam Dec 8/9 packets directly. The broken putnam-fl.gov/241/Planning-Zoning URL is replaced with the live Planning & Zoning department page. Builders and Alford SJRWMD IDs were unchanged at that check.",
+    ],
+    [
+      "Dec 7 evening: CivicClerk Dec 10 files move to 2522/2523; Ord. 2026-47 unchanged",
+      "Dec 7: CivicClerk Dec 10 files move to 2522/2523; Ord. 2026-47 still agenda-only",
+      "City of Palatka CivicClerk event 1488 re-posted the Dec 10 agenda/packet again (files 2522/2523). Ordinance 2026-47 remained first reading on the agenda — same CMW_20261202 draft — before the meeting. The larger packet also adds FDEP sewer-grant Amendment No. 2 / Resolution 2026-R-204 wastewater rehab materials (not new-home inventory).",
+    ],
+  ];
+  for (const [oldTitle, newTitle, body] of whatsNewRewrites) {
+    await sql.query(
+      `update project_updates
+       set title = $2, body = $3
+       where title = $1`,
+      [oldTitle, newTitle, body],
+    );
+  }
+
+  // Keep Dec 7 CivicClerk note body reader-facing even if title already matches.
+  await sql.query(
+    `update project_updates
+     set body = $2
+     where title = $1
+       and body ilike '%public-source pass%'`,
+    [
+      "Dec 7: City re-posts Dec 10 packet for Ord. 2026-47 (still 1st reading)",
+      "City of Palatka CivicClerk event 1488 re-posted the Dec 10 Commission agenda/packet (files 2519/2521, replacing 2517/2518). The Ordinance 2026-47 attachment is labeled Potable Water Permit Moratorium_CMW_20261202; agenda wording for the temporary potable-water capacity / connection pause was unchanged, and the meeting had not yet occurred — first reading on the agenda only, not an adopted ordinance.",
+    ],
+  );
+
+  // Update BNR Dec 8 milestone from "scheduled" to continuance outcome.
+  await sql.query(
+    `update project_milestones
+     set title = $2, body = $3, source_label = $4, source_url = $5
+     where title = $1`,
+    [
+      "BOCC first reading scheduled (Meeting 1 of 2)",
+      "BOCC continues first reading to Jan 22, 2027",
+      "Dec 8, 2026 BOCC left PUD26-000006 / draft Ordinance 2026-022 pending after Meeting 1 of 2 and voted to return Jan 22, 2027 at 9 a.m. Horton asked for up to 165 homes / 4,500 sq ft lots; no ordinance adopted.",
+      "Palatka Daily News Dec 11, 2026",
+      "https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/",
+    ],
+  );
+  await sql.query(
+    `update project_milestones
+     set title = $2, body = $3, source_label = $4, source_url = $5
+     where title = $1`,
+    [
+      "Planning Commission hearing scheduled",
+      "Planning Commission recommends denial",
+      "Dec 9, 2026 Planning Commission unanimously recommended denial of PUD26-000003 for Fullwood Wright Properties, LLC — about 175 acres on East River Road / Fulwood Road. Advisory only; BOCC decides. CPA26-000006 / CPA26-000007 deferred to Jan 13.",
+      "Citizen Portal (Dec 9 meeting record)",
+      "https://citizenportal.ai/articles/12830064/florida/putnam-county/putnam-planning-commission-recommends-denial-of-540-home-subdivision-plan",
+    ],
+  );
+
   await sql.query(
     `update site_settings
-     set value = '2026-12-07T23:10:00.000Z'
+     set value = '2026-12-14T13:20:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-07T23:10:00.000Z')`,
+       and (value is null or value < '2026-12-14T13:20:00.000Z')`,
   );
 
   await syncSources(sql);
