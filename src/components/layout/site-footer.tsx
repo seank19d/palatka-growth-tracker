@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BrandMark } from "@/components/brand/mark";
+import { DigestSignupForm } from "@/components/leads/digest-signup-form";
 import { FOOTER_DISCLOSURE } from "@/lib/constants";
 import { formatDateShort } from "@/lib/format";
 const LINKS = [
@@ -42,6 +43,9 @@ export function SiteFooter({ lastUpdated }: { lastUpdated?: string | null }) {
               </Link>
             ))}
           </nav>
+        </div>
+        <div className="mt-8 max-w-xl">
+          <DigestSignupForm source="footer" compact />
         </div>
         <p className="phr-footer-disclosure">{FOOTER_DISCLOSURE}</p>
         <div className="phr-footer-bottom">

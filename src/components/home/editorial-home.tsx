@@ -12,6 +12,7 @@ import {
 import { CountyMap } from "@/components/projects/county-map";
 import { ProjectFocusProvider, useProjectFocus } from "@/lib/project-focus";
 import { ProductBlock } from "@/components/guide/product-block";
+import { DigestSignupForm } from "@/components/leads/digest-signup-form";
 import {
   EXISTING_MARKET_SLUGS,
   PIPELINE_STATUSES,
@@ -459,6 +460,11 @@ export function EditorialHome({ data }: { data: HomeData }) {
           </div>
         </section>
       </ProjectFocusProvider>
+      <section className="phr-home-essentials" aria-label="Weekly digest signup">
+        <div className="phr-container">
+          <DigestSignupForm source="home" />
+        </div>
+      </section>
       {!!products.length && (
         <section className="phr-home-essentials">
           <div className="phr-container">

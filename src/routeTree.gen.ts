@@ -36,12 +36,19 @@ import { Route as ApiAlertsRouteImport } from './routes/api/alerts'
 import { Route as ApiTipsRouteImport } from './routes/api/tips'
 import { Route as DevelopmentsIndexRouteImport } from './routes/developments/index'
 import { Route as DevelopmentsSlugRouteImport } from './routes/developments/$slug'
+import { Route as DigestConfirmRouteImport } from './routes/digest/confirm'
+import { Route as DigestUnsubscribeRouteImport } from './routes/digest/unsubscribe'
+import { Route as DigestUnsubscribedRouteImport } from './routes/digest/unsubscribed'
 import { Route as GuideIndexRouteImport } from './routes/guide/index'
 import { Route as GuideSlugRouteImport } from './routes/guide/$slug'
 import { Route as ApiAffiliateClickRouteImport } from './routes/api/affiliate/click'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiCronDigestRouteImport } from './routes/api/cron/digest'
 import { Route as ApiCronUpdateRouteImport } from './routes/api/cron/update'
+import { Route as ApiDigestSubscribeRouteImport } from './routes/api/digest/subscribe'
+import { Route as ApiDigestUnsubscribeRouteImport } from './routes/api/digest/unsubscribe'
 import { Route as ApiInternalAffiliateStatsRouteImport } from './routes/api/internal/affiliate-stats'
+import { Route as ApiInternalDigestPreviewRouteImport } from './routes/api/internal/digest-preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -179,6 +186,21 @@ const DevelopmentsSlugRoute = DevelopmentsSlugRouteImport.update({
   path: '/developments/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DigestConfirmRoute = DigestConfirmRouteImport.update({
+  id: '/digest/confirm',
+  path: '/digest/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DigestUnsubscribeRoute = DigestUnsubscribeRouteImport.update({
+  id: '/digest/unsubscribe',
+  path: '/digest/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DigestUnsubscribedRoute = DigestUnsubscribedRouteImport.update({
+  id: '/digest/unsubscribed',
+  path: '/digest/unsubscribed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuideIndexRoute = GuideIndexRouteImport.update({
   id: '/guide/',
   path: '/guide/',
@@ -199,15 +221,36 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronDigestRoute = ApiCronDigestRouteImport.update({
+  id: '/api/cron/digest',
+  path: '/api/cron/digest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronUpdateRoute = ApiCronUpdateRouteImport.update({
   id: '/api/cron/update',
   path: '/api/cron/update',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDigestSubscribeRoute = ApiDigestSubscribeRouteImport.update({
+  id: '/api/digest/subscribe',
+  path: '/api/digest/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDigestUnsubscribeRoute = ApiDigestUnsubscribeRouteImport.update({
+  id: '/api/digest/unsubscribe',
+  path: '/api/digest/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiInternalAffiliateStatsRoute =
   ApiInternalAffiliateStatsRouteImport.update({
     id: '/api/internal/affiliate-stats',
     path: '/api/internal/affiliate-stats',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiInternalDigestPreviewRoute =
+  ApiInternalDigestPreviewRouteImport.update({
+    id: '/api/internal/digest-preview',
+    path: '/api/internal/digest-preview',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -238,13 +281,20 @@ export interface FileRoutesByFullPath {
   '/api/alerts': typeof ApiAlertsRoute
   '/api/tips': typeof ApiTipsRoute
   '/developments/$slug': typeof DevelopmentsSlugRoute
+  '/digest/confirm': typeof DigestConfirmRoute
+  '/digest/unsubscribe': typeof DigestUnsubscribeRoute
+  '/digest/unsubscribed': typeof DigestUnsubscribedRoute
   '/guide/$slug': typeof GuideSlugRoute
   '/developments/': typeof DevelopmentsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/api/affiliate/click': typeof ApiAffiliateClickRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/cron/digest': typeof ApiCronDigestRoute
   '/api/cron/update': typeof ApiCronUpdateRoute
+  '/api/digest/subscribe': typeof ApiDigestSubscribeRoute
+  '/api/digest/unsubscribe': typeof ApiDigestUnsubscribeRoute
   '/api/internal/affiliate-stats': typeof ApiInternalAffiliateStatsRoute
+  '/api/internal/digest-preview': typeof ApiInternalDigestPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -273,13 +323,20 @@ export interface FileRoutesByTo {
   '/api/alerts': typeof ApiAlertsRoute
   '/api/tips': typeof ApiTipsRoute
   '/developments/$slug': typeof DevelopmentsSlugRoute
+  '/digest/confirm': typeof DigestConfirmRoute
+  '/digest/unsubscribe': typeof DigestUnsubscribeRoute
+  '/digest/unsubscribed': typeof DigestUnsubscribedRoute
   '/guide/$slug': typeof GuideSlugRoute
   '/developments': typeof DevelopmentsIndexRoute
   '/guide': typeof GuideIndexRoute
   '/api/affiliate/click': typeof ApiAffiliateClickRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/cron/digest': typeof ApiCronDigestRoute
   '/api/cron/update': typeof ApiCronUpdateRoute
+  '/api/digest/subscribe': typeof ApiDigestSubscribeRoute
+  '/api/digest/unsubscribe': typeof ApiDigestUnsubscribeRoute
   '/api/internal/affiliate-stats': typeof ApiInternalAffiliateStatsRoute
+  '/api/internal/digest-preview': typeof ApiInternalDigestPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -309,13 +366,20 @@ export interface FileRoutesById {
   '/api/alerts': typeof ApiAlertsRoute
   '/api/tips': typeof ApiTipsRoute
   '/developments/$slug': typeof DevelopmentsSlugRoute
+  '/digest/confirm': typeof DigestConfirmRoute
+  '/digest/unsubscribe': typeof DigestUnsubscribeRoute
+  '/digest/unsubscribed': typeof DigestUnsubscribedRoute
   '/guide/$slug': typeof GuideSlugRoute
   '/developments/': typeof DevelopmentsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/api/affiliate/click': typeof ApiAffiliateClickRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/cron/digest': typeof ApiCronDigestRoute
   '/api/cron/update': typeof ApiCronUpdateRoute
+  '/api/digest/subscribe': typeof ApiDigestSubscribeRoute
+  '/api/digest/unsubscribe': typeof ApiDigestUnsubscribeRoute
   '/api/internal/affiliate-stats': typeof ApiInternalAffiliateStatsRoute
+  '/api/internal/digest-preview': typeof ApiInternalDigestPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -346,13 +410,20 @@ export interface FileRouteTypes {
     | '/api/alerts'
     | '/api/tips'
     | '/developments/$slug'
+    | '/digest/confirm'
+    | '/digest/unsubscribe'
+    | '/digest/unsubscribed'
     | '/guide/$slug'
     | '/developments/'
     | '/guide/'
     | '/api/affiliate/click'
     | '/api/auth/$'
+    | '/api/cron/digest'
     | '/api/cron/update'
+    | '/api/digest/subscribe'
+    | '/api/digest/unsubscribe'
     | '/api/internal/affiliate-stats'
+    | '/api/internal/digest-preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -381,13 +452,20 @@ export interface FileRouteTypes {
     | '/api/alerts'
     | '/api/tips'
     | '/developments/$slug'
+    | '/digest/confirm'
+    | '/digest/unsubscribe'
+    | '/digest/unsubscribed'
     | '/guide/$slug'
     | '/developments'
     | '/guide'
     | '/api/affiliate/click'
     | '/api/auth/$'
+    | '/api/cron/digest'
     | '/api/cron/update'
+    | '/api/digest/subscribe'
+    | '/api/digest/unsubscribe'
     | '/api/internal/affiliate-stats'
+    | '/api/internal/digest-preview'
   id:
     | '__root__'
     | '/'
@@ -416,13 +494,20 @@ export interface FileRouteTypes {
     | '/api/alerts'
     | '/api/tips'
     | '/developments/$slug'
+    | '/digest/confirm'
+    | '/digest/unsubscribe'
+    | '/digest/unsubscribed'
     | '/guide/$slug'
     | '/developments/'
     | '/guide/'
     | '/api/affiliate/click'
     | '/api/auth/$'
+    | '/api/cron/digest'
     | '/api/cron/update'
+    | '/api/digest/subscribe'
+    | '/api/digest/unsubscribe'
     | '/api/internal/affiliate-stats'
+    | '/api/internal/digest-preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -452,13 +537,20 @@ export interface RootRouteChildren {
   ApiAlertsRoute: typeof ApiAlertsRoute
   ApiTipsRoute: typeof ApiTipsRoute
   DevelopmentsSlugRoute: typeof DevelopmentsSlugRoute
+  DigestConfirmRoute: typeof DigestConfirmRoute
+  DigestUnsubscribeRoute: typeof DigestUnsubscribeRoute
+  DigestUnsubscribedRoute: typeof DigestUnsubscribedRoute
   GuideSlugRoute: typeof GuideSlugRoute
   DevelopmentsIndexRoute: typeof DevelopmentsIndexRoute
   GuideIndexRoute: typeof GuideIndexRoute
   ApiAffiliateClickRoute: typeof ApiAffiliateClickRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiCronDigestRoute: typeof ApiCronDigestRoute
   ApiCronUpdateRoute: typeof ApiCronUpdateRoute
+  ApiDigestSubscribeRoute: typeof ApiDigestSubscribeRoute
+  ApiDigestUnsubscribeRoute: typeof ApiDigestUnsubscribeRoute
   ApiInternalAffiliateStatsRoute: typeof ApiInternalAffiliateStatsRoute
+  ApiInternalDigestPreviewRoute: typeof ApiInternalDigestPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -652,6 +744,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevelopmentsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/digest/confirm': {
+      id: '/digest/confirm'
+      path: '/digest/confirm'
+      fullPath: '/digest/confirm'
+      preLoaderRoute: typeof DigestConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digest/unsubscribe': {
+      id: '/digest/unsubscribe'
+      path: '/digest/unsubscribe'
+      fullPath: '/digest/unsubscribe'
+      preLoaderRoute: typeof DigestUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digest/unsubscribed': {
+      id: '/digest/unsubscribed'
+      path: '/digest/unsubscribed'
+      fullPath: '/digest/unsubscribed'
+      preLoaderRoute: typeof DigestUnsubscribedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guide/': {
       id: '/guide/'
       path: '/guide'
@@ -680,6 +793,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/digest': {
+      id: '/api/cron/digest'
+      path: '/api/cron/digest'
+      fullPath: '/api/cron/digest'
+      preLoaderRoute: typeof ApiCronDigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/update': {
       id: '/api/cron/update'
       path: '/api/cron/update'
@@ -687,11 +807,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronUpdateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/digest/subscribe': {
+      id: '/api/digest/subscribe'
+      path: '/api/digest/subscribe'
+      fullPath: '/api/digest/subscribe'
+      preLoaderRoute: typeof ApiDigestSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/digest/unsubscribe': {
+      id: '/api/digest/unsubscribe'
+      path: '/api/digest/unsubscribe'
+      fullPath: '/api/digest/unsubscribe'
+      preLoaderRoute: typeof ApiDigestUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/internal/affiliate-stats': {
       id: '/api/internal/affiliate-stats'
       path: '/api/internal/affiliate-stats'
       fullPath: '/api/internal/affiliate-stats'
       preLoaderRoute: typeof ApiInternalAffiliateStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/digest-preview': {
+      id: '/api/internal/digest-preview'
+      path: '/api/internal/digest-preview'
+      fullPath: '/api/internal/digest-preview'
+      preLoaderRoute: typeof ApiInternalDigestPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -724,13 +865,20 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAlertsRoute: ApiAlertsRoute,
   ApiTipsRoute: ApiTipsRoute,
   DevelopmentsSlugRoute: DevelopmentsSlugRoute,
+  DigestConfirmRoute: DigestConfirmRoute,
+  DigestUnsubscribeRoute: DigestUnsubscribeRoute,
+  DigestUnsubscribedRoute: DigestUnsubscribedRoute,
   GuideSlugRoute: GuideSlugRoute,
   DevelopmentsIndexRoute: DevelopmentsIndexRoute,
   GuideIndexRoute: GuideIndexRoute,
   ApiAffiliateClickRoute: ApiAffiliateClickRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiCronDigestRoute: ApiCronDigestRoute,
   ApiCronUpdateRoute: ApiCronUpdateRoute,
+  ApiDigestSubscribeRoute: ApiDigestSubscribeRoute,
+  ApiDigestUnsubscribeRoute: ApiDigestUnsubscribeRoute,
   ApiInternalAffiliateStatsRoute: ApiInternalAffiliateStatsRoute,
+  ApiInternalDigestPreviewRoute: ApiInternalDigestPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

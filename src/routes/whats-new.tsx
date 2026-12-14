@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Kicker } from "@/components/brand/kicker";
 import { JsonLd } from "@/components/json-ld";
+import { DigestSignupForm } from "@/components/leads/digest-signup-form";
 import { formatDateShort } from "@/lib/format";
 import { fetchUpdates } from "@/lib/data/api";
 import { breadcrumbJsonLd, seo } from "@/lib/seo";
@@ -48,6 +49,9 @@ function WhatsNew() {
         keeping. Automatic out-of-state Putnam headlines are quarantined. Older summaries stay on
         each project page.
       </p>
+      <div className="mt-8">
+        <DigestSignupForm source="whats-new" />
+      </div>
       <ol className="mt-10">
         {updates.map((u) => (
           <li
