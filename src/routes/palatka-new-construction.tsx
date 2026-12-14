@@ -17,7 +17,7 @@ const PAGE_FAQS = [
   {
     question: "Which Palatka new-construction communities are listed as selling?",
     answer:
-      "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 6, 2026 builder-page check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.",
+      "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 14, 2026 builder-page check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.",
   },
   {
     question: "Is Alford Farms selling in Palatka?",
@@ -27,7 +27,7 @@ const PAGE_FAQS = [
   {
     question: "Could a city water pause affect new Palatka connections?",
     answer:
-      "The Dec 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 for a temporary moratorium on new potable water capacity commitments and new or upsized meters pending Willis plant work. CivicClerk re-posted that packet again on Dec 7, 2026 (files 2522/2523); it was still not adopted as of that evening check — watch the CivicClerk packet for the vote and any exemptions.",
+      "On Dec 10, 2026 the City Commission approved Ordinance 2026-47 on first reading — a temporary moratorium on new potable water capacity commitments and certain new or upsized meters pending Willis plant work. A second reading is expected after the new year. First reading is not final adoption; watch CivicClerk for the second reading and any exemptions.",
   },
 ] as const;
 

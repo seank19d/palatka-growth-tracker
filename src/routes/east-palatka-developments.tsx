@@ -20,7 +20,7 @@ const PAGE_FAQS = [
   {
     question: "What is the difference between Alford Farms and PUD26-000006?",
     answer:
-      "Alford Farms is PUD24-000004 on SR 207 / Alford Road with an issued SJRWMD ERP. PUD26-000006 is a separate BNR / D.R. Horton case at Putnam County Blvd / East River Road (PC recommended 160 units; Dec 8 BOCC first reading scheduled). PUD26-000003 (Fullwood Wright) is another East River Road filing on the Dec 9 Planning agenda.",
+      "Alford Farms is PUD24-000004 on SR 207 / Alford Road with an issued SJRWMD ERP. PUD26-000006 is a separate BNR / D.R. Horton case at Putnam County Blvd / East River Road (PC recommended 160 units; Dec 8 BOCC continued to Jan 22, 2027). PUD26-000003 (Fullwood Wright) is another East River Road filing — Dec 9 Planning recommended denial; BOCC decides later.",
   },
 ] as const;
 
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/east-palatka-developments")({
     seo({
       title: "East Palatka subdivisions and planned housing",
       description:
-        "East Palatka pipeline: Alford Farms PUD24-000004, PUD26-000006 (BNR/Horton; Dec 8 BOCC first reading), and PUD26-000003 (Fullwood Wright) — entitlements and agenda filings, not homes for sale.",
+        "East Palatka pipeline: Alford Farms PUD24-000004, PUD26-000006 (BNR/Horton; continued to Jan 22), and PUD26-000003 (Fullwood Wright; Planning recommend denial) — entitlements and hearings, not homes for sale.",
       path: "/east-palatka-developments",
     }),
   component: EastPalatkaDevelopmentsPage,

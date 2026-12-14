@@ -82,8 +82,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
     ],
     latestSummary:
-      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — rechecked night Dec 6, 2026 (round twelve); no newer District decision found. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
-    latestSummaryAt: "2026-12-06T23:15:00.000Z",
+      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — rechecked Dec 14, 2026; no newer District decision found. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
+    latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,
@@ -161,7 +161,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 6, 2026 builder-page recheck, plan asks started around $214,990–$239,990, with at least one move-in-ready home (1408 Carr St) advertised from $198,888. The builder directions address is listed as 2706 Cecille Ave. Verify live — prices change.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 14, 2026 builder-page recheck, plan asks started around $214,990–$239,990, with at least one move-in-ready home (1408 Carr St) advertised from $198,888. The builder directions address is listed as 2706 Cecille Ave. Verify live — prices change.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -176,8 +176,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked night Dec 6, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory including 1408 Carr St, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-06T23:15:00.000Z",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 14, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory including 1408 Carr St, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+    latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -212,7 +212,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A Dec 6, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 14, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -227,8 +227,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked night Dec 6, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
-    latestSummaryAt: "2026-12-06T23:15:00.000Z",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 14, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
+    latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -372,7 +372,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: 160,
     lotsRezoning: null,
     unitsNote:
-      "Planning Commission recommended a 160-unit maximum (Nov 4, 2026) — that is the figure shown in the lot fields. Dec 8 BOCC staff materials also discuss an applicant desire for up to 189 site-built homes (concept sheets show 188/189). Do not treat 189 as an adopted entitlement or “lots at rezoning.”",
+      "Planning Commission recommended a 160-unit maximum (Nov 4, 2026) — that is the figure shown in the lot fields. At the Dec 8 BOCC hearing Horton asked for up to 165 homes / 4,500 sq ft lots; earlier staff materials also discuss an applicant desire for up to 189 site-built homes. Do not treat 165 or 189 as adopted entitlements.",
     commercialSqft: null,
     builder: "D.R. Horton, Inc. (agent)",
     developer: "BNR Palatka LLC",
@@ -380,6 +380,10 @@ export const SEED_PROJECTS: SeedProject[] = [
     ordinance: null,
     sjrwmdFile: null,
     officialLinks: [
+      {
+        label: "Palatka Daily News — Dec 8 continuance / Jan 22 return",
+        url: "https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/",
+      },
       {
         label: "Dec 8, 2026 BOCC agenda packet (file viewer ID 6401)",
         url: "https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401",
@@ -403,8 +407,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "Putnam County official site", url: "https://www.putnam-fl.gov/" },
     ],
     latestSummary:
-      "PUD26-000006 (BNR Palatka LLC; agent Crain T. Rogers / D.R. Horton, Inc.) is on the Dec 8, 2026 Putnam BOCC agenda as Meeting 1 of 2 under draft Ordinance 2026-022 — not a final adoption. About 55.5 acres at the northwest corner of Putnam County Boulevard and W. Louis Broer Road, bordered by East River Road (parcel 05-10-27-0000-0070-0000). Staff report: prior settlement PUD23-000001 allowed 160 leased manufactured homes; applicant now seeks fee-simple site-built homes, with staff text discussing up to 189 units. Planning Commission (Nov 4, 2026) unanimously recommended approval subject to an amended development agreement capping units at 160, with 5,000 sq ft / 50-foot lots, Phase 1 turn lanes, and Phase 1 at least 80 homes. No recorded plat and not selling. Separate from Alford Farms and from Dec 9’s PUD26-000003 Fullwood Wright filing. Night Dec 6, 2026 recheck: agenda still file viewer ID 6401; meeting not yet held.",
-    latestSummaryAt: "2026-12-06T23:15:00.000Z",
+      "PUD26-000006 (BNR Palatka LLC; agent Crain T. Rogers / D.R. Horton, Inc.) — about 55.5 acres at Putnam County Blvd / East River Road / W. Louis Broer Rd — went to Putnam BOCC on Dec 8, 2026 as Meeting 1 of 2 under draft Ordinance 2026-022. Commissioners continued the hearing to Jan 22, 2027 at 9 a.m. after questions on turn lanes, pedestrian crossings, lot size, and who pays for road work. Horton asked for up to 165 homes and 4,500 sq ft lots; Planning Commission (Nov 4, 2026) had recommended a 160-unit / 5,000 sq ft / 50-foot-lot cap with Phase 1 turn lanes. No ordinance adopted, no recorded plat, not selling. Separate from Alford Farms and from Fullwood Wright PUD26-000003.",
+    latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,
@@ -419,11 +423,11 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
       {
         occurredOn: "2026-12-08",
-        title: "BOCC first reading scheduled (Meeting 1 of 2)",
-        body: "Dec 8, 2026 BOCC agenda lists PUD26-000006 / draft Ordinance 2026-022 as Meeting 1 of 2 for BNR Palatka LLC (D.R. Horton agent) on about 55.5 acres at Putnam County Blvd / East River Road. Not a final ordinance at agenda posting.",
-        sourceLabel: "Putnam BOCC Dec 8, 2026 agenda packet",
+        title: "BOCC continues first reading to Jan 22, 2027",
+        body: "Dec 8, 2026 BOCC left PUD26-000006 / draft Ordinance 2026-022 pending after Meeting 1 of 2 and voted to return Jan 22, 2027 at 9 a.m. Horton asked for up to 165 homes / 4,500 sq ft lots; no ordinance adopted.",
+        sourceLabel: "Palatka Daily News Dec 11, 2026",
         sourceUrl:
-          "https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401",
+          "https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/",
       },
     ],
   },
@@ -449,6 +453,10 @@ export const SEED_PROJECTS: SeedProject[] = [
     sjrwmdFile: null,
     officialLinks: [
       {
+        label: "Citizen Portal — Dec 9 Planning recommend denial",
+        url: "https://citizenportal.ai/articles/12830064/florida/putnam-county/putnam-planning-commission-recommends-denial-of-540-home-subdivision-plan",
+      },
+      {
         label: "Dec 9, 2026 Planning agenda packet (file viewer ID 6399)",
         url: "https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6399",
       },
@@ -471,19 +479,19 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "Putnam County official site", url: "https://www.putnam-fl.gov/" },
     ],
     latestSummary:
-      "PUD26-000003 (Fullwood Wright Properties, LLC; agent Douglas Law Firm) appears on the Dec 9, 2026 Putnam Planning Commission agenda: rezone about 175 acres from PUD to PUD for a new single-family subdivision along East River Road / Fulwood Road in East Palatka (old River Bend Estates / REZ08-000006 area; Urban Reserve FLU). Staff analysis cites a draft development-agreement maximum of 540 units (4.0/acre) and a phasing schedule nearer 512 units — those are filing figures, not a BOCC ordinance or recorded plat. Not selling. Separate from PUD26-000006 (BNR / Horton) closer to Putnam County Blvd. Night Dec 6, 2026 recheck: agenda still file viewer ID 6399; hearing not yet held.",
-    latestSummaryAt: "2026-12-06T23:15:00.000Z",
+      "PUD26-000003 (Fullwood Wright Properties, LLC; agent Douglas Law Firm) — about 175 acres along East River Road / Fulwood Road in East Palatka (old River Bend Estates / REZ08-000006 area) — went to Putnam Planning Commission on Dec 9, 2026. The commission unanimously recommended denial over density, traffic, stormwater, wetlands, and comprehensive-plan fit. Staff draft maxima around 512–540 units were filing figures only. Related CPA26-000006 (River Villas) and CPA26-000007 (Pilothouse) were deferred to Jan 13. BOCC makes the final call. Not selling. Separate from PUD26-000006 (BNR / Horton).",
+    latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
     milestones: [
       {
         occurredOn: "2026-12-09",
-        title: "Planning Commission hearing scheduled",
-        body: "Dec 9, 2026 Planning Commission agenda lists PUD26-000003 for Fullwood Wright Properties, LLC — about 175 acres on East River Road / Fulwood Road seeking a new single-family PUD over a defunct River Bend Estates agreement. Unit maxima in the staff draft are filing figures only.",
-        sourceLabel: "Putnam Planning Commission Dec 9, 2026 agenda packet",
+        title: "Planning Commission recommends denial",
+        body: "Dec 9, 2026 Planning Commission unanimously recommended denial of PUD26-000003 for Fullwood Wright Properties, LLC — about 175 acres on East River Road / Fulwood Road. Advisory only; BOCC decides. CPA26-000006 / CPA26-000007 deferred to Jan 13.",
+        sourceLabel: "Citizen Portal (Dec 9 meeting record)",
         sourceUrl:
-          "https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6399",
+          "https://citizenportal.ai/articles/12830064/florida/putnam-county/putnam-planning-commission-recommends-denial-of-540-home-subdivision-plan",
       },
     ],
   },

@@ -21,17 +21,17 @@ const PAGE_FAQS = [
   {
     question: "Has PUD26-000006 been approved by the Board of County Commissioners?",
     answer:
-      "Not as a final ordinance in sources confirmed here. Planning Commission recommended a 160-unit cap on November 4, 2026. The December 8, 2026 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022 for BNR Palatka LLC / D.R. Horton — first reading material, not a recorded plat or sales opening.",
+      "No. Planning Commission recommended a 160-unit cap on November 4, 2026. At the December 8, 2026 BOCC meeting (Meeting 1 of 2 under draft Ordinance 2026-022), commissioners continued the East River Estates / BNR–Horton case to January 22, 2027. No ordinance was adopted and there is no recorded plat or sales opening.",
   },
   {
     question: "What is PUD26-000003 on East River Road?",
     answer:
-      "A separate Dec 9, 2026 Planning Commission agenda item for Fullwood Wright Properties, LLC — about 175 acres along East River Road / Fulwood Road (old River Bend Estates area). Staff draft figures discuss maxima around 512–540 units; those are filing numbers only and are not homes for sale.",
+      "A Fullwood Wright Properties, LLC filing for about 175 acres along East River Road / Fulwood Road (old River Bend Estates area). On December 9, 2026 the Planning Commission unanimously recommended denial; the Board of County Commissioners makes the final decision. Staff draft maxima around 512–540 units were filing numbers only — not homes for sale.",
   },
   {
     question: "Is the City of Palatka pausing new water connections?",
     answer:
-      "The December 10, 2026 City Commission agenda lists first reading of Ordinance 2026-47 — a temporary moratorium on new potable water capacity commitments and new or upsized connections pending R.C. Willis plant improvements, with exemptions and a 12-month sunset. CivicClerk re-posted the agenda/packet again on December 7, 2026 (files 2522/2523); the meeting still had not occurred at that evening check, so the ordinance was not treated as adopted here.",
+      "On December 10, 2026 the City Commission approved Ordinance 2026-47 on first reading — a temporary moratorium on new potable water capacity commitments and certain new or upsized connections pending R.C. Willis plant improvements, with exemptions and a 12-month sunset. A second reading is expected after the new year. First reading is not final adoption.",
   },
 ] as const;
 
@@ -110,18 +110,20 @@ function PutnamCountyTrackerPage() {
 
       <section className="mt-10" aria-labelledby="hearing-calendar">
         <h2 id="hearing-calendar" className="font-display text-2xl font-semibold">
-          Hearing calendar (posted agendas)
+          Hearing calendar (outcomes &amp; next dates)
         </h2>
         <p className="mt-2 text-base text-muted">
-          Agenda postings are not votes. Evening Dec 7, 2026 recheck (6:06 p.m. ET pass): these
-          meetings had not yet occurred — do not treat them as adopted ordinances. Open the posted
-          packets below.
+          Agenda postings are not final votes. Dec 14, 2026 update: Dec 8–10 meetings have
+          occurred — outcomes below are from public reporting of those hearings, not invented
+          status changes.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
           <li className="border-t border-border pt-4">
-            <p className="font-medium">Dec 8, 2026 · 9:00 a.m. · Putnam BOCC / Port Authority</p>
+            <p className="font-medium">
+              Jan 22, 2027 · 9:00 a.m. · Putnam BOCC — PUD26-000006 return hearing
+            </p>
             <p className="mt-1 text-muted">
-              Agenda includes{" "}
+              Dec 8 BOCC continued{" "}
               <Link
                 to="/developments/$slug"
                 params={{ slug: "b-and-r-east-palatka-pud" }}
@@ -129,23 +131,34 @@ function PutnamCountyTrackerPage() {
               >
                 PUD26-000006
               </Link>{" "}
-              Meeting 1 of 2 (draft Ordinance 2026-022) and Gilbert Road WWTP items CPA26-000004 /
-              REZ26-000013.{" "}
+              / draft Ordinance 2026-022 (BNR / Horton East River Estates) to this date after the
+              first of two public hearings.{" "}
+              <a
+                href="https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Palatka Daily News coverage
+              </a>
+              .{" "}
               <a
                 href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401"
                 className="font-medium text-primary underline-offset-4 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open Dec 8 BOCC agenda packet
+                Dec 8 agenda packet
               </a>{" "}
               (file viewer ID 6401).
             </p>
           </li>
           <li className="border-t border-border pt-4">
-            <p className="font-medium">Dec 9, 2026 · 4:00 p.m. · Putnam Planning Commission</p>
+            <p className="font-medium">
+              Jan 13, 2027 · Putnam Planning — River Villas / Pilothouse CPAs deferred
+            </p>
             <p className="mt-1 text-muted">
-              Agenda includes{" "}
+              Dec 9 Planning unanimously recommended denial of{" "}
               <Link
                 to="/developments/$slug"
                 params={{ slug: "fulwood-wright-east-river" }}
@@ -153,33 +166,26 @@ function PutnamCountyTrackerPage() {
               >
                 PUD26-000003
               </Link>{" "}
-              (Fullwood Wright / East River Road) plus CPA26-000006 (River Villas) and CPA26-000007
-              (Pilothouse).{" "}
+              (Fullwood Wright). CPA26-000006 (River Villas) and CPA26-000007 (Pilothouse) were
+              deferred to Jan 13.{" "}
               <a
                 href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6399"
                 className="font-medium text-primary underline-offset-4 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open Dec 9 Planning agenda packet
+                Dec 9 Planning agenda packet
               </a>{" "}
-              (file viewer ID 6399). Public-hearing notice also on{" "}
-              <a
-                href="https://www.noticeregistry.com/case/CPA26-000006%3B%20CPA26-000007%3B%20PUD26-000003"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                NoticeRegistry
-              </a>
-              .
+              (file viewer ID 6399).
             </p>
           </li>
           <li className="border-t border-border pt-4">
-            <p className="font-medium">Dec 10, 2026 · 6:00 p.m. · City of Palatka Commission</p>
+            <p className="font-medium">
+              Dec 10, 2026 · City Commission — Ord. 2026-47 first reading approved
+            </p>
             <p className="mt-1 text-muted">
-              Agenda lists first reading of Ordinance 2026-47 (temporary potable-water capacity /
-              connection pause).{" "}
+              Commission advanced the temporary potable-water capacity / connection pause on first
+              reading; second reading expected after the new year — not final adoption.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1488/files"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -188,7 +194,7 @@ function PutnamCountyTrackerPage() {
               >
                 CivicClerk event 1488 files
               </a>{" "}
-              — agenda/packet re-posted Dec 7 evening (2522/2523); no minutes yet.
+              (agenda/packet 2522/2523).
             </p>
           </li>
           <li className="border-t border-border pt-4">
@@ -203,8 +209,8 @@ function PutnamCountyTrackerPage() {
               >
                 county calendar
               </a>
-              . No Dec 22 agenda packet was posted at the Dec 7 evening recheck — do not assume
-              PUD26-000006 appears there.
+              . PUD26-000006’s next noticed return is Jan 22, 2027 — do not assume it appears on Dec
+              22 without a posted agenda packet.
             </p>
           </li>
         </ul>
