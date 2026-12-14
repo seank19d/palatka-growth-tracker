@@ -1,5 +1,5 @@
 import { getSql } from "@/lib/db";
-import { amazonTag, amazonUrl, cleanAsin } from "@/lib/amazon";
+import { amazonTag, amazonUrl, cleanAsin, freshAmazonPriceLabel } from "@/lib/amazon";
 import { parseJson } from "@/lib/format";
 import { PIPELINE_STATUSES } from "@/lib/constants";
 import type {
@@ -279,8 +279,9 @@ export async function getProducts(category?: string | null): Promise<AffiliatePr
         search_query: string;
         image_url: string | null;
         price_label: string | null;
+        last_synced_at: string | null;
         sort_order: number;
-      }>`select id, asin, title, category, blurb, search_query, image_url, price_label, sort_order from affiliate_products where category = ${category} order by sort_order`
+      }>`select id, asin, title, category, blurb, search_query, image_url, price_label, last_synced_at, sort_order from affiliate_products where category = ${category} order by sort_order`
     : await sql<{
         id: number;
         asin: string | null;
@@ -290,8 +291,9 @@ export async function getProducts(category?: string | null): Promise<AffiliatePr
         search_query: string;
         image_url: string | null;
         price_label: string | null;
+        last_synced_at: string | null;
         sort_order: number;
-      }>`select id, asin, title, category, blurb, search_query, image_url, price_label, sort_order from affiliate_products order by sort_order`;
+      }>`select id, asin, title, category, blurb, search_query, image_url, price_label, last_synced_at, sort_order from affiliate_products order by sort_order`;
   return rows.map((r) => {
     const asin = cleanAsin(r.asin);
     return {
@@ -303,7 +305,9 @@ export async function getProducts(category?: string | null): Promise<AffiliatePr
       searchQuery: r.search_query,
       url: amazonUrl({ asin, query: r.search_query }),
       imageUrl: r.image_url && r.image_url.startsWith("/") ? r.image_url : null,
-      priceLabel: r.price_label,
+      // Never expose seeded / stale last-known prices. Live Creators API prices
+      // only when last_synced_at is within the freshness window.
+      priceLabel: freshAmazonPriceLabel(r.price_label, r.last_synced_at),
       sortOrder: r.sort_order,
     };
   });
