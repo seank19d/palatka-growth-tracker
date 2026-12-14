@@ -17,11 +17,6 @@ export function digestFromAddress(): string {
   return "Palatka Homes Report <digest@palatkahomesreport.com>";
 }
 
-export function mailingAddress(): string | null {
-  const a = process.env.DIGEST_MAILING_ADDRESS?.trim();
-  return a || null;
-}
-
 export function resendApiKey(): string | null {
   return process.env.RESEND_API_KEY?.trim() || null;
 }

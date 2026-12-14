@@ -36,6 +36,18 @@ export function truncatePlain(text: string, max = 280): string {
   return `${cut.replace(/[\s.,;:]+$/g, "")}…`;
 }
 
+/** Strip Amazon / affiliate / product URLs from digest prose (news-only). */
+export function stripAffiliateUrls(text: string): string {
+  return text
+    .replace(
+      /https?:\/\/(?:www\.)?(?:amazon\.com|amzn\.to|amzn\.com)[^\s)\]>"']*/gi,
+      "",
+    )
+    .replace(/https?:\/\/[^\s)\]>"']*(?:tag=|associate|affiliate)[^\s)\]>"']*/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function buildDigestItems(
   rows: Array<{
     id: number;
@@ -56,7 +68,7 @@ export function buildDigestItems(
     out.push({
       id: r.id,
       title: r.title.trim(),
-      body: truncatePlain(r.body, 320),
+      body: truncatePlain(stripAffiliateUrls(r.body), 320),
       createdAt: String(r.created_at),
       projectSlug: r.project_slug,
       projectName: r.project_name,
@@ -73,14 +85,13 @@ export function digestSubject(items: DigestItem[], weekLabel: string): string {
   return `Palatka housing this week: ${first}`;
 }
 
+/** News-only digest: site What’s New / development links only — never Amazon or affiliate. */
 export function renderDigestHtml(opts: {
   items: DigestItem[];
   weekLabel: string;
   unsubscribeUrl: string;
-  mailingAddress: string;
-  includeKitLink?: boolean;
 }): string {
-  const { items, weekLabel, unsubscribeUrl, mailingAddress, includeKitLink } = opts;
+  const { items, weekLabel, unsubscribeUrl } = opts;
   const rows = items
     .map(
       (it) => `
@@ -100,13 +111,6 @@ export function renderDigestHtml(opts: {
       </tr>`,
     )
     .join("");
-
-  const kit = includeKitLink
-    ? `<p style="margin:24px 0 0;font:14px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#24352c;">
-         Moving soon? <a href="${SITE_URL}/house" style="color:#123b36;">Browse home essentials on the site</a>
-         (Amazon links; check price on Amazon — we do not publish frozen prices).
-       </p>`
-    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -133,17 +137,13 @@ export function renderDigestHtml(opts: {
                 Verified Putnam County, Florida housing notes from the past week — agendas, builder checks, and file changes. Nothing invented.
               </p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
-              ${kit}
               <p style="margin:28px 0 0;font:13px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#56685d;">
-                You’re receiving this because you confirmed a weekly digest subscription at
+                You signed up for the Palatka Homes Report weekly digest at
                 <a href="${SITE_URL}" style="color:#123b36;">palatkahomesreport.com</a>.
               </p>
               <p style="margin:10px 0 0;font:13px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#56685d;">
                 <a href="${escapeHtml(unsubscribeUrl)}" style="color:#123b36;">Unsubscribe</a>
                 · Independent report, not a brokerage.
-              </p>
-              <p style="margin:14px 0 0;font:12px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#56685d;">
-                ${escapeHtml(mailingAddress)}
               </p>
             </td>
           </tr>
@@ -159,8 +159,6 @@ export function renderDigestText(opts: {
   items: DigestItem[];
   weekLabel: string;
   unsubscribeUrl: string;
-  mailingAddress: string;
-  includeKitLink?: boolean;
 }): string {
   const lines = [
     `Palatka Homes Report — weekly housing digest`,
@@ -175,14 +173,10 @@ export function renderDigestText(opts: {
     lines.push(it.href);
     lines.push("");
   }
-  if (opts.includeKitLink) {
-    lines.push(`Moving soon? Home essentials: ${SITE_URL}/house`);
-    lines.push("(Amazon links; check price on Amazon — no frozen prices.)");
-    lines.push("");
-  }
-  lines.push("You’re receiving this because you confirmed a weekly digest subscription.");
+  lines.push(
+    "You signed up for the Palatka Homes Report weekly digest at palatkahomesreport.com.",
+  );
   lines.push(`Unsubscribe: ${opts.unsubscribeUrl}`);
-  lines.push(opts.mailingAddress);
   return lines.join("\n");
 }
 

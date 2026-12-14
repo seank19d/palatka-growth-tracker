@@ -8,7 +8,6 @@ import {
 } from "@/lib/digest/build";
 import {
   digestFromAddress,
-  mailingAddress,
   resendDomainStatus,
   sendResendBatch,
   sendResendEmail,
@@ -59,12 +58,10 @@ export async function previewDigest(days = 7): Promise<{
   items: DigestItem[];
   html: string;
   text: string;
-  mailingAddressSet: boolean;
   domainVerified: boolean;
 }> {
   const weekKey = digestWeekKey();
   const items = await loadDigestItemsSince(days);
-  const address = mailingAddress() ?? "[DIGEST_MAILING_ADDRESS not set]";
   const unsub = `${SITE_URL}/digest/unsubscribe?token=PREVIEW`;
   const subject = digestSubject(items, weekKey);
   const domain = await resendDomainStatus("palatkahomesreport.com");
@@ -77,25 +74,20 @@ export async function previewDigest(days = 7): Promise<{
       items,
       weekLabel: weekKey,
       unsubscribeUrl: unsub,
-      mailingAddress: address,
-      includeKitLink: true,
     }),
     text: renderDigestText({
       items,
       weekLabel: weekKey,
       unsubscribeUrl: unsub,
-      mailingAddress: address,
-      includeKitLink: true,
     }),
-    mailingAddressSet: Boolean(mailingAddress()),
     domainVerified: domain.verified,
   };
 }
 
 /**
  * Weekly digest send. Idempotent per ISO week_key.
- * Skips (ok:true, skipped:true) when nothing new, mailing address unset,
- * or sending domain unverified — never double-sends.
+ * Skips (ok:true, skipped:true) when nothing new or sending domain unverified —
+ * never double-sends. News-only body (no Amazon / affiliate / postal address).
  */
 export async function sendWeeklyDigest(opts?: {
   force?: boolean;
@@ -112,10 +104,7 @@ export async function sendWeeklyDigest(opts?: {
   if (existing[0] && !opts?.force) {
     const prior = existing[0].skipped_reason || "";
     // Config skips from older builds should not permanently block the week.
-    if (
-      prior === "missing_mailing_address" ||
-      prior === "domain_unverified"
-    ) {
+    if (prior === "missing_mailing_address" || prior === "domain_unverified") {
       await sql.query(`delete from digest_sends where id = $1`, [existing[0].id]);
     } else {
       return {
@@ -126,20 +115,6 @@ export async function sendWeeklyDigest(opts?: {
         recipientCount: 0,
       };
     }
-  }
-
-  const address = mailingAddress();
-  if (!address) {
-    // Do not persist this skip — once Sean sets DIGEST_MAILING_ADDRESS, the next cron can send.
-    console.warn(
-      "[digest] DIGEST_MAILING_ADDRESS is unset — skipping weekly send (CAN-SPAM). Set it in Vercel env.",
-    );
-    return {
-      ok: true,
-      weekKey,
-      skipped: true,
-      reason: "missing_mailing_address",
-    };
   }
 
   const domain = await resendDomainStatus("palatkahomesreport.com");
@@ -240,15 +215,11 @@ export async function sendWeeklyDigest(opts?: {
           items,
           weekLabel: weekKey,
           unsubscribeUrl: unsubPage,
-          mailingAddress: address,
-          includeKitLink: true,
         }),
         text: renderDigestText({
           items,
           weekLabel: weekKey,
           unsubscribeUrl: unsubPage,
-          mailingAddress: address,
-          includeKitLink: true,
         }),
         headers: {
           "List-Unsubscribe": `<${unsubApi}>`,
@@ -295,15 +266,11 @@ export async function sendWeeklyDigest(opts?: {
             items,
             weekLabel: weekKey,
             unsubscribeUrl: unsubPage,
-            mailingAddress: address,
-            includeKitLink: true,
           }),
           text: renderDigestText({
             items,
             weekLabel: weekKey,
             unsubscribeUrl: unsubPage,
-            mailingAddress: address,
-            includeKitLink: true,
           }),
           headers: {
             "List-Unsubscribe": `<${unsubApi}>`,
