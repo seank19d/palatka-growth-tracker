@@ -198,19 +198,22 @@ function PutnamCountyTrackerPage() {
             </p>
           </li>
           <li className="border-t border-border pt-4">
-            <p className="font-medium">Dec 22, 2026 · 9:00 a.m. · Putnam BOCC (calendar)</p>
+            <p className="font-medium">
+              Dec 22, 2026 · Putnam BOCC — <span className="text-destructive">cancelled</span>
+            </p>
             <p className="mt-1 text-muted">
-              Regular meeting is on the{" "}
+              County calendar title is “Meeting-Cancelled” for the regular Dec 22 BOCC slot.{" "}
               <a
-                href="https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting/2026-12-22/"
+                href="https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting-3/"
                 className="font-medium text-primary underline-offset-4 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                county calendar
+                Putnam County calendar entry
               </a>
-              . PUD26-000006’s next noticed return is Jan 22, 2027 — do not assume it appears on Dec
-              22 without a posted agenda packet.
+              . PUD26-000006’s Dec 8 continuance still points to Jan 22, 2027, but that date is not
+              yet posted on the county’s January month view — confirm via the file viewer before
+              traveling.
             </p>
           </li>
         </ul>

@@ -28,7 +28,7 @@ const HUB_FAQS = [
   {
     question: "Which communities are listed as selling?",
     answer:
-      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 6, 2026 check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
+      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; advertised from $195,888 as of a Dec 15, 2026 check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
   },
   {
     question: "What East Palatka PUD cases are live besides Alford Farms?",
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/developments/")({
     seo({
       title: "Palatka & East Palatka new construction and subdivisions",
       description:
-        "Verified planned, selling, and existing housing files — Collection advertised from $198,888; Nobles inventory unconfirmed; Alford Farms ERP issued/transferred, no plat yet.",
+        "Verified planned, selling, and existing housing files — Collection advertised from $195,888; Nobles inventory unconfirmed; Alford Farms ERP issued/transferred, no plat yet.",
       path: "/developments",
     }),
   component: DevelopmentsPage,

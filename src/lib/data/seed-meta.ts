@@ -268,6 +268,24 @@ export const SEED_UPDATES: {
     sourceLabel: "Century Complete community pages (Dec 14, 2026 recheck)",
     createdAt: "2026-12-14T13:20:00.000Z",
   },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "Dec 15: Collection move-in ask drops to $195,888",
+    body: "Century Complete’s Collection at Palatka page (checked Dec 15, 2026) lists move-in-ready 1408 Carr St (Briscoe) from $195,888 — down from the $198,888 ask noted on Dec 14. One-story plan asks still run about $214,990–$239,990 at the 2706 Cecille Ave directions address. Prices change on the builder site.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+    createdAt: "2026-12-15T13:10:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Dec 15: Putnam Dec 22 BOCC cancelled; Jan 22 Horton return still unposted",
+    body: "Putnam County’s events calendar lists the Dec 22, 2026 Board of County Commissioners meeting as Meeting-Cancelled. The Dec 8 continuance of PUD26-000006 (BNR / D.R. Horton East Palatka) to Jan 22, 2027 is unchanged, but the county’s January 2027 month view still shows no Jan 22 hearing posted — watch the file viewer and Jan 12 / 13 / 26 listings. Ord. 2026-47 remains first-reading only (no second reading yet). Nobles Crossing still shows Sold Out / New Releases Coming Soon from about $304,990.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County calendar — https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting-3/",
+    createdAt: "2026-12-15T13:15:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

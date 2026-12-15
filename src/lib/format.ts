@@ -59,6 +59,14 @@ export function shortCardBlurb(text: string | null | undefined, max = 220): stri
   return `${(sp > 80 ? cut.slice(0, sp) : cut).replace(/[\s.,;:]+$/g, "")}…`;
 }
 
+/** Split a What's New sourceLabel that embeds a URL after an em/en dash. */
+export function splitSourceLabel(label: string): { text: string; url: string | null } {
+  const m = label.trim().match(/^(.*?)(?:\s*[—–]\s*|\s+)(https?:\/\/\S+)\s*$/i);
+  if (!m) return { text: label.trim(), url: null };
+  const text = m[1].replace(/\s*[—–-]\s*$/, "").trim();
+  return { text: text || "Source", url: m[2] };
+}
+
 export function parseJson<T>(raw: string | T, fallback: T): T {
   if (raw && typeof raw === "object") return raw as T;
   if (typeof raw !== "string") return fallback;
