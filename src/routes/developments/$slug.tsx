@@ -60,7 +60,7 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Advertised from $198,888 as of Dec 6, 2026 — verify live. Independent tracker, not the builder.",
+                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Advertised from $195,888 as of Dec 15, 2026 — verify live. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {

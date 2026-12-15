@@ -354,7 +354,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "Are there new construction homes for sale in Palatka right now?",
     answer:
-      "The Collection at Palatka (Century Complete directions address 2706 Cecille Ave as of a December 5, 2026 builder-page check) is listed as selling, with advertised pricing from $198,888. Nobles Crossing (157 Newcastle Road) still shows plan asks from about $304,990 but also showed a “Sold Out / New Releases Coming Soon” banner on that check — confirm live inventory before planning a closing. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
+      "The Collection at Palatka (Century Complete directions address 2706 Cecille Ave as of a December 15, 2026 builder-page check) is listed as selling, with advertised pricing from $195,888. Nobles Crossing (157 Newcastle Road) still shows plan asks from about $304,990 but also showed a “Sold Out / New Releases Coming Soon” banner on that check — confirm live inventory before planning a closing. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
     sortOrder: 1,
   },
   {

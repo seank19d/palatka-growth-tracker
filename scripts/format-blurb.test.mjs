@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { shortCardBlurb } from "../src/lib/format.ts";
+import { shortCardBlurb, splitSourceLabel } from "../src/lib/format.ts";
 
 test("shortCardBlurb keeps D.R. Horton / Crain T. Rogers initials intact", () => {
   const summary =
@@ -18,4 +18,16 @@ test("shortCardBlurb still cuts after real sentence ends", () => {
   assert.match(blurb, /First sentence ends here\./);
   assert.match(blurb, /Second sentence continues/);
   assert.doesNotMatch(blurb, /Third sentence/);
+});
+
+test("splitSourceLabel extracts embedded https URLs", () => {
+  const withUrl = splitSourceLabel(
+    "Century Complete — The Collection — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+  );
+  assert.equal(withUrl.text, "Century Complete — The Collection");
+  assert.match(withUrl.url ?? "", /centurycommunities\.com/);
+
+  const plain = splitSourceLabel("Century Complete community pages (Dec 14, 2026 recheck)");
+  assert.equal(plain.url, null);
+  assert.match(plain.text, /Century Complete/);
 });

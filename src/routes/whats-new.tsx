@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Kicker } from "@/components/brand/kicker";
 import { JsonLd } from "@/components/json-ld";
 import { DigestSignupForm } from "@/components/leads/digest-signup-form";
-import { formatDateShort } from "@/lib/format";
+import { formatDateShort, splitSourceLabel } from "@/lib/format";
 import { fetchUpdates } from "@/lib/data/api";
 import { breadcrumbJsonLd, seo } from "@/lib/seo";
 
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/whats-new")({
     seo({
       title: "Palatka & Putnam County FL housing development news",
       description:
-        "Verified Palatka and East Palatka housing updates — Alford Farms permits, city agendas, Collection/Nobles builder checks. Out-of-state Putnam noise excluded.",
+        "Verified Palatka and East Palatka housing updates — Collection prices, Putnam hearing calendar, Alford Farms permits, Ord. 2026-47. Florida-only; out-of-state Putnam noise excluded.",
       path: "/whats-new",
     }),
   component: WhatsNew,
@@ -68,9 +68,7 @@ function WhatsNew() {
               <h2 className="font-display text-2xl font-semibold">{u.title}</h2>
               <p className="mt-2 text-lg leading-relaxed text-fg">{u.body}</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                {u.sourceLabel ? (
-                  <span className="text-subtle">Source: {u.sourceLabel}</span>
-                ) : null}
+                {u.sourceLabel ? <SourceCite label={u.sourceLabel} /> : null}
                 {u.projectSlug ? (
                   <Link
                     to="/developments/$slug"
@@ -86,5 +84,26 @@ function WhatsNew() {
         ))}
       </ol>
     </main>
+  );
+}
+
+function SourceCite({ label }: { label: string }) {
+  const { text, url } = splitSourceLabel(label);
+  if (!url) {
+    return <span className="text-subtle">Source: {text}</span>;
+  }
+  return (
+    <span className="text-subtle">
+      Source: {text} ·{" "}
+      <a
+        href={url}
+        className="font-medium text-primary underline-offset-4 hover:underline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open source
+        <span className="sr-only"> ({text})</span>
+      </a>
+    </span>
   );
 }

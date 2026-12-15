@@ -82,7 +82,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
     ],
     latestSummary:
-      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — rechecked Dec 14, 2026; no newer District decision found. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
+      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — rechecked Dec 15, 2026; no newer District decision found. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
     latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "confirmed",
     published: true,
@@ -161,7 +161,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 14, 2026 builder-page recheck, plan asks started around $214,990–$239,990, with at least one move-in-ready home (1408 Carr St) advertised from $198,888. The builder directions address is listed as 2706 Cecille Ave. Verify live — prices change.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 15, 2026 builder-page recheck, plan asks started around $214,990–$239,990, with at least one move-in-ready home (1408 Carr St / Briscoe) advertised from $195,888. The builder directions address is listed as 2706 Cecille Ave. Verify live — prices change.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -176,8 +176,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 14, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory including 1408 Carr St, with advertised starting prices from $198,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-14T13:20:00.000Z",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 15, 2026) shows a directions address at 2706 Cecille Ave and move-in-ready inventory including 1408 Carr St, with advertised starting prices from $195,888–$239,990 across three one-story plans. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+    latestSummaryAt: "2026-12-15T13:10:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -194,6 +194,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         occurredOn: "2026-12-05",
         title: "Builder page re-check",
         body: "Century Complete still lists The Collection as selling, with sales address 2706 Cecille Ave, three one-story plans, and advertised pricing from about $198,888 on a move-in-ready Briscoe (Carr Street inventory noted on the builder page).",
+        sourceLabel: "Century Complete community page",
+        sourceUrl:
+          "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+      },
+      {
+        occurredOn: "2026-12-15",
+        title: "Move-in ask drops to $195,888",
+        body: "Builder page recheck: move-in-ready 1408 Carr St (Briscoe) advertised from $195,888 (was $198,888 on Dec 14). Plan asks still about $214,990–$239,990 at 2706 Cecille Ave.",
         sourceLabel: "Century Complete community page",
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
@@ -227,7 +235,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 14, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 15, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
     latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "reported",
     published: true,

@@ -194,7 +194,7 @@ test("round-seven keeps 189 out of lot fields and ships hearing calendar", () =>
     "utf8",
   );
   assert.match(putnam, /Hearing calendar/);
-  assert.match(putnam, /do not assume it appears on Dec\s+22/);
+  assert.match(putnam, /Dec 22, 2026/);
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /189-home figure is not a lot-count entitlement/);
@@ -280,7 +280,7 @@ test("round-twelve deep-links agenda packets and retires dead Planning URL", () 
   );
   assert.match(putnam, /action=view&id=6401/);
   assert.match(putnam, /action=view&id=6399/);
-  assert.match(putnam, /board-of-county-commissioners-meeting\/2026-12-22/);
+  assert.match(putnam, /board-of-county-commissioners-meeting/);
 
   const seed = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.doesNotMatch(seed, /putnam-fl\.gov\/241\/Planning-Zoning/);
@@ -344,11 +344,43 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
   assert.match(voice, /unanimously recommended denial/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-14T13:20:00\.000Z/);
   assert.match(ensure, /whatsNewRewrites/);
+  assert.match(ensure, /2026-12-1[45]T/);
 
   const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
   assert.match(product, /Check price on Amazon/);
+});
+
+test("round-sixteen updates Collection to $195,888 and marks Dec 22 BOCC cancelled", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Dec 15: Collection move-in ask drops to \$195,888/);
+  assert.match(meta, /Dec 15: Putnam Dec 22 BOCC cancelled/);
+  assert.match(meta, /Meeting-Cancelled|board-of-county-commissioners-meeting-3/);
+
+  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
+  assert.match(voice, /from \$195,888/);
+  assert.doesNotMatch(
+    voice,
+    /slug: "collection-at-palatka"[\s\S]*?from \$198,888/,
+  );
+
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /cancelled/i);
+  assert.match(putnam, /board-of-county-commissioners-meeting-3/);
+  assert.doesNotMatch(putnam, /do not assume it appears on Dec\s+22/);
+
+  const whats = readFileSync(join(root, "src/routes/whats-new.tsx"), "utf8");
+  assert.match(whats, /splitSourceLabel/);
+  assert.match(whats, /Open source/);
+
+  const format = readFileSync(join(root, "src/lib/format.ts"), "utf8");
+  assert.match(format, /export function splitSourceLabel/);
+
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(ensure, /2026-12-15T13:15:00\.000Z/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

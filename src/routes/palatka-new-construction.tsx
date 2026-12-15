@@ -17,7 +17,7 @@ const PAGE_FAQS = [
   {
     question: "Which Palatka new-construction communities are listed as selling?",
     answer:
-      "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave; advertised from $198,888 as of a Dec 14, 2026 builder-page check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.",
+      "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave; advertised from $195,888 as of a Dec 15, 2026 builder-page check). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.",
   },
   {
     question: "Is Alford Farms selling in Palatka?",
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/palatka-new-construction")({
     seo({
       title: "Palatka new construction homes currently selling",
       description:
-        "Date-stamped builder availability for Palatka new construction — The Collection from $198,888, Nobles inventory caveats, and how they differ from East Palatka pipeline files.",
+        "Date-stamped builder availability for Palatka new construction — The Collection from $195,888, Nobles inventory caveats, and how they differ from East Palatka pipeline files.",
       path: "/palatka-new-construction",
     }),
   component: PalatkaNewConstructionPage,
