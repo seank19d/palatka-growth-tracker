@@ -286,6 +286,24 @@ export const SEED_UPDATES: {
       "Putnam County calendar — https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting-3/",
     createdAt: "2026-12-15T13:15:00.000Z",
   },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "Dec 16: Collection 1408 Carr St pending; community from $214,990",
+    body: "Century Complete’s Collection at Palatka page (checked Dec 16, 2026) lists move-in-ready 1408 Carr St (Briscoe, Lot 2615) under Already Taken / Pending with “Call for Available Homes” — the $195,888 ask from Dec 15 is no longer the live community start. The community starting price now shows about $214,990 (Lanier II plan floor); other plan asks still run about $229,990–$239,990 at 2706 Cecille Ave. Prices and lots change on the builder site.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+    createdAt: "2026-12-16T13:10:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Dec 16: Jan 13 Planning on calendar; Ord. 2026-47 still first reading only",
+    body: "Putnam County’s calendar lists Planning Commission for Jan 13, 2027 at 4:00 p.m. (CPA26-000006 River Villas / CPA26-000007 Pilothouse deferred from Dec 9). City of Palatka’s next regular Commission date appears as Jan 14, 2027 on CivicClerk with no agenda files yet; Dec 10 minutes for Ord. 2026-47 are still unposted and no second reading is published. Nobles Crossing still shows Sold Out / New Releases Coming Soon from about $304,990. Alford Farms SJRWMD remains 224892-1/2/3.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam Planning calendar — https://www.putnam-fl.gov/event/planning-commission/2027-01-13/",
+    createdAt: "2026-12-16T13:15:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

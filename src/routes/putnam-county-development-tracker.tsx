@@ -113,79 +113,17 @@ function PutnamCountyTrackerPage() {
           Hearing calendar (outcomes &amp; next dates)
         </h2>
         <p className="mt-2 text-base text-muted">
-          Agenda postings are not final votes. Dec 14, 2026 update: Dec 8–10 meetings have
-          occurred — outcomes below are from public reporting of those hearings, not invented
-          status changes.
+          Past outcomes first, then upcoming dates. Agenda postings are not final votes. Rechecked
+          Dec 16, 2026.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
-          <li className="border-t border-border pt-4">
-            <p className="font-medium">
-              Jan 22, 2027 · 9:00 a.m. · Putnam BOCC — PUD26-000006 return hearing
-            </p>
-            <p className="mt-1 text-muted">
-              Dec 8 BOCC continued{" "}
-              <Link
-                to="/developments/$slug"
-                params={{ slug: "b-and-r-east-palatka-pud" }}
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                PUD26-000006
-              </Link>{" "}
-              / draft Ordinance 2026-022 (BNR / Horton East River Estates) to this date after the
-              first of two public hearings.{" "}
-              <a
-                href="https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Palatka Daily News coverage
-              </a>
-              .{" "}
-              <a
-                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Dec 8 agenda packet
-              </a>{" "}
-              (file viewer ID 6401).
-            </p>
-          </li>
-          <li className="border-t border-border pt-4">
-            <p className="font-medium">
-              Jan 13, 2027 · Putnam Planning — River Villas / Pilothouse CPAs deferred
-            </p>
-            <p className="mt-1 text-muted">
-              Dec 9 Planning unanimously recommended denial of{" "}
-              <Link
-                to="/developments/$slug"
-                params={{ slug: "fulwood-wright-east-river" }}
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                PUD26-000003
-              </Link>{" "}
-              (Fullwood Wright). CPA26-000006 (River Villas) and CPA26-000007 (Pilothouse) were
-              deferred to Jan 13.{" "}
-              <a
-                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6399"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Dec 9 Planning agenda packet
-              </a>{" "}
-              (file viewer ID 6399).
-            </p>
-          </li>
           <li className="border-t border-border pt-4">
             <p className="font-medium">
               Dec 10, 2026 · City Commission — Ord. 2026-47 first reading approved
             </p>
             <p className="mt-1 text-muted">
               Commission advanced the temporary potable-water capacity / connection pause on first
-              reading; second reading expected after the new year — not final adoption.{" "}
+              reading; second reading not yet posted — not final adoption.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1488/files"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -211,9 +149,96 @@ function PutnamCountyTrackerPage() {
               >
                 Putnam County calendar entry
               </a>
-              . PUD26-000006’s Dec 8 continuance still points to Jan 22, 2027, but that date is not
-              yet posted on the county’s January month view — confirm via the file viewer before
-              traveling.
+              .
+            </p>
+          </li>
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">
+              Jan 13, 2027 · 4:00 p.m. · Putnam Planning — River Villas / Pilothouse CPAs
+            </p>
+            <p className="mt-1 text-muted">
+              On the county calendar. Dec 9 Planning unanimously recommended denial of{" "}
+              <Link
+                to="/developments/$slug"
+                params={{ slug: "fulwood-wright-east-river" }}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                PUD26-000003
+              </Link>{" "}
+              (Fullwood Wright); CPA26-000006 (River Villas) and CPA26-000007 (Pilothouse) were
+              deferred here.{" "}
+              <a
+                href="https://www.putnam-fl.gov/event/planning-commission/2027-01-13/"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                County calendar entry
+              </a>
+              .{" "}
+              <a
+                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6399"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Dec 9 Planning agenda packet
+              </a>{" "}
+              (file viewer ID 6399).
+            </p>
+          </li>
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">
+              Jan 14, 2027 · City Commission — Ord. 2026-47 second-reading watch
+            </p>
+            <p className="mt-1 text-muted">
+              Next regular City Commission date on CivicClerk; agenda files not posted yet as of Dec
+              16. Watch for Ordinance 2026-47 second reading — first reading alone is not adoption.{" "}
+              <a
+                href="https://palatkafl.portal.civicclerk.com/"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                City CivicClerk portal
+              </a>
+              .
+            </p>
+          </li>
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">
+              Jan 22, 2027 · 9:00 a.m. · Putnam BOCC — PUD26-000006 return (not yet on calendar)
+            </p>
+            <p className="mt-1 text-muted">
+              Dec 8 BOCC continued{" "}
+              <Link
+                to="/developments/$slug"
+                params={{ slug: "b-and-r-east-palatka-pud" }}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                PUD26-000006
+              </Link>{" "}
+              / draft Ordinance 2026-022 (BNR / Horton East River Estates) to this date after the
+              first of two public hearings. The county’s January month view still shows no Jan 22
+              event — confirm via the file viewer before traveling.{" "}
+              <a
+                href="https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Palatka Daily News coverage
+              </a>
+              .{" "}
+              <a
+                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Dec 8 agenda packet
+              </a>{" "}
+              (file viewer ID 6401).
             </p>
           </li>
         </ul>

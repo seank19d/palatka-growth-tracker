@@ -345,7 +345,7 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /whatsNewRewrites/);
-  assert.match(ensure, /2026-12-1[45]T/);
+  assert.match(ensure, /2026-12-1[456]T/);
 
   const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
   assert.match(product, /Check price on Amazon/);
@@ -356,13 +356,6 @@ test("round-sixteen updates Collection to $195,888 and marks Dec 22 BOCC cancell
   assert.match(meta, /Dec 15: Collection move-in ask drops to \$195,888/);
   assert.match(meta, /Dec 15: Putnam Dec 22 BOCC cancelled/);
   assert.match(meta, /Meeting-Cancelled|board-of-county-commissioners-meeting-3/);
-
-  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
-  assert.match(voice, /from \$195,888/);
-  assert.doesNotMatch(
-    voice,
-    /slug: "collection-at-palatka"[\s\S]*?from \$198,888/,
-  );
 
   const putnam = readFileSync(
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
@@ -378,9 +371,33 @@ test("round-sixteen updates Collection to $195,888 and marks Dec 22 BOCC cancell
 
   const format = readFileSync(join(root, "src/lib/format.ts"), "utf8");
   assert.match(format, /export function splitSourceLabel/);
+});
+
+test("round-seventeen notes Collection 1408 Carr pending and chronological hearing calendar", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Dec 16: Collection 1408 Carr St pending/);
+  assert.match(meta, /from \$214,990/);
+  assert.match(meta, /Jan 13 Planning on calendar/);
+  assert.match(meta, /Ord\. 2026-47 still first reading only/);
+
+  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
+  assert.match(voice, /from about \$214,990/);
+  assert.match(voice, /Pending \/ Already Taken/);
+
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /Past outcomes first/);
+  assert.match(putnam, /planning-commission\/2027-01-13/);
+  assert.match(putnam, /Ord\. 2026-47 second-reading watch/);
+  assert.match(putnam, /not yet on calendar/);
+
+  const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
+  assert.match(slug, /Builder inventory changes without notice/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-15T13:15:00\.000Z/);
+  assert.match(ensure, /2026-12-16T13:15:00\.000Z/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {
