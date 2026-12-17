@@ -345,7 +345,7 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /whatsNewRewrites/);
-  assert.match(ensure, /2026-12-1[456]T/);
+  assert.match(ensure, /2026-12-1[4567]T/);
 
   const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
   assert.match(product, /Check price on Amazon/);
@@ -397,7 +397,28 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
   assert.match(slug, /Builder inventory changes without notice/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-16T13:15:00\.000Z/);
+  assert.match(ensure, /2026-12-1[67]T/);
+});
+
+test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Dec 17: No new housing packets/);
+  assert.match(meta, /CivicClerk event 1499/);
+  assert.match(meta, /Collection from about \$214,990/);
+
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /civicclerk\.com\/event\/1499/);
+
+  const whats = readFileSync(join(root, "src/routes/whats-new.tsx"), "utf8");
+  assert.match(whats, /update-\$\{u\.id\}/);
+  assert.match(whats, /scroll-mt-24/);
+  assert.match(whats, /opens in a new tab/);
+
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(ensure, /2026-12-17T13:10:00\.000Z/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

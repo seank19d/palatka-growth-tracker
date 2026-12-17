@@ -161,7 +161,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 16, 2026 builder-page recheck, the community starts from about $214,990 (Lanier II). Move-in-ready 1408 Carr St (Briscoe) was listed under Already Taken / Pending with “Call for Available Homes.” The builder directions address is listed as 2706 Cecille Ave. Verify live — prices and lots change.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 17, 2026 builder-page recheck, the community starts from about $214,990 (Lanier II). Move-in-ready 1408 Carr St (Briscoe) was still listed under Already Taken / Pending with “Call for Available Homes.” The builder directions address is listed as 2706 Cecille Ave. Verify live — prices and lots change.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -176,8 +176,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 16, 2026) shows a directions address at 2706 Cecille Ave and community starting prices from about $214,990–$239,990 across three one-story plans. Move-in-ready 1408 Carr St (Briscoe) was Pending / Already Taken that day — not a live $195,888 ask. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-16T13:10:00.000Z",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 17, 2026) shows a directions address at 2706 Cecille Ave and community starting prices from about $214,990–$239,990 across three one-story plans. Move-in-ready 1408 Carr St (Briscoe) was still Pending / Already Taken that day. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+    latestSummaryAt: "2026-12-17T13:10:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -243,7 +243,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 16, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 17, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
     latestSummaryAt: "2026-12-14T13:20:00.000Z",
     confidence: "reported",
     published: true,
