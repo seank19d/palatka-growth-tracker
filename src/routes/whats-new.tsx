@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { DigestSignupForm } from "@/components/leads/digest-signup-form";
 import { formatDateShort, splitSourceLabel } from "@/lib/format";
 import { fetchUpdates } from "@/lib/data/api";
-import { breadcrumbJsonLd, seo } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/whats-new")({
   loader: () => fetchUpdates(),
@@ -36,6 +36,7 @@ function WhatsNew() {
               "@type": "ListItem",
               position: i + 1,
               name: u.title,
+              url: absoluteUrl(`/whats-new#update-${u.id}`),
             })),
           },
         ]}
@@ -56,7 +57,8 @@ function WhatsNew() {
         {updates.map((u) => (
           <li
             key={u.id}
-            className="grid gap-2 border-t border-border py-8 first:border-t-0 sm:grid-cols-[8.5rem_1fr] sm:gap-8"
+            id={`update-${u.id}`}
+            className="scroll-mt-24 grid gap-2 border-t border-border py-8 first:border-t-0 sm:grid-cols-[8.5rem_1fr] sm:gap-8"
           >
             <p className="font-mono text-xs tabular-nums text-subtle">
               {formatDateShort(u.createdAt)}
@@ -102,7 +104,7 @@ function SourceCite({ label }: { label: string }) {
         rel="noopener noreferrer"
       >
         Open source
-        <span className="sr-only"> ({text})</span>
+        <span className="sr-only"> ({text}, opens in a new tab)</span>
       </a>
     </span>
   );

@@ -192,15 +192,16 @@ function PutnamCountyTrackerPage() {
               Jan 14, 2027 · City Commission — Ord. 2026-47 second-reading watch
             </p>
             <p className="mt-1 text-muted">
-              Next regular City Commission date on CivicClerk; agenda files not posted yet as of Dec
-              16. Watch for Ordinance 2026-47 second reading — first reading alone is not adoption.{" "}
+              CivicClerk event 1499 is posted for this date; agenda files were still unpublished as of
+              Dec 17, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
+              adoption.{" "}
               <a
-                href="https://palatkafl.portal.civicclerk.com/"
+                href="https://palatkafl.portal.civicclerk.com/event/1499"
                 className="font-medium text-primary underline-offset-4 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                City CivicClerk portal
+                CivicClerk event 1499
               </a>
               .
             </p>

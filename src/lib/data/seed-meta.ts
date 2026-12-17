@@ -304,6 +304,15 @@ export const SEED_UPDATES: {
       "Putnam Planning calendar — https://www.putnam-fl.gov/event/planning-commission/2027-01-13/",
     createdAt: "2026-12-16T13:15:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Dec 17: No new housing packets; Collection and Ord. 2026-47 unchanged",
+    body: "A Dec 17, 2026 recheck found no new Putnam BOCC or Planning agenda packets after Dec 8/9, and no City of Palatka agenda files yet for the Jan 14, 2027 Commission meeting (CivicClerk event 1499). Ordinance 2026-47 remains first-reading only from Dec 10; Dec 10 minutes are still unposted. Century Complete still lists The Collection from about $214,990 with 1408 Carr St Pending / Already Taken. Nobles Crossing still shows Sold Out / New Releases Coming Soon from about $304,990. Alford Farms SJRWMD remains 224892-1/2/3.",
+    kind: "whats_new",
+    sourceLabel:
+      "City CivicClerk event 1499 — https://palatkafl.portal.civicclerk.com/event/1499",
+    createdAt: "2026-12-17T13:10:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
