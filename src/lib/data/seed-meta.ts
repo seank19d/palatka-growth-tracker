@@ -313,6 +313,15 @@ export const SEED_UPDATES: {
       "City CivicClerk event 1499 — https://palatkafl.portal.civicclerk.com/event/1499",
     createdAt: "2026-12-17T13:10:00.000Z",
   },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "Dec 18: Collection lists 256 & 264 Mango Dr available",
+    body: "Century Complete’s Collection at Palatka page (checked Dec 18, 2026) lists two available quick move-in homes: 256 Mango Dr (Lot 0017) at $266,990 and 264 Mango Dr (Lot 0018) at $270,990 — both Cabot, est. Feb. move-in. Plan asks still start from about $214,990 (Lanier II). Move-in-ready 1408 Carr St (Briscoe) remains Already Taken / Pending. No new Putnam BOCC or Planning packets after Dec 8/9; City CivicClerk event 1499 still has no agenda files; Ord. 2026-47 remains first-reading only (Dec 10 minutes still unposted). Nobles Crossing still shows Sold Out / New Releases Coming Soon from about $304,990. Alford Farms SJRWMD remains 224892-1/2/3.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+    createdAt: "2026-12-18T13:20:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

@@ -29,9 +29,9 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "collection-at-palatka",
     latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 17, 2026) shows a directions address at 2706 Cecille Ave and community starting prices from about $214,990–$239,990 across three one-story plans. Move-in-ready 1408 Carr St (Briscoe) was still Pending / Already Taken that day. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 18, 2026) shows a directions address at 2706 Cecille Ave, one-story plan asks from about $214,990–$239,990, and two available quick move-in homes on Mango Dr: 256 Mango (Lot 0017) at $266,990 and 264 Mango (Lot 0018) at $270,990 (both Cabot, est. Feb. move-in). Move-in-ready 1408 Carr St (Briscoe) remains Pending / Already Taken. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
     unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 17, 2026 builder-page recheck, the community starts from about $214,990 (Lanier II). Move-in-ready 1408 Carr St (Briscoe) was still listed under Already Taken / Pending with “Call for Available Homes.” The builder directions address is listed as 2706 Cecille Ave. Verify live — prices and lots change.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft) from about $214,990 (Lanier II). As of a December 18, 2026 builder-page recheck, available quick move-in inventory included 256 Mango Dr at $266,990 and 264 Mango Dr at $270,990 (Cabot). Move-in-ready 1408 Carr St (Briscoe) was still Already Taken / Pending. Directions address: 2706 Cecille Ave. Verify live — prices and lots change.",
     locationLabel: "2706 Cecille Ave / Carr Street area, Palatka",
     lat: 29.6534,
     lng: -81.6459,

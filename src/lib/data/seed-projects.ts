@@ -161,7 +161,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft). As of a December 17, 2026 builder-page recheck, the community starts from about $214,990 (Lanier II). Move-in-ready 1408 Carr St (Briscoe) was still listed under Already Taken / Pending with “Call for Available Homes.” The builder directions address is listed as 2706 Cecille Ave. Verify live — prices and lots change.",
+      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft) from about $214,990 (Lanier II). As of a December 18, 2026 builder-page recheck, available quick move-in inventory included 256 Mango Dr at $266,990 and 264 Mango Dr at $270,990 (Cabot). Move-in-ready 1408 Carr St (Briscoe) was still Already Taken / Pending. Directions address: 2706 Cecille Ave. Verify live — prices and lots change.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -176,8 +176,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 17, 2026) shows a directions address at 2706 Cecille Ave and community starting prices from about $214,990–$239,990 across three one-story plans. Move-in-ready 1408 Carr St (Briscoe) was still Pending / Already Taken that day. Small in-town product. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-17T13:10:00.000Z",
+      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 18, 2026) shows a directions address at 2706 Cecille Ave, one-story plan asks from about $214,990–$239,990, and two available quick move-in homes on Mango Dr: 256 Mango (Lot 0017) at $266,990 and 264 Mango (Lot 0018) at $270,990 (both Cabot, est. Feb. move-in). Move-in-ready 1408 Carr St (Briscoe) remains Pending / Already Taken. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
+    latestSummaryAt: "2026-12-18T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -210,6 +210,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         occurredOn: "2026-12-16",
         title: "1408 Carr St pending; community from $214,990",
         body: "Builder page recheck: 1408 Carr St (Briscoe) listed Already Taken / Pending with “Call for Available Homes.” Community starting price about $214,990 (Lanier II); other plans about $229,990–$239,990.",
+        sourceLabel: "Century Complete community page",
+        sourceUrl:
+          "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+      },
+      {
+        occurredOn: "2026-12-18",
+        title: "256 & 264 Mango Dr listed available",
+        body: "Builder page recheck: available quick move-in homes at 256 Mango Dr ($266,990) and 264 Mango Dr ($270,990), both Cabot with est. Feb. move-in. Plan asks still from about $214,990 (Lanier II). 1408 Carr St (Briscoe) still Pending / Already Taken.",
         sourceLabel: "Century Complete community page",
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
