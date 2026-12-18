@@ -114,7 +114,7 @@ function PutnamCountyTrackerPage() {
         </h2>
         <p className="mt-2 text-base text-muted">
           Past outcomes first, then upcoming dates. Agenda postings are not final votes. Rechecked
-          Dec 16, 2026.
+          Dec 18, 2026.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
           <li className="border-t border-border pt-4">
@@ -123,7 +123,8 @@ function PutnamCountyTrackerPage() {
             </p>
             <p className="mt-1 text-muted">
               Commission advanced the temporary potable-water capacity / connection pause on first
-              reading; second reading not yet posted — not final adoption.{" "}
+              reading; second reading not yet posted — not final adoption. Dec 10 minutes were still
+              unposted as of Dec 18, 2026.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1488/files"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -131,8 +132,9 @@ function PutnamCountyTrackerPage() {
                 rel="noopener noreferrer"
               >
                 CivicClerk event 1488 files
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
-              (agenda/packet 2522/2523).
+              (agenda/packet 2522/2523; minutes not yet).
             </p>
           </li>
           <li className="border-t border-border pt-4">
@@ -193,7 +195,7 @@ function PutnamCountyTrackerPage() {
             </p>
             <p className="mt-1 text-muted">
               CivicClerk event 1499 is posted for this date; agenda files were still unpublished as of
-              Dec 17, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
+              Dec 18, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
               adoption.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1499"
@@ -202,6 +204,7 @@ function PutnamCountyTrackerPage() {
                 rel="noopener noreferrer"
               >
                 CivicClerk event 1499
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               .
             </p>

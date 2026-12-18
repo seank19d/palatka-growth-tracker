@@ -44,10 +44,13 @@ export function OfficialSources({ project }: { project: Project }) {
             <a
               href={l.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center justify-between gap-3 border border-border bg-card px-4 py-3 text-base font-medium text-fg transition-colors hover:border-primary/40 hover:bg-secondary/50"
             >
-              <span>{l.label}</span>
+              <span>
+                {l.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
               <ExternalLink className="size-3.5 shrink-0 text-subtle" aria-hidden />
             </a>
           </li>

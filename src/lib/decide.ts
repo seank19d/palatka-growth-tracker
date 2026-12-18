@@ -167,8 +167,8 @@ export function scoreDecide(a: DecideAnswers): Verdict {
         ? "Century Complete still lists Palatka communities — confirm live inventory."
         : "Shop what’s open on the builder site — then keep Alford on a watch list.",
       body: preferNobles
-        ? "Century Complete lists The Collection at Palatka (directions address 2706 Cecille Ave as of a December 16, 2026 check) with advertised community pricing from about $214,990; 1408 Carr St was Pending that day. Nobles Crossing still shows plans from about $305k but also showed a sold-out / new-releases banner — verify inventory. Alford Farms on SR 207 is a 2024 Putnam PUD with issued SJRWMD ERP IND-107-224892-1 (Nov 25, 2025), transfer 224892-3 (Sep 15, 2026), amenity permit 224892-2 (Sep 23, 2026), and no recorded plat yet. A PUD is not a closing date."
-        : "The Collection (Century Complete; Cecille Ave / Carr Street footprint) is on the builder site as selling, advertised from about $214,990. Nobles Crossing on Newcastle Road still publishes plans but showed a sold-out banner on a December 16, 2026 check — confirm availability. Alford Farms on SR 207 is a 2024 Putnam PUD with issued SJRWMD ERP IND-107-224892-1 and no recorded plat yet. A PUD is not a closing date. If you need keys soon, tour what’s open and keep Alford on a watch list.",
+        ? "Century Complete lists The Collection at Palatka (directions address 2706 Cecille Ave as of a December 18, 2026 check) with plan asks from about $214,990 and available quick move-in homes at 256 and 264 Mango Dr; 1408 Carr St was Pending that day. Nobles Crossing still shows plans from about $305k but also showed a sold-out / new-releases banner — verify inventory. Alford Farms on SR 207 is a 2024 Putnam PUD with issued SJRWMD ERP IND-107-224892-1 (Nov 25, 2025), transfer 224892-3 (Sep 15, 2026), amenity permit 224892-2 (Sep 23, 2026), and no recorded plat yet. A PUD is not a closing date."
+        : "The Collection (Century Complete; Cecille Ave / Carr Street footprint) is on the builder site as selling, with plan asks from about $214,990 and available quick move-in homes at 256 and 264 Mango Dr as of a December 18, 2026 check. Nobles Crossing on Newcastle Road still publishes plans but showed a sold-out banner on that check — confirm availability. Alford Farms on SR 207 is a 2024 Putnam PUD with issued SJRWMD ERP IND-107-224892-1 and no recorded plat yet. A PUD is not a closing date. If you need keys soon, tour what’s open and keep Alford on a watch list.",
       points,
       primary: preferNobles
         ? {
@@ -269,7 +269,7 @@ export const DECIDE_FAQS = [
   {
     question: "Are there new construction homes for sale in Palatka right now?",
     answer:
-      "The Collection at Palatka (Century Complete directions address 2706 Cecille Ave as of December 16, 2026) has been advertised from about $214,990; 1408 Carr St was Pending on that check. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
+      "The Collection at Palatka (Century Complete directions address 2706 Cecille Ave as of December 18, 2026) has plan asks from about $214,990 and available quick move-in homes at 256 and 264 Mango Dr; 1408 Carr St was Pending on that check. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
   },
   {
     question: "Is Alford Farms selling homes yet?",

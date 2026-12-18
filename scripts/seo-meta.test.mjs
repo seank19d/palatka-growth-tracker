@@ -345,7 +345,7 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /whatsNewRewrites/);
-  assert.match(ensure, /2026-12-1[4567]T/);
+  assert.match(ensure, /2026-12-1[45678]T/);
 
   const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
   assert.match(product, /Check price on Amazon/);
@@ -397,7 +397,7 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
   assert.match(slug, /Builder inventory changes without notice/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-1[67]T/);
+  assert.match(ensure, /2026-12-1[678]T/);
 });
 
 test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors", () => {
@@ -418,7 +418,42 @@ test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors"
   assert.match(whats, /opens in a new tab/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-17T13:10:00\.000Z/);
+  assert.match(ensure, /2026-12-1[78]T/);
+});
+
+test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Dec 18: Collection lists 256 & 264 Mango Dr available/);
+  assert.match(meta, /256 Mango Dr \(Lot 0017\) at \$266,990/);
+  assert.match(meta, /264 Mango Dr \(Lot 0018\) at \$270,990/);
+
+  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
+  assert.match(voice, /256 Mango/);
+  assert.match(voice, /\$266,990/);
+  assert.match(voice, /rechecked Dec 18, 2026/);
+
+  const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
+  assert.match(projects, /256 & 264 Mango Dr listed available/);
+  assert.match(projects, /2026-12-18T13:20:00\.000Z/);
+
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(ensure, /2026-12-18T13:20:00\.000Z/);
+  assert.match(ensure, /greatest\(coalesce\(latest_summary_at/);
+  assert.doesNotMatch(ensure, /"2026-12-07T23:10:00\.000Z"/);
+
+  const official = readFileSync(
+    join(root, "src/components/projects/official-sources.tsx"),
+    "utf8",
+  );
+  assert.match(official, /opens in a new tab/);
+  assert.match(official, /noopener noreferrer/);
+
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /Rechecked\s+Dec 18, 2026/);
+  assert.match(putnam, /minutes were still\s+unposted as of Dec 18/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

@@ -296,11 +296,17 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
   );
 
   // Voice / catalog copy: pin human summaries so automation digests cannot re-bot them.
+  // Stamp latest_summary_at from the matching seed project (never rewind to an older date).
   for (const row of VOICE_CARD_SUMMARIES) {
+    const seedStamp =
+      SEED_PROJECTS.find((p) => p.slug === row.slug)?.latestSummaryAt ?? null;
     await sql.query(
       `update projects
        set latest_summary = $2,
-           latest_summary_at = $3,
+           latest_summary_at = case
+             when $3::timestamptz is null then latest_summary_at
+             else greatest(coalesce(latest_summary_at, $3::timestamptz), $3::timestamptz)
+           end,
            units_note = coalesce($4, units_note),
            location_label = coalesce($5, location_label),
            status = coalesce($6, status),
@@ -325,7 +331,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       [
         row.slug,
         row.latestSummary,
-        "2026-12-07T23:10:00.000Z",
+        seedStamp,
         row.unitsNote ?? null,
         row.locationLabel ?? null,
         row.status ?? null,
@@ -627,9 +633,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-17T13:10:00.000Z'
+     set value = '2026-12-18T13:20:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-17T13:10:00.000Z')`,
+       and (value is null or value < '2026-12-18T13:20:00.000Z')`,
   );
 
   await syncSources(sql);
