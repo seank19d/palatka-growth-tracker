@@ -28,12 +28,12 @@ const HUB_FAQS = [
   {
     question: "Which communities are listed as selling?",
     answer:
-      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; plan asks from about $214,990 as of a Dec 18, 2026 check; available quick move-in homes at 256 and 264 Mango Dr; 1408 Carr St Pending). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
+      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; plan asks from about $214,990 as of a Dec 19, 2026 check; available quick move-in homes at 256 and 264 Mango Dr; 1408 Carr St Pending). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
   },
   {
     question: "What East Palatka PUD cases are live besides Alford Farms?",
     answer:
-      "PUD26-000006 (BNR Palatka LLC / D.R. Horton) is on the Dec 8 BOCC agenda as Meeting 1 of 2 — Planning Commission recommended a 160-unit cap. PUD26-000003 (Fullwood Wright) is on the Dec 9 Planning Commission agenda for about 175 acres on East River Road / Fulwood Road. Neither is selling; agenda items are not final ordinances.",
+      "PUD26-000006 (BNR Palatka LLC / D.R. Horton): Dec 8 BOCC continued first reading to Jan 22, 2027; Planning Commission recommended a 160-unit cap. PUD26-000003 (Fullwood Wright): Dec 9 Planning Commission unanimously recommended denial on about 175 acres along East River Road / Fulwood Road — BOCC decides later. Neither is selling; recommendations and continuances are not final ordinances.",
   },
 ] as const;
 

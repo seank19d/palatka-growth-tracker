@@ -114,7 +114,7 @@ function PutnamCountyTrackerPage() {
         </h2>
         <p className="mt-2 text-base text-muted">
           Past outcomes first, then upcoming dates. Agenda postings are not final votes. Rechecked
-          Dec 18, 2026.
+          Dec 19, 2026.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
           <li className="border-t border-border pt-4">
@@ -124,7 +124,7 @@ function PutnamCountyTrackerPage() {
             <p className="mt-1 text-muted">
               Commission advanced the temporary potable-water capacity / connection pause on first
               reading; second reading not yet posted — not final adoption. Dec 10 minutes were still
-              unposted as of Dec 18, 2026.{" "}
+              unposted as of Dec 19, 2026.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1488/files"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -150,6 +150,7 @@ function PutnamCountyTrackerPage() {
                 rel="noopener noreferrer"
               >
                 Putnam County calendar entry
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               .
             </p>
@@ -176,6 +177,7 @@ function PutnamCountyTrackerPage() {
                 rel="noopener noreferrer"
               >
                 County calendar entry
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               .{" "}
               <a
@@ -185,6 +187,7 @@ function PutnamCountyTrackerPage() {
                 rel="noopener noreferrer"
               >
                 Dec 9 Planning agenda packet
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
               (file viewer ID 6399).
             </p>
@@ -195,7 +198,7 @@ function PutnamCountyTrackerPage() {
             </p>
             <p className="mt-1 text-muted">
               CivicClerk event 1499 is posted for this date; agenda files were still unpublished as of
-              Dec 18, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
+              Dec 19, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
               adoption.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1499"
@@ -232,6 +235,7 @@ function PutnamCountyTrackerPage() {
                 rel="noopener noreferrer"
               >
                 Palatka Daily News coverage
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               .{" "}
               <a
@@ -241,6 +245,7 @@ function PutnamCountyTrackerPage() {
                 rel="noopener noreferrer"
               >
                 Dec 8 agenda packet
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
               (file viewer ID 6401).
             </p>
@@ -336,6 +341,7 @@ function PutnamCountyTrackerPage() {
           rel="noopener noreferrer"
         >
           Putnam Planning
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         ,{" "}
         <a
@@ -345,6 +351,7 @@ function PutnamCountyTrackerPage() {
           rel="noopener noreferrer"
         >
           SJRWMD ePermitting
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         ,{" "}
         <a
@@ -354,6 +361,7 @@ function PutnamCountyTrackerPage() {
           rel="noopener noreferrer"
         >
           City of Palatka agendas
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         ,{" "}
         <a
@@ -363,6 +371,7 @@ function PutnamCountyTrackerPage() {
           rel="noopener noreferrer"
         >
           Dec 10 CivicClerk packet (incl. Nov 12 minutes)
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         . Corrections:{" "}
         <Link to="/about" className="font-medium text-primary underline-offset-4 hover:underline">
