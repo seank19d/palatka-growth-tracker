@@ -60,25 +60,25 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990 as of Dec 18, 2026; quick move-in homes on Mango Dr — verify live. Independent tracker, not the builder.",
+                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990 as of Dec 19, 2026; quick move-in homes on Mango Dr — verify live. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 6, 2026 builder page also showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 19, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
                   title: "PUD26-000006 East Palatka: BNR / Horton file",
                   description:
-                    "BNR Palatka LLC / D.R. Horton PUD26-000006 at Putnam County Blvd / East River Road — PC recommended 160 units; Dec 8 BOCC Meeting 1 of 2. Not selling.",
+                    "BNR Palatka LLC / D.R. Horton PUD26-000006 at Putnam County Blvd / East River Road — PC recommended 160 units; Dec 8 BOCC continued to Jan 22, 2027. Not selling.",
                 }
               : p.slug === "fulwood-wright-east-river"
                 ? {
                     title: "PUD26-000003 East River Road: Fullwood Wright file",
                     description:
-                      "Fullwood Wright Properties PUD26-000003 — ~175 acres on East River Road / Fulwood Road on the Dec 9 Planning agenda. Filing figures only; not selling.",
+                      "Fullwood Wright Properties PUD26-000003 — ~175 acres on East River Road / Fulwood Road; Dec 9 Planning recommended denial (BOCC decides). Not selling.",
                   }
                 : p.slug === "east-river-road"
                   ? {

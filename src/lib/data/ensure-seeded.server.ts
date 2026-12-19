@@ -157,7 +157,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-05T22:00:00.000Z",
+    "2026-12-19T13:15:00.000Z",
   ]);
 
   await sql.query(
@@ -327,6 +327,17 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
            or ($4::text is not null and coalesce(units_note, '') is distinct from $4)
            or ($5::text is not null and coalesce(location_label, '') is distinct from $5)
            or ($6::text is not null and status is distinct from $6)
+           or ($7::float8 is not null and acres is distinct from $7::float8)
+           or ($8::int is not null and lots_current is distinct from $8::int)
+           or ($9::int is not null and lots_rezoning is distinct from $9::int)
+           or ($10::text is not null and coalesce(builder, '') is distinct from $10)
+           or ($11::text is not null and coalesce(developer, '') is distinct from $11)
+           or ($12::text is not null and coalesce(county_case, '') is distinct from $12)
+           or ($13::text is not null and coalesce(sjrwmd_file, '') is distinct from $13)
+           or ($14::text is not null and confidence is distinct from $14)
+           or ($3::timestamptz is not null and (
+             latest_summary_at is null or latest_summary_at < $3::timestamptz
+           ))
          )`,
       [
         row.slug,
@@ -633,9 +644,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-18T13:20:00.000Z'
+     set value = '2026-12-19T13:15:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-18T13:20:00.000Z')`,
+       and (value is null or value < '2026-12-19T13:15:00.000Z')`,
   );
 
   await syncSources(sql);

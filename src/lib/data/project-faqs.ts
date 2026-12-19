@@ -45,7 +45,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are there new construction homes for sale in Palatka right now?",
       answer:
-        "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave on a December 18, 2026 builder-page check), with plan asks from about $214,990 and available quick move-in homes at 256 Mango Dr ($266,990) and 264 Mango Dr ($270,990). Move-in-ready 1408 Carr St was Pending / Already Taken on that check. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Both differ from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.",
+        "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave on a December 19, 2026 builder-page check), with plan asks from about $214,990 and available quick move-in homes at 256 Mango Dr ($266,990) and 264 Mango Dr ($270,990). Move-in-ready 1408 Carr St was Pending / Already Taken on that check. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Both differ from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.",
     },
     {
       question: "Who builds The Collection at Palatka?",
@@ -76,12 +76,12 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is PUD26-000006 the same as Alford Farms?",
       answer:
-        "No. Alford Farms is PUD24-000004 on SR 207 / Alford Road. PUD26-000006 is a separate BNR Palatka LLC / D.R. Horton (agent) case on about 55.5 acres at Putnam County Blvd / East River Road. Planning Commission recommended a 160-unit cap on November 4, 2026; the Dec 8, 2026 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022 — not a final adoption here.",
+        "No. Alford Farms is PUD24-000004 on SR 207 / Alford Road. PUD26-000006 is a separate BNR Palatka LLC / D.R. Horton (agent) case on about 55.5 acres at Putnam County Blvd / East River Road. Planning Commission recommended a 160-unit cap on November 4, 2026; Dec 8, 2026 BOCC continued first reading under draft Ordinance 2026-022 to Jan 22, 2027 — not a final adoption here.",
     },
     {
       question: "Is the BNR / Horton East Palatka PUD selling yet?",
       answer:
-        "No. As of the December 2026 review on this site, it is a rezoning case in the county file (BOCC first reading scheduled Dec 8) — not a recorded plat and not a sales opening.",
+        "No. As of the December 2026 review on this site, it is a rezoning case in the county file (BOCC continued first reading from Dec 8 to Jan 22, 2027) — not a recorded plat and not a sales opening.",
     },
     {
       question: "Is it 160 homes or 189?",
@@ -99,7 +99,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are Fullwood Wright / East River Road homes for sale?",
       answer:
-        "No. The Dec 9, 2026 Planning Commission agenda carries the filing — not a recorded plat or sales opening. Staff draft unit maxima are not confirmed entitlements.",
+        "No. Dec 9, 2026 Planning Commission unanimously recommended denial — that is advisory; BOCC decides later. Not a recorded plat or sales opening. Staff draft unit maxima are not confirmed entitlements.",
     },
   ],
 
@@ -137,7 +137,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is D.R. Horton building on East River Road?",
       answer:
-        "The Horton / Putnam County Blvd corridor is published as PUD26-000006 (BNR Palatka LLC / D.R. Horton agent). Staff materials discuss up to 189 site-built homes; Planning Commission recommended a 160-unit cap. Separately, PUD26-000003 (Fullwood Wright) is a different East River Road / Fulwood Road filing on the Dec 9 Planning agenda. Neither is selling here.",
+        "The Horton / Putnam County Blvd corridor is published as PUD26-000006 (BNR Palatka LLC / D.R. Horton agent). Staff materials discuss up to 189 site-built homes; Planning Commission recommended a 160-unit cap; Dec 8 BOCC continued first reading to Jan 22, 2027. Separately, PUD26-000003 (Fullwood Wright) is a different East River Road / Fulwood Road filing — Dec 9 Planning recommended denial (BOCC decides). Neither is selling here.",
     },
   ],
 };
