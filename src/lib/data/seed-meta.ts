@@ -331,6 +331,16 @@ export const SEED_UPDATES: {
       "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
     createdAt: "2026-12-19T13:15:00.000Z",
   },
+  {
+    projectSlug: "collection-at-palatka",
+    title:
+      "Dec 20: Collection header now says “Starting from $266,990”; plan asks still from $214,990",
+    body: "Century Complete’s Collection at Palatka page, checked Dec 20, 2026, now shows “Starting from $266,990” in the community header. Checks from Dec 16 through Dec 19 showed that starting figure at about $214,990, the Lanier II plan floor. The floor-plan cards are unchanged: Lanier II from $214,990, Briscoe from $229,990 and Abernathy from $239,990. The $266,990 header matches the lower-priced of the two available quick move-in homes, 256 Mango Dr (Lot 0017) at $266,990; 264 Mango Dr (Lot 0018) is still listed at $270,990 (both Cabot, est. Feb. move-in). Move-in-ready 1408 Carr St (Briscoe) remains Pending / Already Taken. Nobles Crossing still shows “Sold Out / New Releases Coming Soon” from about $304,990. No new Putnam BOCC or Planning agenda packets have been posted after Dec 8/9; CivicClerk event 1499 still has no agenda files; Ord. 2026-47 remains first-reading only, with Dec 10 minutes unposted. No new Putnam County residential subdivision permit appears in SJRWMD records since Dec 19, and Alford Farms remains 224892-1/2/3. Prices and availability change on the builder site.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+    createdAt: "2026-12-20T13:30:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

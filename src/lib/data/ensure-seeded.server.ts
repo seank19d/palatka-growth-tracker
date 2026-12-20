@@ -157,7 +157,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-19T13:15:00.000Z",
+    "2026-12-20T13:30:00.000Z",
   ]);
 
   await sql.query(
@@ -644,9 +644,32 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-19T13:15:00.000Z'
+     set value = '2026-12-20T13:30:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-19T13:15:00.000Z')`,
+       and (value is null or value < '2026-12-20T13:30:00.000Z')`,
+  );
+
+  // Retire automated digests that rehash the Dec 11 Daily News story already
+  // logged in curated What's New, and detach any remaining auto digests from
+  // quarantined watch-* / unpublished projects (avoids /developments/watch-* 404s).
+  await sql.query(
+    `delete from project_updates
+     where source_label = $1
+       and title ilike '%board seeks changes before 2nd hearing%'`,
+    ["Automated digest"],
+  );
+  await sql.query(
+    `update project_updates u
+     set project_id = null,
+         title = case
+           when u.title like 'Update: %' then 'From Palatka housing sources'
+           else u.title
+         end
+     from projects p
+     where u.project_id = p.id
+       and u.source_label = $1
+       and (p.slug like 'watch-%' or p.published = false)`,
+    ["Automated digest"],
   );
 
   await syncSources(sql);
