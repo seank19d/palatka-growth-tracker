@@ -15,6 +15,10 @@ import {
   fetchText,
   shouldAlertOnSourceErrors,
 } from "@/lib/automation/http-fetch.mjs";
+import {
+  AUTOMATED_DIGEST_LABEL,
+  headlineAlreadyInCurated,
+} from "@/lib/data/updates-public";
 
 type SourceRow = {
   id: number;
@@ -24,12 +28,18 @@ type SourceRow = {
   enabled: boolean;
 };
 
-type ProjectLite = { id: number; slug: string; name: string; status: string };
+type ProjectLite = {
+  id: number;
+  slug: string;
+  name: string;
+  status: string;
+  published: boolean;
+};
 
 const NEW_PROJECT_HINT =
   /\b(subdivision|pud|rezoning|planned unit|new homes|new construction|plat)\b/i;
 
-const AUTO_LABEL = "Automated digest";
+const AUTO_LABEL = AUTOMATED_DIGEST_LABEL;
 
 const sourceThrottle = createHostThrottle();
 
@@ -192,23 +202,39 @@ async function publishDigests(
   if (!pending.length) return 0;
 
   let summarized = 0;
+  const curated = await sql<{ title: string; body: string }>`
+    select title, body from project_updates
+    where kind = 'whats_new'
+      and coalesce(source_label, '') is distinct from ${AUTO_LABEL}
+  `;
   const bySlug = new Map<string, typeof pending>();
   for (const row of pending) {
-    const key = row.slug ?? "_general";
+    // Never attach digests to quarantined watch-* or unpublished projects.
+    const matched = row.slug ? idBySlug.get(row.slug) : undefined;
+    const quarantined =
+      !row.slug ||
+      row.slug.startsWith("watch-") ||
+      !matched ||
+      matched.published === false;
+    const key = quarantined ? "_general" : row.slug!;
     const list = bySlug.get(key) ?? [];
     list.push(row);
     bySlug.set(key, list);
   }
 
   for (const [slug, rows] of bySlug) {
-    const headlines = rows
+    const uncovered = rows.filter(
+      (r) => !headlineAlreadyInCurated(r.title, curated),
+    );
+    if (!uncovered.length) continue;
+    const headlines = uncovered
       .map((r) => `- ${r.title}${r.snippet ? ` — ${r.snippet.slice(0, 160)}` : ""}`)
       .join("\n");
     if (slug === "_general") {
       const text =
         (await chatComplete(
           `New headlines from Putnam / Palatka sources that did not match a known project:\n${headlines}\n\nWrite a 3-sentence What's New blurb. If a new subdivision name appears, flag it plainly. If this is only background housing news (HUD, shelters, national policy), say that it does not change the subdivision file.`,
-        )) ?? fallbackDigest(rows);
+        )) ?? fallbackDigest(uncovered);
       await sql.query(
         `insert into project_updates (project_id, title, body, kind, source_label)
          values (null, $1, $2, 'whats_new', $3)`,
@@ -218,7 +244,9 @@ async function publishDigests(
       continue;
     }
     const project = idBySlug.get(slug);
-    if (!project) continue;
+    if (!project || project.published === false || project.slug.startsWith("watch-")) {
+      continue;
+    }
     const current = await sql<{ latest_summary: string | null }>`
       select latest_summary from projects where id = ${project.id}
     `;
@@ -256,7 +284,7 @@ async function publishDigests(
     const text =
       (await chatComplete(
         `Project: ${project.name} (${slug}). Current summary:\n${current[0]?.latest_summary ?? "(none)"}\n\nNew items:\n${headlines}\n\nWrite an updated latest-summary (120-180 words) for the public project page. If the items do not actually change status, keep the prior facts and note the mention. Florida Putnam County / Palatka only — ignore West Virginia or Tennessee Putnam County stories.`,
-      )) ?? fallbackDigest(rows);
+      )) ?? fallbackDigest(uncovered);
     const prior = current[0]?.latest_summary ?? "";
     if (prior.trim() !== text.trim()) {
       await sql.query(
@@ -393,7 +421,9 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
     );
 
     const sources = await sql<SourceRow>`select id, name, url, kind, enabled from sources where enabled = true`;
-    const projects = await sql<ProjectLite>`select id, slug, name, status from projects`;
+    const projects = await sql<ProjectLite>`
+      select id, slug, name, status, published from projects
+    `;
 
     for (const source of sources) {
       await sql.query(`update sources set last_checked_at = now() where id = $1`, [source.id]);
@@ -526,7 +556,8 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
          and (slug like 'watch-%' or location_label ilike '%auto-detected%' or location_label ilike '%quarantined%')`,
     );
 
-    // Drop What's New digests that are clearly other Putnam Counties.
+    // Drop What's New digests that are clearly other Putnam Counties,
+    // or that rehash curated Daily News already logged (watch-* 404 risk).
     // Must use $1 — sql.query is a plain string, so `${AUTO_LABEL}` would
     // interpolate unquoted `Automated digest` and Postgres errors near "digest".
     await sql.query(
@@ -545,7 +576,24 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
            or body ilike '%west virginia%'
            or title ilike '%gradeview%'
            or title ilike '%remington%'
+           or title ilike '%board seeks changes before 2nd hearing%'
          )`,
+      [AUTO_LABEL],
+    );
+
+    // Detach any remaining automated digests from quarantined watch-* projects
+    // so What's New never offers a /developments/watch-* link (404).
+    await sql.query(
+      `update project_updates u
+       set project_id = null,
+           title = case
+             when u.title like 'Update: %' then 'From Palatka housing sources'
+             else u.title
+           end
+       from projects p
+       where u.project_id = p.id
+         and u.source_label = $1
+         and (p.slug like 'watch-%' or p.published = false)`,
       [AUTO_LABEL],
     );
 

@@ -60,13 +60,13 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990 as of Dec 19, 2026; quick move-in homes on Mango Dr — verify live. Independent tracker, not the builder.",
+                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990; on Dec 20, 2026 the community header shows starting from $266,990, matching 256 Mango Dr. Verify live. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 19, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 20, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {

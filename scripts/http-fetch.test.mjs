@@ -202,7 +202,8 @@ test("out-of-state digest delete parameterizes AUTO_LABEL for sql.query", () => 
   // sql.query takes a plain string — `${AUTO_LABEL}` interpolates unquoted
   // `Automated digest` and Postgres fails on the second word.
   const runUpdate = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
-  assert.match(runUpdate, /const AUTO_LABEL = "Automated digest"/);
+  assert.match(runUpdate, /const AUTO_LABEL = AUTOMATED_DIGEST_LABEL/);
+  assert.match(runUpdate, /AUTOMATED_DIGEST_LABEL/);
   assert.doesNotMatch(
     runUpdate,
     /sql\.query\(\s*`[^`]*source_label\s*=\s*\$\{AUTO_LABEL\}/,

@@ -148,6 +148,9 @@ export async function getMilestones(projectId: number): Promise<Milestone[]> {
 export async function getUpdates(limit = 12, projectId?: number): Promise<ProjectUpdate[]> {
   await ensureSeeded();
   const sql = await getSql();
+  // Over-fetch slightly so watch-/duplicate automated digests can be filtered
+  // without starving the homepage / What's New lists.
+  const fetchLimit = Math.min(Math.max(limit * 3, limit + 8), 80);
   const rows = projectId
     ? await sql<{
         id: number;
@@ -159,13 +162,15 @@ export async function getUpdates(limit = 12, projectId?: number): Promise<Projec
         created_at: string;
         project_name: string | null;
         project_slug: string | null;
+        project_published: boolean | null;
       }>`
-        select u.*, p.name as project_name, p.slug as project_slug
+        select u.*, p.name as project_name, p.slug as project_slug,
+               p.published as project_published
         from project_updates u
         left join projects p on p.id = u.project_id
         where u.project_id = ${projectId}
         order by u.created_at desc
-        limit ${limit}
+        limit ${fetchLimit}
       `
     : await sql<{
         id: number;
@@ -177,24 +182,48 @@ export async function getUpdates(limit = 12, projectId?: number): Promise<Projec
         created_at: string;
         project_name: string | null;
         project_slug: string | null;
+        project_published: boolean | null;
       }>`
-        select u.*, p.name as project_name, p.slug as project_slug
+        select u.*, p.name as project_name, p.slug as project_slug,
+               p.published as project_published
         from project_updates u
         left join projects p on p.id = u.project_id
         order by u.created_at desc
-        limit ${limit}
+        limit ${fetchLimit}
       `;
-  return rows.map((r) => ({
-    id: r.id,
-    projectId: r.project_id,
-    projectName: r.project_name,
-    projectSlug: r.project_slug,
-    title: r.title,
-    body: r.body,
-    kind: r.kind,
-    sourceLabel: r.source_label,
-    createdAt: String(r.created_at),
-  }));
+  const { publicUpdateProjectFields, shouldHideAutomatedUpdate } = await import(
+    "./updates-public"
+  );
+  const out: ProjectUpdate[] = [];
+  for (const r of rows) {
+    if (
+      shouldHideAutomatedUpdate({
+        sourceLabel: r.source_label,
+        title: r.title,
+        projectSlug: r.project_slug,
+      })
+    ) {
+      continue;
+    }
+    const link = publicUpdateProjectFields(
+      r.project_slug,
+      r.project_name,
+      r.project_published,
+    );
+    out.push({
+      id: r.id,
+      projectId: r.project_id,
+      projectName: link.projectName,
+      projectSlug: link.projectSlug,
+      title: r.title,
+      body: r.body,
+      kind: r.kind,
+      sourceLabel: r.source_label,
+      createdAt: String(r.created_at),
+    });
+    if (out.length >= limit) break;
+  }
+  return out;
 }
 
 export async function listGuides(): Promise<
