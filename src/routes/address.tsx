@@ -170,11 +170,12 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
               <a
                 href={f.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center gap-1 text-base font-medium text-primary underline-offset-4 hover:underline"
               >
                 {f.hrefLabel || "Open source"}
-                <ArrowRight className="size-3.5" />
+                <span className="sr-only"> (opens in a new tab)</span>
+                <ArrowRight className="size-3.5" aria-hidden />
               </a>
             ) : null}
           </li>

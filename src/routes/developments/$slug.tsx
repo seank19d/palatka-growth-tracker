@@ -189,9 +189,10 @@ function ProjectPage() {
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Putnam case PUD26-000006 — BNR Palatka LLC with D.R. Horton as agent at Putnam County
             Blvd / East River Road. Planning Commission recommended a 160-unit cap (Nov 4, 2026);
-            Dec 8 BOCC agenda listed Meeting 1 of 2 under draft Ordinance 2026-022. Staff materials
-            also discuss up to 189 site-built homes — that figure is not stored as a lot count here.
-            Separate from Alford Farms and from PUD26-000003. Not selling.
+            Dec 8 BOCC continued first reading under draft Ordinance 2026-022 to Jan 22, 2027. At that
+            hearing Horton asked for up to 165 homes / 4,500 sq ft lots; staff materials also discuss
+            up to 189 — those figures are not stored as lot counts here. Separate from Alford Farms
+            and from PUD26-000003. Not selling.
           </p>
           <p className="mt-2 text-base text-muted">
             Related:{" "}
@@ -224,9 +225,10 @@ function ProjectPage() {
         <>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Putnam case PUD26-000003 — Fullwood Wright Properties on about 175 acres along East
-            River Road / Fulwood Road (old River Bend Estates area). On the Dec 9, 2026 Planning
-            Commission agenda. Staff draft unit maxima are filing figures only — lot fields stay
-            blank until final action. Not a recorded plat and not selling.
+            River Road / Fulwood Road (old River Bend Estates area). Dec 9, 2026 Planning Commission
+            unanimously recommended denial — advisory only; BOCC decides later. Staff draft unit
+            maxima are filing figures only — lot fields stay blank until final action. Not a
+            recorded plat and not selling.
           </p>
           <p className="mt-2 text-base text-muted">
             Related:{" "}

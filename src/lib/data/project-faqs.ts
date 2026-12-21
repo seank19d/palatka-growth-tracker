@@ -58,7 +58,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Nobles Crossing selling homes in Palatka?",
       answer:
-        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 5, 2026 builder-page check also showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
+        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 20, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
     },
     {
       question: "Who builds Nobles Crossing?",
@@ -86,7 +86,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is it 160 homes or 189?",
       answer:
-        "Planning Commission recommended a 160-unit maximum. Dec 8 BOCC staff materials discuss an applicant desire for up to 189 fee-simple site-built homes. Treat 189 as discussion in the packet until a final ordinance confirms a number.",
+        "Planning Commission recommended a 160-unit maximum. At the Dec 8 BOCC hearing Horton asked for up to 165 homes / 4,500 sq ft lots; staff materials also discuss an applicant desire for up to 189 fee-simple site-built homes. Treat 165 and 189 as discussion until a final ordinance confirms a number.",
     },
   ],
 

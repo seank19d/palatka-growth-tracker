@@ -136,6 +136,7 @@ function EastPalatkaDevelopmentsPage() {
                   rel="noopener noreferrer"
                 >
                   {p.officialLinks[0].label || "Primary source"}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </p>
             ) : null}
