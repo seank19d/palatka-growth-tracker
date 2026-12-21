@@ -345,7 +345,7 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /whatsNewRewrites/);
-  assert.match(ensure, /2026-12-(1[456789]|20)T/);
+  assert.match(ensure, /2026-12-(1[456789]|2[01])T/);
 
   const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
   assert.match(product, /Check price on Amazon/);
@@ -397,7 +397,7 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
   assert.match(slug, /Builder inventory changes without notice/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[6789]|20)T/);
+  assert.match(ensure, /2026-12-(1[6789]|2[01])T/);
 });
 
 test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors", () => {
@@ -418,7 +418,7 @@ test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors"
   assert.match(whats, /opens in a new tab/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[789]|20)T/);
+  assert.match(ensure, /2026-12-(1[789]|2[01])T/);
 });
 
 test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", () => {
@@ -437,7 +437,7 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
   assert.match(projects, /2026-12-(1[89]|20)T13:/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[89]|20)T13:/);
+  assert.match(ensure, /2026-12-(1[89]|2[01])T13:/);
   assert.match(ensure, /greatest\(coalesce\(latest_summary_at/);
   assert.doesNotMatch(ensure, /"2026-12-07T23:10:00\.000Z"/);
 
@@ -452,8 +452,8 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (1[89]|20), 2026/);
-  assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|20), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec (1[89]|2[01]), 2026/);
+  assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|2[01]), 2026/);
 });
 
 test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", () => {
@@ -473,7 +473,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.match(projects, /slug: "nobles-crossing"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[0-9]T13:30:00\.000Z/);
+  assert.match(ensure, /2026-12-2[01]T13:/);
   assert.match(ensure, /lots_current is distinct from \$8/);
   assert.doesNotMatch(ensure, /"2026-12-05T22:00:00\.000Z"/);
 
@@ -481,7 +481,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (19|20), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec (19|2[01]), 2026/);
   const blankLinks = [...putnam.matchAll(/target="_blank"/g)].length;
   const newTabCues = [...putnam.matchAll(/opens in a new tab/g)].length;
   assert.equal(blankLinks, newTabCues);
@@ -511,12 +511,54 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(extras, /header now shows .Starting from \$266,990,. which matches 256 Mango Dr/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-20T13:30:00\.000Z/);
+  assert.match(ensure, /2026-12-2[01]T13:/);
   assert.match(ensure, /board seeks changes before 2nd hearing/);
 
   const queries = readFileSync(join(root, "src/lib/data/queries.server.ts"), "utf8");
   assert.match(queries, /shouldHideAutomatedUpdate/);
   assert.match(queries, /publicUpdateProjectFields/);
+});
+
+test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Dec 21: No new housing packets; Collection header still \$266,990/);
+  assert.match(meta, /2026-12-21T13:20:00\.000Z/);
+
+  const extras = readFileSync(join(root, "src/lib/data/seed-extras.ts"), "utf8");
+  assert.match(extras, /continued first reading to Jan 22, 2027/);
+  assert.match(extras, /unanimously recommended denial/);
+  assert.doesNotMatch(extras, /Dec 8 BOCC first reading\) and PUD26-000003/);
+
+  const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
+  assert.match(slug, /startsWith\("watch-"\)/);
+  assert.match(slug, /throw notFound\(\)/);
+  assert.match(slug, /continued first reading under draft Ordinance 2026-022 to Jan 22, 2027/);
+  assert.match(slug, /unanimously recommended denial — advisory only/);
+  assert.doesNotMatch(slug, /Dec 8 BOCC agenda listed Meeting 1 of 2/);
+
+  for (const rel of [
+    "src/routes/palatka-new-construction.tsx",
+    "src/routes/east-palatka-developments.tsx",
+    "src/components/projects/timeline.tsx",
+    "src/routes/address.tsx",
+  ]) {
+    const src = readFileSync(join(root, rel), "utf8");
+    const blankLinks = [...src.matchAll(/target="_blank"/g)].length;
+    const newTabCues = [...src.matchAll(/opens in a new tab/g)].length;
+    assert.equal(blankLinks, newTabCues, `${rel}: blankLinks=${blankLinks} cues=${newTabCues}`);
+  }
+
+  const faqs = readFileSync(join(root, "src/lib/data/project-faqs.ts"), "utf8");
+  assert.match(faqs, /December 20, 2026 builder-page check still showed/);
+  assert.match(faqs, /Horton asked for up to 165 homes/);
+
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(ensure, /2026-12-21T13:20:00\.000Z/);
+
+  const run = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
+  assert.match(run, /quarantined/);
+  assert.match(run, /From Palatka housing sources/);
+  assert.match(run, /headlineAlreadyInCurated/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

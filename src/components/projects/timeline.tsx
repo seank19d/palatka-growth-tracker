@@ -24,9 +24,10 @@ export function Timeline({ milestones }: { milestones: Milestone[] }) {
                     href={m.sourceUrl}
                     className="underline underline-offset-2 hover:text-primary"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     {m.sourceLabel}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (
                   m.sourceLabel

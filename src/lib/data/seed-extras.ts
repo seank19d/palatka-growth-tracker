@@ -348,7 +348,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "What new subdivisions are being built in East Palatka?",
     answer:
-      "The clearest large planned subdivision in the East Palatka public file is Alford Farms on SR 207 (PUD24-000004). Separate cases: PUD26-000006 (BNR / Horton at Putnam County Blvd / East River Road; PC recommended 160 units; Dec 8 BOCC first reading) and PUD26-000003 (Fullwood Wright on East River Road / Fulwood Road; Dec 9 Planning agenda). In-town Palatka already has Century Complete product at The Collection — that is Palatka city, not East Palatka.",
+      "The clearest large planned subdivision in the East Palatka public file is Alford Farms on SR 207 (PUD24-000004). Separate cases: PUD26-000006 (BNR / Horton at Putnam County Blvd / East River Road; PC recommended 160 units; Dec 8 BOCC continued first reading to Jan 22, 2027) and PUD26-000003 (Fullwood Wright on East River Road / Fulwood Road; Dec 9 Planning unanimously recommended denial — BOCC decides later). Neither PUD26 case is selling. In-town Palatka already has Century Complete product at The Collection — that is Palatka city, not East Palatka.",
     sortOrder: 5,
   },
   {

@@ -341,6 +341,15 @@ export const SEED_UPDATES: {
       "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
     createdAt: "2026-12-20T13:30:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Dec 21: No new housing packets; Collection header still $266,990",
+    body: "A Dec 21, 2026 recheck found no new Putnam BOCC or Planning agenda packets after Dec 8/9, and no City of Palatka agenda files yet for the Jan 14, 2027 Commission meeting (CivicClerk event 1499). Ordinance 2026-47 remains first-reading only from Dec 10; Dec 10 minutes are still unposted. Century Complete’s Collection at Palatka page still shows “Starting from $266,990” in the community header, with plan asks from about $214,990 (Lanier II), available 256 Mango Dr at $266,990 and 264 Mango Dr at $270,990, and 1408 Carr St Pending / Already Taken. Nobles Crossing still shows Sold Out / New Releases Coming Soon from about $304,990. Alford Farms SJRWMD remains 224892-1/2/3. Site FAQ and project-page heroes for PUD26-000006 and PUD26-000003 now state the Dec 8 continuance and Dec 9 denial recommendation instead of agenda-only wording.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
+    createdAt: "2026-12-21T13:20:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
