@@ -67,6 +67,7 @@ export function SiteFooter({ lastUpdated }: { lastUpdated?: string | null }) {
                   rel="noopener noreferrer"
                 >
                   Wikimedia Commons
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 ,{" "}
                 <a
@@ -75,6 +76,7 @@ export function SiteFooter({ lastUpdated }: { lastUpdated?: string | null }) {
                   rel="noopener noreferrer"
                 >
                   CC BY-SA 3.0
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 .
               </p>
@@ -86,6 +88,7 @@ export function SiteFooter({ lastUpdated }: { lastUpdated?: string | null }) {
                   rel="noopener noreferrer"
                 >
                   Wikimedia Commons
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 ,{" "}
                 <a
@@ -94,6 +97,7 @@ export function SiteFooter({ lastUpdated }: { lastUpdated?: string | null }) {
                   rel="noopener noreferrer"
                 >
                   CC BY-SA 4.0
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 .
               </p>

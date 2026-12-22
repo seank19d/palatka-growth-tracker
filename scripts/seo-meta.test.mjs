@@ -345,7 +345,7 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /whatsNewRewrites/);
-  assert.match(ensure, /2026-12-(1[456789]|2[01])T/);
+  assert.match(ensure, /2026-12-(1[456789]|2[012])T/);
 
   const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
   assert.match(product, /Check price on Amazon/);
@@ -397,7 +397,7 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
   assert.match(slug, /Builder inventory changes without notice/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[6789]|2[01])T/);
+  assert.match(ensure, /2026-12-(1[6789]|2[012])T/);
 });
 
 test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors", () => {
@@ -418,7 +418,7 @@ test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors"
   assert.match(whats, /opens in a new tab/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[789]|2[01])T/);
+  assert.match(ensure, /2026-12-(1[789]|2[012])T/);
 });
 
 test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", () => {
@@ -437,7 +437,7 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
   assert.match(projects, /2026-12-(1[89]|20)T13:/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[89]|2[01])T13:/);
+  assert.match(ensure, /2026-12-(1[89]|2[012])T13:/);
   assert.match(ensure, /greatest\(coalesce\(latest_summary_at/);
   assert.doesNotMatch(ensure, /"2026-12-07T23:10:00\.000Z"/);
 
@@ -452,8 +452,8 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (1[89]|2[01]), 2026/);
-  assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|2[01]), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec (1[89]|2[012]), 2026/);
+  assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|2[012]), 2026/);
 });
 
 test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", () => {
@@ -473,7 +473,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.match(projects, /slug: "nobles-crossing"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[01]T13:/);
+  assert.match(ensure, /2026-12-2[012]T13:/);
   assert.match(ensure, /lots_current is distinct from \$8/);
   assert.doesNotMatch(ensure, /"2026-12-05T22:00:00\.000Z"/);
 
@@ -481,7 +481,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (19|2[01]), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec (19|2[012]), 2026/);
   const blankLinks = [...putnam.matchAll(/target="_blank"/g)].length;
   const newTabCues = [...putnam.matchAll(/opens in a new tab/g)].length;
   assert.equal(blankLinks, newTabCues);
@@ -511,7 +511,7 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(extras, /header now shows .Starting from \$266,990,. which matches 256 Mango Dr/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[01]T13:/);
+  assert.match(ensure, /2026-12-2[012]T13:/);
   assert.match(ensure, /board seeks changes before 2nd hearing/);
 
   const queries = readFileSync(join(root, "src/lib/data/queries.server.ts"), "utf8");
@@ -553,12 +553,54 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   assert.match(faqs, /Horton asked for up to 165 homes/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-21T13:20:00\.000Z/);
+  assert.match(ensure, /2026-12-2[12]T13:/);
 
   const run = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
   assert.match(run, /quarantined/);
   assert.match(run, /From Palatka housing sources/);
   assert.match(run, /headlineAlreadyInCurated/);
+});
+
+test("round-twenty-three Dec 22 cancel UX, Gilbert/East River outcomes, leftover a11y", () => {
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  assert.match(meta, /Dec 22: Putnam BOCC cancelled as posted; Collection inventory unchanged/);
+  assert.match(meta, /2026-12-22T13:15:00\.000Z/);
+  assert.match(meta, /Gilbert Road CPA26\/REZ26: WWTP expansion — not residential selling/);
+  assert.match(meta, /transmitted large-scale plan amendment CPA26-000004/);
+  assert.doesNotMatch(meta, /WWTP expansion agenda — not residential/);
+  assert.match(meta, /Dec 9 Planning Commission unanimously recommended denial of PUD26-000003/);
+  assert.doesNotMatch(
+    meta,
+    /Fullwood Wright\) is on the Dec 9 Planning Commission agenda/,
+  );
+
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /cancelled \(no meeting \/ no action\)/);
+  assert.match(putnam, /Rechecked\s+Dec 22, 2026/);
+  assert.match(putnam, /not affected by this cancellation/);
+
+  const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
+  assert.match(slug, /Dec 22, 2026 builder-page recheck still showed/);
+  assert.doesNotMatch(slug, /Dec 6, 2026 builder-page check also showed/);
+
+  for (const rel of [
+    "src/components/layout/site-footer.tsx",
+    "src/components/projects/map-embed.tsx",
+    "src/components/projects/county-map.tsx",
+    "src/routes/storm.tsx",
+  ]) {
+    const src = readFileSync(join(root, rel), "utf8");
+    const blankLinks = [...src.matchAll(/target="_blank"/g)].length;
+    const newTabCues = [...src.matchAll(/opens in a new tab/g)].length;
+    assert.equal(blankLinks, newTabCues, `${rel}: blankLinks=${blankLinks} cues=${newTabCues}`);
+  }
+
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  assert.match(ensure, /2026-12-22T13:15:00\.000Z/);
+  assert.match(ensure, /Gilbert Road CPA26\/REZ26: WWTP expansion agenda/);
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {

@@ -114,7 +114,7 @@ function PutnamCountyTrackerPage() {
         </h2>
         <p className="mt-2 text-base text-muted">
           Past outcomes first, then upcoming dates. Agenda postings are not final votes. Rechecked
-          Dec 21, 2026.
+          Dec 22, 2026.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
           <li className="border-t border-border pt-4">
@@ -124,7 +124,7 @@ function PutnamCountyTrackerPage() {
             <p className="mt-1 text-muted">
               Commission advanced the temporary potable-water capacity / connection pause on first
               reading; second reading not yet posted — not final adoption. Dec 10 minutes were still
-              unposted as of Dec 21, 2026.{" "}
+              unposted as of Dec 22, 2026.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1488/files"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -139,10 +139,14 @@ function PutnamCountyTrackerPage() {
           </li>
           <li className="border-t border-border pt-4">
             <p className="font-medium">
-              Dec 22, 2026 · Putnam BOCC — <span className="text-destructive">cancelled</span>
+              Dec 22, 2026 · Putnam BOCC —{" "}
+              <span className="text-destructive">cancelled (no meeting / no action)</span>
             </p>
             <p className="mt-1 text-muted">
-              County calendar title is “Meeting-Cancelled” for the regular Dec 22 BOCC slot.{" "}
+              The regular Dec 22 BOCC slot did not meet. County calendar title remains
+              “Meeting-Cancelled”; no substitute Dec 22 housing hearing was posted. The Jan 22,
+              2027 PUD26-000006 return from the Dec 8 continuance is a separate watch item and was
+              not affected by this cancellation.{" "}
               <a
                 href="https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting-3/"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -198,7 +202,7 @@ function PutnamCountyTrackerPage() {
             </p>
             <p className="mt-1 text-muted">
               CivicClerk event 1499 is posted for this date; agenda files were still unpublished as of
-              Dec 21, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
+              Dec 22, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
               adoption.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1499"

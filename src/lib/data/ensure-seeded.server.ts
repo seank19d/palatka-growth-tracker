@@ -157,7 +157,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-21T13:20:00.000Z",
+    "2026-12-22T13:15:00.000Z",
   ]);
 
   await sql.query(
@@ -594,6 +594,16 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       "Dec 7: CivicClerk Dec 10 files move to 2522/2523; Ord. 2026-47 still agenda-only",
       "City of Palatka CivicClerk event 1488 re-posted the Dec 10 agenda/packet again (files 2522/2523). Ordinance 2026-47 remained first reading on the agenda — same CMW_20261202 draft — before the meeting. The larger packet also adds FDEP sewer-grant Amendment No. 2 / Resolution 2026-R-204 wastewater rehab materials (not new-home inventory).",
     ],
+    [
+      "Gilbert Road CPA26/REZ26: WWTP expansion agenda — not residential selling",
+      "Gilbert Road CPA26/REZ26: WWTP expansion — not residential selling",
+      "At the Dec 8, 2026 Putnam BOCC meeting, commissioners transmitted large-scale plan amendment CPA26-000004 (draft Ordinance 2026-023) to the state and moved companion rezoning REZ26-000013 (draft Ordinance 2026-024) to a later hearing for about 220.97 acres at 135 Gilbert Road — Agriculture to Public Facilities / Public use, Heavy (P-2) to expand the county wastewater treatment plant beyond 500,000 gpd. That is a Type 4 community facility, not a residential PUD and not homes for sale. The treatment-plant project was not approved at that stage. This site keeps one Gilbert watch note — older duplicate digests are collapsed.",
+    ],
+    [
+      "East River Road index now points to published PUD26 cases",
+      "East River Road index now points to published PUD26 cases",
+      "This page is a corridor index, not a separate entitlement. The Horton / Putnam County Blvd corridor matches published PUD26-000006 (BNR Palatka LLC / D.R. Horton agent; PC recommended 160 units; Dec 8 BOCC continued first reading under draft Ordinance 2026-022 to Jan 22, 2027). Separately, Dec 9 Planning Commission unanimously recommended denial of PUD26-000003 (Fullwood Wright) on about 175 acres along East River Road / Fulwood Road — advisory only; BOCC decides later. Open those project pages for case IDs — do not treat older rumor lot counts as entitlements here.",
+    ],
   ];
   for (const [oldTitle, newTitle, body] of whatsNewRewrites) {
     await sql.query(
@@ -644,9 +654,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-21T13:20:00.000Z'
+     set value = '2026-12-22T13:15:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-21T13:20:00.000Z')`,
+       and (value is null or value < '2026-12-22T13:15:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already

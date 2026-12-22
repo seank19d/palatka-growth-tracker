@@ -17,17 +17,17 @@ export const SEED_UPDATES: {
   {
     projectSlug: "east-river-road",
     title: "East River Road index now points to published PUD26 cases",
-    body: "This page is a corridor index, not a separate entitlement. The Horton / Putnam County Blvd corridor matches published PUD26-000006 (BNR Palatka LLC / D.R. Horton agent; PC recommended 160 units; Dec 8 BOCC Meeting 1 of 2 under draft Ordinance 2026-022). Separately, PUD26-000003 (Fullwood Wright) is on the Dec 9 Planning Commission agenda for about 175 acres on East River Road / Fulwood Road. Open those project pages for case IDs — do not treat older rumor lot counts as entitlements here.",
+    body: "This page is a corridor index, not a separate entitlement. The Horton / Putnam County Blvd corridor matches published PUD26-000006 (BNR Palatka LLC / D.R. Horton agent; PC recommended 160 units; Dec 8 BOCC continued first reading under draft Ordinance 2026-022 to Jan 22, 2027). Separately, Dec 9 Planning Commission unanimously recommended denial of PUD26-000003 (Fullwood Wright) on about 175 acres along East River Road / Fulwood Road — advisory only; BOCC decides later. Open those project pages for case IDs — do not treat older rumor lot counts as entitlements here.",
     kind: "whats_new",
-    sourceLabel: "Putnam Dec 8/9 agenda packets + editorial index correction",
+    sourceLabel: "Putnam Dec 8/9 meeting outcomes + editorial index correction",
     createdAt: "2026-12-06T14:20:00.000Z",
   },
   {
     projectSlug: "gilbert-road-tract",
-    title: "Gilbert Road CPA26/REZ26: WWTP expansion agenda — not residential selling",
-    body: "Dec 8, 2026 Putnam BOCC agenda Meeting 1 of 2 lists CPA26-000004 (draft Ordinance 2026-023) and REZ26-000013 (draft Ordinance 2026-024) for about 220.97 acres at 135 Gilbert Road and adjoining East Palatka parcels — Agriculture to Public Facilities / Public use, Heavy (P-2) to expand the county wastewater treatment plant beyond 500,000 gpd. That supersedes earlier Oct 28, 2026 informational copy about records requests. Not a residential PUD and not homes for sale. This site keeps one Gilbert watch note — older duplicate digests are collapsed.",
+    title: "Gilbert Road CPA26/REZ26: WWTP expansion — not residential selling",
+    body: "At the Dec 8, 2026 Putnam BOCC meeting, commissioners transmitted large-scale plan amendment CPA26-000004 (draft Ordinance 2026-023) to the state and moved companion rezoning REZ26-000013 (draft Ordinance 2026-024) to a later hearing for about 220.97 acres at 135 Gilbert Road — Agriculture to Public Facilities / Public use, Heavy (P-2) to expand the county wastewater treatment plant beyond 500,000 gpd. That is a Type 4 community facility, not a residential PUD and not homes for sale. The treatment-plant project was not approved at that stage. This site keeps one Gilbert watch note — older duplicate digests are collapsed.",
     kind: "whats_new",
-    sourceLabel: "Putnam BOCC Dec 8, 2026 agenda packet (file viewer)",
+    sourceLabel: "Putnam BOCC Dec 8, 2026 meeting outcome (CPA transmit / REZ continued)",
     createdAt: "2026-12-06T05:26:00.000Z",
   },
   {
@@ -349,6 +349,15 @@ export const SEED_UPDATES: {
     sourceLabel:
       "Century Complete — The Collection at Palatka — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/",
     createdAt: "2026-12-21T13:20:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Dec 22: Putnam BOCC cancelled as posted; Collection inventory unchanged",
+    body: "Putnam County’s calendar still lists the Dec 22, 2026 Board of County Commissioners meeting as Meeting-Cancelled; no substitute Dec 22 housing hearing was posted. A Dec 22 builder-page recheck found Collection still showing “Starting from $266,990” with plan asks from about $214,990, available 256 Mango Dr at $266,990 and 264 Mango Dr at $270,990, and 1408 Carr St Pending / Already Taken. Nobles Crossing still shows Sold Out / New Releases Coming Soon from about $304,990. No new Putnam BOCC or Planning agenda packets after Dec 8/9; CivicClerk event 1499 still has no agenda files; Ord. 2026-47 remains first-reading only with Dec 10 minutes unposted. Alford Farms SJRWMD remains 224892-1/2/3. Jan 22, 2027 PUD26-000006 return remains unposted on the county calendar.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County calendar — https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting-3/",
+    createdAt: "2026-12-22T13:15:00.000Z",
   },
 ];
 

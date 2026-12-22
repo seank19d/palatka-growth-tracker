@@ -111,6 +111,7 @@ function StormPage() {
               className="font-medium text-primary underline-offset-4 hover:underline"
             >
               RYOBI ONE+ 18V 6.0 Ah battery
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>{" "}
             for cordless lights and tools when power is out. We may earn a commission.
           </p>

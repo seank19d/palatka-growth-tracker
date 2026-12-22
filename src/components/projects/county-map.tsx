@@ -280,9 +280,10 @@ export function CountyMap({ projects }: { projects: Project[] }) {
           className="underline underline-offset-2 hover:text-primary"
           href="https://www.openstreetmap.org/#map=13/29.656/-81.605"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           OpenStreetMap
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </p>
     </div>
