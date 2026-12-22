@@ -244,7 +244,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 20, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 22, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -259,8 +259,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 20, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
-    latestSummaryAt: "2026-12-20T13:30:00.000Z",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 22, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. Separate from The Collection at Palatka.",
+    latestSummaryAt: "2026-12-22T13:15:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,

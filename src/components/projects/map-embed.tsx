@@ -48,9 +48,10 @@ export function MapEmbed({ lat, lng, label }: { lat: number; lng: number; label:
           className="underline underline-offset-2 hover:text-primary"
           href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=14/${lat}/${lng}`}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           OpenStreetMap
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </figcaption>
     </figure>
