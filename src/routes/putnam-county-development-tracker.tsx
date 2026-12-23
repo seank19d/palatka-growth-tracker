@@ -31,7 +31,7 @@ const PAGE_FAQS = [
   {
     question: "Is the City of Palatka pausing new water connections?",
     answer:
-      "On December 10, 2026 the City Commission approved Ordinance 2026-47 on first reading — a temporary moratorium on new potable water capacity commitments and certain new or upsized connections pending R.C. Willis plant improvements, with exemptions and a 12-month sunset. A second reading is expected after the new year. First reading is not final adoption.",
+      "On December 10, 2026 the City Commission approved Ordinance 2026-47 on first reading. Staff recommended a second reading and public hearing on January 14, 2027, and it takes effect only if adopted then. It would pause new City water commitments, new connections and meters, and larger meters for new demand until work at the R.C. Willis plant is finished (staff estimate: about September 2027), with a 12-month limit unless extended. Projects that already hold a valid written City water commitment are exempt; a plat, zoning approval or County permit alone is not enough. Sewer-only connections are not affected.",
   },
 ] as const;
 
@@ -114,17 +114,72 @@ function PutnamCountyTrackerPage() {
         </h2>
         <p className="mt-2 text-base text-muted">
           Past outcomes first, then upcoming dates. Agenda postings are not final votes. Rechecked
-          Dec 22, 2026.
+          Dec 23, 2026.
         </p>
         <ul className="mt-4 space-y-4 text-base leading-relaxed">
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">
+              Dec 8, 2026 · Putnam BOCC — San Mateo rezoning approved; PUD26-000006 continued
+            </p>
+            <p className="mt-1 text-muted">
+              Commissioners approved REZ26-000015, rezoning 3.83 acres on Kyte Road in San Mateo to
+              R-1. The owners plan to replat three parcels into six lots, which needs separate
+              approval. They continued{" "}
+              <Link
+                to="/developments/$slug"
+                params={{ slug: "b-and-r-east-palatka-pud" }}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                PUD26-000006
+              </Link>{" "}
+              to Jan 22, 2027.{" "}
+              <a
+                href="https://citizenportal.ai/articles/12882622/florida/school-districts/putnam/putnam-county-approves-rezoning-for-three-san-mateo-parcels"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Citizen Portal: San Mateo vote
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              .
+            </p>
+          </li>
+          <li className="border-t border-border pt-4">
+            <p className="font-medium">
+              Dec 9, 2026 · Putnam Planning — PUD26-000003 recommended denial
+            </p>
+            <p className="mt-1 text-muted">
+              The commission unanimously recommended denial of{" "}
+              <Link
+                to="/developments/$slug"
+                params={{ slug: "fulwood-wright-east-river" }}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                PUD26-000003
+              </Link>{" "}
+              (Fullwood Wright). The recommendation is advisory; BOCC decides. River Villas and
+              Pilothouse were deferred to Jan 13.{" "}
+              <a
+                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?request=SEARCHUPLOADS&step=search&year=2026&DocumentType=1&MeetingType=25&page=1"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Planning 2026 agendas
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>{" "}
+              (open the 12-09-2026 packet).
+            </p>
+          </li>
           <li className="border-t border-border pt-4">
             <p className="font-medium">
               Dec 10, 2026 · City Commission — Ord. 2026-47 first reading approved
             </p>
             <p className="mt-1 text-muted">
               Commission advanced the temporary potable-water capacity / connection pause on first
-              reading; second reading not yet posted — not final adoption. Dec 10 minutes were still
-              unposted as of Dec 22, 2026.{" "}
+              reading. Staff recommended a second reading and public hearing on Jan 14, 2027; it is not
+              final unless adopted then. Dec 10 minutes were still unposted as of Dec 23, 2026.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1488/files"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -134,7 +189,7 @@ function PutnamCountyTrackerPage() {
                 CivicClerk event 1488 files
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
-              (agenda/packet 2522/2523; minutes not yet).
+              (agenda/packet 2530/2531; minutes not yet).
             </p>
           </li>
           <li className="border-t border-border pt-4">
@@ -161,19 +216,47 @@ function PutnamCountyTrackerPage() {
           </li>
           <li className="border-t border-border pt-4">
             <p className="font-medium">
-              Jan 13, 2027 · 4:00 p.m. · Putnam Planning — River Villas / Pilothouse CPAs
+              Jan 13, 2027 · 4:00 p.m. · Putnam Planning — agenda packet posted
             </p>
             <p className="mt-1 text-muted">
-              On the county calendar. Dec 9 Planning unanimously recommended denial of{" "}
-              <Link
-                to="/developments/$slug"
-                params={{ slug: "fulwood-wright-east-river" }}
+              Staff recommends approval of every case below. The commission has not voted, and its
+              vote is a recommendation to BOCC. PUD26-000003 is not in this packet.
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+              <li>
+                CPA26-000006, River Villas, Satsuma: an existing age-restricted manufactured-home
+                community on 30 acres, with 95 of 124 approved homes built. The county proposes
+                changing its land-use map category.
+              </li>
+              <li>
+                CPA26-000007, Pilothouse, Palatka: an existing rental community on 8.67 acres, with 9
+                of 10 allowed units built. Also a county-proposed map change.
+              </li>
+              <li>
+                CPA26-000009 / REZ26-000017, 2053 SR 20 near Hawthorne: the existing West Oaks
+                manufactured-home park, 13 homes on 15.98 acres. Staff puts the limit at 15 homes on
+                well and septic.
+              </li>
+              <li>
+                PUD26-000008, River Bend Road, Welaka: an RV park with 7 RV sites and 8 cabins, for
+                stays of up to 90 days.
+              </li>
+              <li>
+                CPA26-000008 / REZ26-000016, Palatka: a waste solidification site on 99.1 acres. Not
+                housing.
+              </li>
+            </ul>
+            <p className="mt-2 text-muted">
+              <a
+                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?request=SEARCHUPLOADS&step=search&year=2027&DocumentType=1&MeetingType=25&page=1"
                 className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                PUD26-000003
-              </Link>{" "}
-              (Fullwood Wright); CPA26-000006 (River Villas) and CPA26-000007 (Pilothouse) were
-              deferred here.{" "}
+                Planning 2027 agendas
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>{" "}
+              (open the 01-13-2027 packet) ·{" "}
               <a
                 href="https://www.putnam-fl.gov/event/planning-commission/2027-01-13/"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -183,17 +266,6 @@ function PutnamCountyTrackerPage() {
                 County calendar entry
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              .{" "}
-              <a
-                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6399"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Dec 9 Planning agenda packet
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>{" "}
-              (file viewer ID 6399).
             </p>
           </li>
           <li className="border-t border-border pt-4">
@@ -201,9 +273,9 @@ function PutnamCountyTrackerPage() {
               Jan 14, 2027 · City Commission — Ord. 2026-47 second-reading watch
             </p>
             <p className="mt-1 text-muted">
-              CivicClerk event 1499 is posted for this date; agenda files were still unpublished as of
-              Dec 22, 2026. Watch for Ordinance 2026-47 second reading — first reading alone is not
-              adoption.{" "}
+              Staff recommended this date for the second reading and public hearing on the City water
+              pause. If adopted, it takes effect immediately. CivicClerk event 1499 had no agenda files
+              as of Dec 23, 2026.{" "}
               <a
                 href="https://palatkafl.portal.civicclerk.com/event/1499"
                 className="font-medium text-primary underline-offset-4 hover:underline"
@@ -243,15 +315,15 @@ function PutnamCountyTrackerPage() {
               </a>
               .{" "}
               <a
-                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401"
+                href="https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?request=SEARCHUPLOADS&step=search&year=2026&DocumentType=1&MeetingType=1&page=1"
                 className="font-medium text-primary underline-offset-4 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Dec 8 agenda packet
+                BOCC 2026 agendas
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
-              (file viewer ID 6401).
+              (open the 12/8/2026 packet).
             </p>
           </li>
         </ul>

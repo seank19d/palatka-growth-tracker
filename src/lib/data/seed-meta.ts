@@ -359,6 +359,60 @@ export const SEED_UPDATES: {
       "Putnam County calendar — https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting-3/",
     createdAt: "2026-12-22T13:15:00.000Z",
   },
+  {
+    projectSlug: "east-river-road",
+    title: "East River Road: one permit already issued, one project withdrawn",
+    body: "Two older SJRWMD files are now on this site. BNR Palatka got permit 232741-1 on Jan 15, 2026 for an earlier plan of 160 rental lots on the land now in PUD26-000006. Separately, Forestar withdrew its East River Ranch application (114405-5, 51.94 acres) in February 2026; its consultant told the District that Forestar had decided to end the project.",
+    kind: "whats_new",
+    sourceLabel:
+      "SJRWMD withdrawal letter 114405-5 — https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8770963",
+    createdAt: "2026-12-23T14:01:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "San Mateo: 3.83 acres on Kyte Road rezoned for a small subdivision",
+    body: "On Dec 8, 2026 Putnam commissioners approved REZ26-000015, changing three parcels in Twelve Oaks of San Mateo from split Agriculture / R-1 zoning to R-1. The owners, Patricia Grooms and Rawls Investment Group, plan to replat the three parcels into six lots. That subdivision still needs its own county approval.",
+    kind: "whats_new",
+    sourceLabel:
+      "Citizen Portal (Dec 8 meeting record) — https://citizenportal.ai/articles/12882622/florida/school-districts/putnam/putnam-county-approves-rezoning-for-three-san-mateo-parcels",
+    createdAt: "2026-12-23T14:02:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Jan 13 Planning packet is posted: River Villas, Pilothouse and three more sites",
+    body: "Putnam County posted the agenda packet for the Jan 13, 2027 Planning Commission meeting (4:00 p.m.). The county is proposing land-use map changes for River Villas in Satsuma and Pilothouse in Palatka; both are existing communities, not new subdivisions. The packet also covers the existing West Oaks manufactured-home park near Hawthorne, an RV park with cabins on River Bend Road in Welaka, and a waste solidification site in Palatka. Staff recommends approval of all of them; the commission has not voted.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam Planning 2027 agendas — https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?request=SEARCHUPLOADS&step=search&year=2027&DocumentType=1&MeetingType=25&page=1",
+    createdAt: "2026-12-23T14:03:00.000Z",
+  },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "Dec 23: 1408 Carr St at The Collection is now marked Sold",
+    body: "Century Complete’s page for 1408 Carr St changed from Pending to Sold. Two quick move-in homes are still listed: 256 Mango Dr at $266,990 and 264 Mango Dr at $270,990. Plan prices are unchanged, from $214,990 for the Lanier II. Nobles Crossing still shows Sold Out / New Releases Coming Soon.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — 1408 Carr St — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/2615-1408-carr-st/",
+    createdAt: "2026-12-23T14:04:00.000Z",
+  },
+  {
+    projectSlug: "cypress-landing",
+    title: "Cypress Landing: 64 townhomes proposed at St. Johns Ave and Zeagler Dr",
+    body: "New to this site on Dec 23. An application at SJRWMD (239494-2, received Apr 20, 2026) proposes 64 townhome lots on 4.23 acres inside the City of Palatka. It is not approved: on Aug 31 the District said the applicant’s response was partial, and the file still shows it waiting on the rest.",
+    kind: "whats_new",
+    sourceLabel:
+      "SJRWMD application 239494-2 — https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8824466",
+    createdAt: "2026-12-23T14:05:00.000Z",
+  },
+  {
+    projectSlug: "davis-park",
+    title: "Davis Park: stormwater permit issued for 55 homes off Davis Lake Road",
+    body: "New to this site on Dec 23. SJRWMD issued permit 207005-2 on Nov 2, 2026 to M.D. Smith and Sons Construction Inc. for 55 single-family lots on 13.39 acres in the old Davis Park plat, west of Davis Lake Road in Palatka. The file lists a construction commencement notice on Nov 3. The District received objection and concern letters during its review. No homes are listed for sale in the records checked.",
+    kind: "whats_new",
+    sourceLabel:
+      "SJRWMD staff report 207005-2 — https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_9005151",
+    createdAt: "2026-12-23T14:06:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

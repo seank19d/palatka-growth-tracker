@@ -157,7 +157,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-22T13:15:00.000Z",
+    "2026-12-23T14:06:00.000Z",
   ]);
 
   await sql.query(
@@ -626,6 +626,18 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     ],
   );
 
+  // The county viewer ignores action=view&id=N and shows a blank search form,
+  // so point stored milestones at the agenda search that lists the packet.
+  await sql.query(
+    `update project_milestones
+     set source_url = $2
+     where source_url = $1`,
+    [
+      "https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?action=view&id=6401",
+      "https://apps.putnam-fl.com/bocc/putFileUploadViewer/main.php?request=SEARCHUPLOADS&step=search&year=2026&DocumentType=1&MeetingType=1&page=1",
+    ],
+  );
+
   // Update BNR Dec 8 milestone from "scheduled" to continuance outcome.
   await sql.query(
     `update project_milestones
@@ -654,9 +666,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-22T13:15:00.000Z'
+     set value = '2026-12-23T14:06:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-22T13:15:00.000Z')`,
+       and (value is null or value < '2026-12-23T14:06:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already

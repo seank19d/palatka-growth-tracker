@@ -273,13 +273,13 @@ test("round-eleven corrects Nobles selling copy and names East Palatka PUD26 cas
   assert.match(meta, /Nobles copy notes sold-out banner/);
 });
 
-test("round-twelve deep-links agenda packets and retires dead Planning URL", () => {
+test("round-twelve links agenda packets and retires dead Planning URL", () => {
   const putnam = readFileSync(
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /action=view&id=6401/);
-  assert.match(putnam, /action=view&id=6399/);
+  assert.match(putnam, /year=2026&DocumentType=1&MeetingType=1&page=1/);
+  assert.match(putnam, /year=2026&DocumentType=1&MeetingType=25&page=1/);
   assert.match(putnam, /board-of-county-commissioners-meeting/);
 
   const seed = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
@@ -288,8 +288,8 @@ test("round-twelve deep-links agenda packets and retires dead Planning URL", () 
     seed,
     /putnam-fl\.gov\/departments\/development-services\/planning-and-zoning\//,
   );
-  assert.match(seed, /action=view&id=6401/);
-  assert.match(seed, /action=view&id=6399/);
+  assert.match(seed, /year=2026&DocumentType=1&MeetingType=1&page=1/);
+  assert.match(seed, /year=2026&DocumentType=1&MeetingType=25&page=1/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /official_links = \$2::jsonb/);
@@ -306,12 +306,12 @@ test("round-thirteen seed logs CivicClerk Dec 10 re-post with files 2519/2521", 
   assert.match(meta, /first reading on the agenda only, not an adopted ordinance/);
 });
 
-test("round-fourteen updates live CivicClerk Dec 10 files to 2522/2523", () => {
+test("round-fourteen What's New keeps the Dec 7 CivicClerk re-post history", () => {
   const putnam = readFileSync(
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /2522\/2523/);
+  assert.doesNotMatch(putnam, /2522\/2523/);
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /CivicClerk Dec 10 files move to 2522\/2523/);
@@ -345,7 +345,7 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /whatsNewRewrites/);
-  assert.match(ensure, /2026-12-(1[456789]|2[012])T/);
+  assert.match(ensure, /2026-12-(1[456789]|2[0-9])T/);
 
   const product = readFileSync(join(root, "src/components/guide/product-block.tsx"), "utf8");
   assert.match(product, /Check price on Amazon/);
@@ -382,7 +382,7 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
   assert.match(voice, /from about \$214,990/);
-  assert.match(voice, /Pending \/ Already Taken/);
+  assert.match(voice, /pending since the Dec 16 check, is now marked Sold/);
 
   const putnam = readFileSync(
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
@@ -397,7 +397,7 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
   assert.match(slug, /Builder inventory changes without notice/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[6789]|2[012])T/);
+  assert.match(ensure, /2026-12-(1[6789]|2[0-9])T/);
 });
 
 test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors", () => {
@@ -418,7 +418,7 @@ test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors"
   assert.match(whats, /opens in a new tab/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[789]|2[012])T/);
+  assert.match(ensure, /2026-12-(1[789]|2[0-9])T/);
 });
 
 test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", () => {
@@ -430,14 +430,14 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
   assert.match(voice, /256 Mango/);
   assert.match(voice, /\$266,990/);
-  assert.match(voice, /rechecked Dec (1[89]|20), 2026/);
+  assert.match(voice, /rechecked Dec (1[89]|2[0-9]), 2026/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /256 & 264 Mango Dr listed available/);
-  assert.match(projects, /2026-12-(1[89]|20)T13:/);
+  assert.match(projects, /slug: "collection-at-palatka"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[89]|2[012])T13:/);
+  assert.match(ensure, /2026-12-(1[89]|2[0-9])T1[34]:/);
   assert.match(ensure, /greatest\(coalesce\(latest_summary_at/);
   assert.doesNotMatch(ensure, /"2026-12-07T23:10:00\.000Z"/);
 
@@ -452,8 +452,8 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (1[89]|2[012]), 2026/);
-  assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|2[012]), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec (1[89]|2[0-9]), 2026/);
+  assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|2[0-9]), 2026/);
 });
 
 test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", () => {
@@ -467,13 +467,13 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.doesNotMatch(hub, /is on the Dec 8 BOCC agenda as Meeting 1 of 2/);
 
   const decide = readFileSync(join(root, "src/lib/decide.ts"), "utf8");
-  assert.match(decide, /256 and 264 Mango Dr \(Dec (19|20), 2026 check\)/);
+  assert.match(decide, /256 and 264 Mango Dr \(Dec (19|2[0-9]), 2026 check\)/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /slug: "nobles-crossing"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[012]T13:/);
+  assert.match(ensure, /2026-12-2[0-9]T1[34]:/);
   assert.match(ensure, /lots_current is distinct from \$8/);
   assert.doesNotMatch(ensure, /"2026-12-05T22:00:00\.000Z"/);
 
@@ -481,7 +481,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (19|2[012]), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec (19|2[0-9]), 2026/);
   const blankLinks = [...putnam.matchAll(/target="_blank"/g)].length;
   const newTabCues = [...putnam.matchAll(/opens in a new tab/g)].length;
   assert.equal(blankLinks, newTabCues);
@@ -498,11 +498,11 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
   assert.match(voice, /community header now reads .Starting from \$266,990/);
-  assert.match(voice, /rechecked Dec 20, 2026/);
+  assert.match(voice, /rechecked Dec 2[0-9], 2026/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /Community header shows Starting from \$266,990/);
-  assert.match(projects, /2026-12-20T13:30:00\.000Z/);
+  assert.match(projects, /occurredOn: "2026-12-20"/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
   assert.match(slug, /header shows starting from \$266,990, matching 256 Mango Dr/);
@@ -511,7 +511,7 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(extras, /header now shows .Starting from \$266,990,. which matches 256 Mango Dr/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[012]T13:/);
+  assert.match(ensure, /2026-12-2[0-9]T1[34]:/);
   assert.match(ensure, /board seeks changes before 2nd hearing/);
 
   const queries = readFileSync(join(root, "src/lib/data/queries.server.ts"), "utf8");
@@ -549,11 +549,11 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   }
 
   const faqs = readFileSync(join(root, "src/lib/data/project-faqs.ts"), "utf8");
-  assert.match(faqs, /December 20, 2026 builder-page check still showed/);
+  assert.match(faqs, /December 2[0-9], 2026 builder-page check still showed/);
   assert.match(faqs, /Horton asked for up to 165 homes/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[12]T13:/);
+  assert.match(ensure, /2026-12-2[0-9]T1[34]:/);
 
   const run = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
   assert.match(run, /quarantined/);
@@ -579,11 +579,11 @@ test("round-twenty-three Dec 22 cancel UX, Gilbert/East River outcomes, leftover
     "utf8",
   );
   assert.match(putnam, /cancelled \(no meeting \/ no action\)/);
-  assert.match(putnam, /Rechecked\s+Dec 22, 2026/);
+  assert.match(putnam, /Rechecked\s+Dec 2[2-9], 2026/);
   assert.match(putnam, /not affected by this cancellation/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
-  assert.match(slug, /Dec 22, 2026 builder-page recheck still showed/);
+  assert.match(slug, /Dec 2[2-9], 2026 builder-page recheck still showed/);
   assert.doesNotMatch(slug, /Dec 6, 2026 builder-page check also showed/);
 
   for (const rel of [
@@ -599,8 +599,73 @@ test("round-twenty-three Dec 22 cancel UX, Gilbert/East River outcomes, leftover
   }
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-22T13:15:00\.000Z/);
   assert.match(ensure, /Gilbert Road CPA26\/REZ26: WWTP expansion agenda/);
+});
+
+test("round-twenty-four adds Davis Park and Cypress Landing with matching voice cards", () => {
+  const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
+  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
+  const summaryFor = (src, slug) => {
+    const start = src.indexOf(`slug: "${slug}"`);
+    assert.notEqual(start, -1, `${slug} missing`);
+    return src.slice(start).match(/latestSummary:\s*"([^"]+)"/)[1];
+  };
+  for (const slug of ["davis-park", "cypress-landing", "collection-at-palatka"]) {
+    assert.equal(summaryFor(projects, slug), summaryFor(voice, slug), `${slug} copy drifted`);
+  }
+  assert.match(projects, /slug: "davis-park"[\s\S]*?lotsCurrent: 55[\s\S]*?sjrwmdFile: "207005-2"/);
+  assert.match(
+    projects,
+    /slug: "cypress-landing"[\s\S]*?status: "permitting"[\s\S]*?lotsCurrent: 64[\s\S]*?sjrwmdFile: "239494-2"/,
+  );
+  assert.match(summaryFor(projects, "cypress-landing"), /No permit has been issued/);
+  assert.match(summaryFor(projects, "davis-park"), /not shown as selling/);
+  assert.match(projects, /slug: "b-and-r-east-palatka-pud"[\s\S]*?sjrwmdFile: "232741-1"/);
+});
+
+test("round-twenty-four Carr St sold, no stale pending copy", () => {
+  for (const rel of [
+    "src/lib/data/voice-card-summaries.ts",
+    "src/lib/data/project-faqs.ts",
+    "src/lib/data/seed-extras.ts",
+    "src/lib/decide.ts",
+    "src/routes/palatka-new-construction.tsx",
+    "src/routes/developments/index.tsx",
+  ]) {
+    const src = readFileSync(join(root, rel), "utf8");
+    assert.match(src, /1408 Carr St[^.]*marked Sold/, rel);
+    assert.doesNotMatch(src, /1408 Carr St[^.]*(Pending|Already Taken)/, rel);
+  }
+  const kits = readFileSync(join(root, "src/lib/kits.ts"), "utf8");
+  assert.doesNotMatch(kits, /\$199k/);
+});
+
+test("round-twenty-four county packet links resolve and Jan 13 packet is listed", () => {
+  const putnam = readFileSync(
+    join(root, "src/routes/putnam-county-development-tracker.tsx"),
+    "utf8",
+  );
+  assert.match(putnam, /year=2027&DocumentType=1&MeetingType=25&page=1/);
+  assert.match(putnam, /2530\/2531/);
+  for (const id of ["CPA26-000006", "CPA26-000007", "CPA26-000009", "PUD26-000008", "REZ26-000015"]) {
+    assert.ok(putnam.includes(id), `${id} missing from hearing calendar`);
+  }
+  assert.match(putnam, /existing rental community/);
+  assert.match(putnam, /second reading and public hearing on January 14, 2027/);
+
+  // action=view&id=N opens a blank search form; only the stored-row repair may mention it.
+  for (const rel of [
+    "src/routes/putnam-county-development-tracker.tsx",
+    "src/lib/data/seed-projects.ts",
+    "src/lib/data/seed-meta.ts",
+  ]) {
+    assert.doesNotMatch(readFileSync(join(root, rel), "utf8"), /action=view&id=/, rel);
+  }
+
+  const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  const newest = [...meta.matchAll(/createdAt: "([^"]+)"/g)].map((m) => m[1]).sort().at(-1);
+  assert.equal(ensure.split(newest).length - 1, 3, "last_public_update should match newest item");
 });
 
 test("about page documents freshness grades and Florida-only gate", () => {
