@@ -1,4 +1,4 @@
-import { getSql } from "@/lib/db";
+import { dbSource, getSql } from "@/lib/db";
 import { SEED_GUIDES } from "./guides-catalog";
 import {
   SEED_FAQS,
@@ -14,6 +14,8 @@ const globalRef = globalThis as typeof globalThis & {
   __pgtSeedPromise__?: Promise<void>;
 };
 
+const SEED_COPY_WINS_SINCE = "2026-12-23T00:00:00.000Z";
+
 export function ensureSeeded(): Promise<void> {
   globalRef.__pgtSeedPromise__ ??= seed().catch((err) => {
     globalRef.__pgtSeedPromise__ = undefined;
@@ -26,6 +28,8 @@ async function seed(): Promise<void> {
   const sql = await getSql();
   const existing = await sql<{ n: number }>`select count(*)::int as n from projects`;
   if ((existing[0]?.n ?? 0) > 0) {
+    // Vercel previews share the production database, so syncing here would publish unmerged copy.
+    if (dbSource === "neon" && process.env.VERCEL_ENV === "preview") return;
     await syncMissingCatalog(sql);
     return;
   }
@@ -236,7 +240,17 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
   const updateRows = await sql<{ title: string }>`select title from project_updates`;
   const titles = new Set(updateRows.map((r) => r.title));
   for (const u of SEED_UPDATES) {
-    if (titles.has(u.title)) continue;
+    if (titles.has(u.title)) {
+      // Draft copy from an unmerged preview may already be stored under this title.
+      if (u.createdAt >= SEED_COPY_WINS_SINCE) {
+        await sql.query(
+          `update project_updates set body = $2, source_label = $3
+           where title = $1 and (body is distinct from $2 or source_label is distinct from $3)`,
+          [u.title, u.body, u.sourceLabel],
+        );
+      }
+      continue;
+    }
     const projectId = u.projectSlug ? (idBySlug.get(u.projectSlug) ?? null) : null;
     await sql.query(
       `insert into project_updates (project_id, title, body, kind, source_label, created_at)
@@ -388,6 +402,12 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       );
     }
   }
+
+  await sql.query(
+    `delete from project_milestones
+     where title = 'Construction commencement notice filed'
+       and project_id = (select id from projects where slug = 'davis-park')`,
+  );
 
   // Quarantine every auto-generated watch page (WV Remington Place, TN Gradeview, etc.).
   // Human-curated concept/watch rows (east-river-road, gilbert) stay published.

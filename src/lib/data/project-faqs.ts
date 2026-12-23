@@ -99,7 +99,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are Davis Park homes for sale?",
       answer:
-        "Not in the records checked on December 23, 2026. The file shows a recorded plat, a November 2, 2026 SJRWMD stormwater permit and a construction commencement notice. It does not show prices, a model home or a builder sales page.",
+        "Not in the records checked on December 23, 2026. The file shows a recorded plat, a November 2, 2026 SJRWMD stormwater permit and state DEP construction stormwater coverage effective June 14, 2026. It does not show prices, a model home or a builder sales page.",
     },
     {
       question: "How many homes are planned at Davis Park?",

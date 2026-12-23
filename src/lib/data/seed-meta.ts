@@ -407,7 +407,7 @@ export const SEED_UPDATES: {
   {
     projectSlug: "davis-park",
     title: "Davis Park: stormwater permit issued for 55 homes off Davis Lake Road",
-    body: "New to this site on Dec 23. SJRWMD issued permit 207005-2 on Nov 2, 2026 to M.D. Smith and Sons Construction Inc. for 55 single-family lots on 13.39 acres in the old Davis Park plat, west of Davis Lake Road in Palatka. The file lists a construction commencement notice on Nov 3. The District received objection and concern letters during its review. No homes are listed for sale in the records checked.",
+    body: "New to this site on Dec 23. SJRWMD issued permit 207005-2 on Nov 2, 2026 to M.D. Smith and Sons Construction Inc. for 55 single-family lots on 13.39 acres in the old Davis Park plat, west of Davis Lake Road in Palatka. State DEP construction stormwater coverage for the site took effect June 14, 2026; that does not show that work has started. The District received objection and concern letters during its review. No homes are listed for sale in the records checked.",
     kind: "whats_new",
     sourceLabel:
       "SJRWMD staff report 207005-2 — https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_9005151",

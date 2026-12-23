@@ -613,19 +613,20 @@ export const SEED_PROJECTS: SeedProject[] = [
           "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8645471",
       },
       {
+        occurredOn: "2026-06-14",
+        title: "State construction stormwater coverage takes effect",
+        body: "Florida DEP acknowledged coverage under its construction generic permit for Davis Park (facility FLR10YN93-001), effective June 14, 2026. The letter covers stormwater runoff from a construction site. It does not say work has started.",
+        sourceLabel: "Florida DEP letter, June 11, 2026",
+        sourceUrl:
+          "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_9006112",
+      },
+      {
         occurredOn: "2026-11-02",
         title: "SJRWMD permit issued (207005-2)",
         body: "The District issued the individual environmental resource permit for the 13.39-acre project. Its staff report lists objectors to the application. The permit covers stormwater work; it is not a building permit or a sales opening.",
         sourceLabel: "SJRWMD permit 207005-2",
         sourceUrl:
           "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_9005160",
-      },
-      {
-        occurredOn: "2026-11-03",
-        title: "Construction commencement notice filed",
-        body: "The District file lists a construction commencement notice submitted the day after the permit was issued. The filing alone does not show how far site work has gone.",
-        sourceLabel: "SJRWMD file 207005-2",
-        sourceUrl: "https://permitting.sjrwmd.com/ep/#/prmtInfo?offclId=207005&seqNo=2",
       },
     ],
   },

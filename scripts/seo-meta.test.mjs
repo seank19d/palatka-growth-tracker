@@ -668,6 +668,27 @@ test("round-twenty-four county packet links resolve and Jan 13 packet is listed"
   assert.equal(ensure.split(newest).length - 1, 3, "last_public_update should match newest item");
 });
 
+test("previews never sync the catalog into the shared production database", () => {
+  const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
+  const guard = ensure.search(
+    /if \(dbSource === "neon" && process\.env\.VERCEL_ENV === "preview"\) return;/,
+  );
+  assert.ok(guard > 0, "preview guard missing");
+  assert.ok(guard < ensure.indexOf("await syncMissingCatalog(sql)"), "guard must run before sync");
+});
+
+test("Davis Park copy describes the DEP letter, not a construction start", () => {
+  for (const rel of [
+    "src/lib/data/seed-projects.ts",
+    "src/lib/data/seed-meta.ts",
+    "src/lib/data/project-faqs.ts",
+  ]) {
+    const src = readFileSync(join(root, rel), "utf8");
+    assert.doesNotMatch(src, /commencement/i, rel);
+    assert.match(src, /June 14, 2026/, rel);
+  }
+});
+
 test("about page documents freshness grades and Florida-only gate", () => {
   const about = readFileSync(join(root, "src/routes/about.tsx"), "utf8");
   assert.match(about, /FRESHNESS_STALE_DAYS/);
