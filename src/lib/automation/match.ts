@@ -51,6 +51,8 @@ export const MATCHERS: Rule[] = [
       "b and r properties",
       "b & r properties",
       "ordinance 2026-022",
+      "232741-1",
+      "east river estates",
     ],
   },
   {
@@ -63,7 +65,11 @@ export const MATCHERS: Rule[] = [
       "fulwood road",
     ],
   },
-  { slug: "east-river-road", keys: ["east river road"] },
+  { slug: "east-river-road", keys: ["east river road", "east river ranch"] },
+  { slug: "davis-park", keys: ["207005-2"] },
+  { slug: "davis-park", keys: ["davis park"], requirePlace: true },
+  { slug: "cypress-landing", keys: ["239494-2"] },
+  { slug: "cypress-landing", keys: ["cypress landing"], requirePlace: true },
   {
     slug: "b-and-r-east-palatka-pud",
     keys: ["putnam county blvd", "putnam county boulevard", "w. louis broer", "louis broer"],

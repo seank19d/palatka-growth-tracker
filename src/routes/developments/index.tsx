@@ -28,7 +28,7 @@ const HUB_FAQS = [
   {
     question: "Which communities are listed as selling?",
     answer:
-      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; plan asks from about $214,990 as of a Dec 20, 2026 check; community header Starting from $266,990; available quick move-in homes at 256 and 264 Mango Dr; 1408 Carr St Pending). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
+      "On this hub, Century Complete lists The Collection as selling (directions address 2706 Cecille Ave; plan asks from about $214,990 as of a Dec 23, 2026 check; community header Starting from $266,990; available quick move-in homes at 256 and 264 Mango Dr; 1408 Carr St now marked Sold). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.",
   },
   {
     question: "What East Palatka PUD cases are live besides Alford Farms?",

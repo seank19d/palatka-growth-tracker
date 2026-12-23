@@ -45,7 +45,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are there new construction homes for sale in Palatka right now?",
       answer:
-        "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave on a December 20, 2026 builder-page check), with plan asks from about $214,990 and available quick move-in homes at 256 Mango Dr ($266,990) and 264 Mango Dr ($270,990). The community header now shows Starting from $266,990. Move-in-ready 1408 Carr St was Pending / Already Taken on that check. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Both differ from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.",
+        "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave on a December 23, 2026 builder-page check), with plan asks from about $214,990 and available quick move-in homes at 256 Mango Dr ($266,990) and 264 Mango Dr ($270,990). The community header now shows Starting from $266,990. 1408 Carr St is now marked Sold. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Both differ from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.",
     },
     {
       question: "Who builds The Collection at Palatka?",
@@ -58,7 +58,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Nobles Crossing selling homes in Palatka?",
       answer:
-        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 20, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
+        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 23, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
     },
     {
       question: "Who builds Nobles Crossing?",
@@ -87,6 +87,42 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
       question: "Is it 160 homes or 189?",
       answer:
         "Planning Commission recommended a 160-unit maximum. At the Dec 8 BOCC hearing Horton asked for up to 165 homes / 4,500 sq ft lots; staff materials also discuss an applicant desire for up to 189 fee-simple site-built homes. Treat 165 and 189 as discussion until a final ordinance confirms a number.",
+    },
+    {
+      question: "Does the BNR site already have a water management permit?",
+      answer:
+        "Yes, but for an earlier plan. SJRWMD issued permit 232741-1 (East River Estates) to BNR Palatka on January 15, 2026 for 160 residential rental lots on 40.5 acres. The District file shows no later permit for the single-family request now before the county.",
+    },
+  ],
+
+  "davis-park": [
+    {
+      question: "Are Davis Park homes for sale?",
+      answer:
+        "Not in the records checked on December 23, 2026. The file shows a recorded plat, a November 2, 2026 SJRWMD stormwater permit and state DEP construction stormwater coverage effective June 14, 2026. It does not show prices, a model home or a builder sales page.",
+    },
+    {
+      question: "How many homes are planned at Davis Park?",
+      answer:
+        "The SJRWMD staff report describes 55 single-family lots on 13.39 acres. Putnam County’s 2023 vesting resolution allows up to 59 lots in the same part of the old plat, so 55 is the current design and 59 is the county ceiling.",
+    },
+  ],
+
+  "cypress-landing": [
+    {
+      question: "Is Cypress Landing approved?",
+      answer:
+        "No. As of December 23, 2026 the SJRWMD stormwater application (239494-2) was still waiting on a complete response from the applicant. The file includes a City of Palatka site-plan application form, but the District had asked for proof that it was actually submitted.",
+    },
+    {
+      question: "What would be built at Cypress Landing?",
+      answer:
+        "The application describes 64 townhome lots on 4.23 acres southwest of St. Johns Avenue and Zeagler Drive. That is the applicant’s proposal, not an approved count.",
+    },
+    {
+      question: "Would the City water pause affect Cypress Landing?",
+      answer:
+        "It could. The site is inside the City of Palatka, and Ordinance 2026-47 would pause new City water commitments if it is adopted on second reading. Projects with a valid written City water commitment are exempt. The records checked here do not show whether Cypress Landing has one.",
     },
   ],
 
@@ -138,6 +174,11 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
       question: "Is D.R. Horton building on East River Road?",
       answer:
         "The Horton / Putnam County Blvd corridor is published as PUD26-000006 (BNR Palatka LLC / D.R. Horton agent). Staff materials discuss up to 189 site-built homes; Planning Commission recommended a 160-unit cap; Dec 8 BOCC continued first reading to Jan 22, 2027. Separately, PUD26-000003 (Fullwood Wright) is a different East River Road / Fulwood Road filing — Dec 9 Planning recommended denial (BOCC decides). Neither is selling here.",
+    },
+    {
+      question: "What happened to East River Ranch?",
+      answer:
+        "It was withdrawn. Forestar had applied to SJRWMD (114405-5) for a 51.94-acre subdivision on East River Road. In February 2026 its consultant told the District that Forestar had decided to end the project, and the District confirmed the withdrawal.",
     },
   ],
 };

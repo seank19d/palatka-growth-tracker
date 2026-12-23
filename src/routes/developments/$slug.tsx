@@ -60,13 +60,13 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990; on Dec 20, 2026 the community header shows starting from $266,990, matching 256 Mango Dr. Verify live. Independent tracker, not the builder.",
+                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990; on Dec 23, 2026 the community header shows starting from $266,990, matching 256 Mango Dr. Verify live. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 22, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 23, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
@@ -92,6 +92,18 @@ export const Route = createFileRoute("/developments/$slug")({
                         description:
                           "Fairway Estates, City of Palatka: recorded plat at Plat Book 7 / Page 17. City Commission accepted the final plat (Res 2025-R-32). Not listed as selling here.",
                       }
+                    : p.slug === "davis-park"
+                      ? {
+                          title: "Davis Park Palatka: 55-home subdivision permit",
+                          description:
+                            "Davis Park off Davis Lake Road, Palatka: SJRWMD permit 207005-2 issued Nov 2, 2026 for 55 single-family lots on 13.39 acres. No homes listed for sale yet.",
+                        }
+                      : p.slug === "cypress-landing"
+                        ? {
+                            title: "Cypress Landing Palatka: 64 townhomes proposed",
+                            description:
+                              "Cypress Landing at St. Johns Ave and Zeagler Dr, Palatka: 64 townhome lots proposed on 4.23 acres. SJRWMD application 239494-2 is still under review. Not for sale.",
+                          }
                     : {
                         title: `${p.name} in ${p.area}, FL — status and public record`,
                         description: truncateMetaDescription(
@@ -181,7 +193,7 @@ function ProjectPage() {
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
           Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
-          about $305k, but a Dec 22, 2026 builder-page recheck still showed “Sold Out / New
+          about $305k, but a Dec 23, 2026 builder-page recheck still showed “Sold Out / New
           Releases Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
