@@ -19,7 +19,7 @@ import {
   STATUS_META,
   STATUS_ORDER,
 } from "@/lib/constants";
-import { formatDateShort, formatMoney, formatNumber, shortCardBlurb } from "@/lib/format";
+import { formatDateShort, formatMoney, formatNumber, shortCardBlurb, isoDay } from "@/lib/format";
 import type { fetchHome } from "@/lib/data/api";
 import type { Project, ProjectUpdate } from "@/lib/types";
 
@@ -116,7 +116,7 @@ function ProjectCard({
       {project.latestSummaryAt ? (
         <p className="phr-card-verified">
           Source check{" "}
-          <time dateTime={project.latestSummaryAt}>
+          <time dateTime={isoDay(project.latestSummaryAt)}>
             {formatDateShort(project.latestSummaryAt)}
           </time>
         </p>
@@ -323,7 +323,7 @@ export function EditorialHome({ data }: { data: HomeData }) {
             {lastUpdated ? (
               <p className="phr-last-updated">
                 Report refreshed{" "}
-                <time dateTime={lastUpdated}>{formatDateShort(lastUpdated)}</time>
+                <time dateTime={isoDay(lastUpdated)}>{formatDateShort(lastUpdated)}</time>
               </p>
             ) : null}
           </div>
@@ -343,7 +343,7 @@ export function EditorialHome({ data }: { data: HomeData }) {
                 {lastUpdated ? (
                   <p className="phr-last-updated phr-last-updated-inline">
                     Report refreshed{" "}
-                    <time dateTime={lastUpdated}>{formatDateShort(lastUpdated)}</time>
+                    <time dateTime={isoDay(lastUpdated)}>{formatDateShort(lastUpdated)}</time>
                   </p>
                 ) : null}
               </div>
@@ -712,7 +712,7 @@ export function EditorialHome({ data }: { data: HomeData }) {
               >
                 <div className="phr-story-meta">
                   <span>{update.projectName ? "PROJECT WATCH" : "LOCAL UPDATE"}</span>
-                  <time dateTime={update.createdAt}>{formatDateShort(update.createdAt)}</time>
+                  <time dateTime={isoDay(update.createdAt)}>{formatDateShort(update.createdAt)}</time>
                 </div>
                 <span className="phr-story-index">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{update.title}</h3>

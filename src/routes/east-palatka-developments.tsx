@@ -8,7 +8,7 @@ import {
   formatFreshnessLine,
   summarizeFreshness,
 } from "@/lib/data/freshness";
-import { formatDateShort, formatNumber, shortCardBlurb } from "@/lib/format";
+import { formatDateShort, formatNumber, shortCardBlurb, isoDay } from "@/lib/format";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
 const PAGE_FAQS = [
@@ -124,7 +124,7 @@ function EastPalatkaDevelopmentsPage() {
             {p.latestSummaryAt ? (
               <p className="mt-2 text-sm text-subtle">
                 Source check{" "}
-                <time dateTime={p.latestSummaryAt}>{formatDateShort(p.latestSummaryAt)}</time>
+                <time dateTime={isoDay(p.latestSummaryAt)}>{formatDateShort(p.latestSummaryAt)}</time>
               </p>
             ) : null}
             {p.officialLinks?.[0]?.url ? (

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LandPlot, MapPin, Ruler } from "lucide-react";
-import { formatDateShort, formatNumber, shortCardBlurb } from "@/lib/format";
+import { formatDateShort, formatNumber, shortCardBlurb, isoDay } from "@/lib/format";
 import { useProjectFocus } from "@/lib/project-focus";
 import type { Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.latestSummaryAt ? (
           <p className="mt-2 text-xs text-subtle">
             Source check{" "}
-            <time dateTime={project.latestSummaryAt}>
+            <time dateTime={isoDay(project.latestSummaryAt)}>
               {formatDateShort(project.latestSummaryAt)}
             </time>
           </p>
