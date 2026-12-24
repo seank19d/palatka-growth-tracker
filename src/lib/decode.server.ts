@@ -1,5 +1,6 @@
 import { EXISTING_MARKET_SLUGS } from "@/lib/constants";
 import type { DecodeNearby, DecodeResult, Jurisdiction } from "@/lib/decode";
+import { WATER_PAUSE_SHORT } from "@/lib/data/water-pause";
 import type { Project } from "@/lib/types";
 
 const UA = "PalatkaHomesReport/1.0 (civic housing report; https://www.palatkahomesreport.com/)";
@@ -265,7 +266,7 @@ export async function decodeStreet(raw: string, projects: Project[]): Promise<De
     ? {
         label: "City water / sewer is the default",
         detail:
-          "Inside Palatka city limits, expect municipal water and sewer. Confirm the tap with city utilities before you assume a connection on a vacant lot.",
+          `Inside Palatka city limits, expect municipal water and sewer. ${WATER_PAUSE_SHORT}`,
         href: "https://www.palatka-fl.gov/",
         hrefLabel: "City of Palatka",
       }
