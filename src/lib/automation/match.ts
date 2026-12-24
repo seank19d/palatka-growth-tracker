@@ -39,7 +39,7 @@ export const MATCHERS: Rule[] = [
   },
   {
     slug: "nobles-crossing",
-    keys: ["nobles crossing"],
+    keys: ["nobles crossing", "97645"],
   },
   {
     slug: "b-and-r-east-palatka-pud",

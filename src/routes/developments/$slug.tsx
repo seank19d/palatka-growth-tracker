@@ -60,13 +60,13 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990; on Dec 23, 2026 the community header shows starting from $266,990, matching 256 Mango Dr. Verify live. Independent tracker, not the builder.",
+                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990; on Dec 24, 2026 the community header shows starting from $266,990, matching 256 Mango Dr. Verify live. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 23, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 24, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
@@ -193,7 +193,7 @@ function ProjectPage() {
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
           Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
-          about $305k, but a Dec 23, 2026 builder-page recheck still showed “Sold Out / New
+          about $305k, but a Dec 24, 2026 builder-page recheck still showed “Sold Out / New
           Releases Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
@@ -201,7 +201,8 @@ function ProjectPage() {
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Putnam case PUD26-000006 — BNR Palatka LLC with D.R. Horton as agent at Putnam County
             Blvd / East River Road. Planning Commission recommended a 160-unit cap (Nov 4, 2026);
-            Dec 8 BOCC continued first reading under draft Ordinance 2026-022 to Jan 22, 2027. At that
+            Dec 8 BOCC continued first reading under draft Ordinance 2026-022 to Jan 22, 2027. The
+            county calendar lists no Jan 22 meeting, so confirm the date before you go. At the Dec 8
             hearing Horton asked for up to 165 homes / 4,500 sq ft lots; staff materials also discuss
             up to 189 — those figures are not stored as lot counts here. Separate from Alford Farms
             and from PUD26-000003. Not selling.

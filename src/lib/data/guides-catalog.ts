@@ -1,4 +1,5 @@
 import type { GuidePage } from "@/lib/types";
+import { WATER_PAUSE_SHORT } from "./water-pause";
 
 export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   {
@@ -94,7 +95,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
       {
         heading: "Water, sewer, well, septic",
         paragraphs: [
-          "Inside the City of Palatka, expect municipal water and sewer — confirm with city utilities. Unincorporated East Palatka and much of the county still rely on private wells and septic systems, especially on older lots and acreage.",
+          `Inside the City of Palatka, expect municipal water and sewer — confirm with city utilities. ${WATER_PAUSE_SHORT} Unincorporated East Palatka and much of the county still rely on private wells and septic systems, especially on older lots and acreage.`,
           "New large PUDs like Alford Farms usually propose central water/wastewater as part of the engineering. That infrastructure is one of the reasons permitting takes a year or more after rezoning. Until the system is built and accepted, a lot on a plat is not a turn-key city tap.",
         ],
         list: [
@@ -318,7 +319,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
         heading: "Utilities: Clay Electric vs FPL, city vs well",
         paragraphs: [
           "Clay Electric Cooperative and FPL both serve Putnam. Territory follows the power line on the parcel, not the word “Palatka” on the listing. Call Clay Electric at (386) 328-1432 (outages 1-888-434-9844) or FPL at 1-800-226-3545 with the street — the wrong call center cannot start the other company’s service.",
-          "Inside the City of Palatka, expect municipal water and sewer (confirm with city utilities). Unincorporated East Palatka and a lot of the county still run private wells and septic. That changes the first-week list: drinking water you can carry, a test kit, and a long hose. See the utilities guide and the well list on this site.",
+          `Inside the City of Palatka, expect municipal water and sewer (confirm with city utilities). ${WATER_PAUSE_SHORT} Unincorporated East Palatka and a lot of the county still run private wells and septic. That changes the first-week list: drinking water you can carry, a test kit, and a long hose. See the utilities guide and the well list on this site.`,
         ],
       },
       {

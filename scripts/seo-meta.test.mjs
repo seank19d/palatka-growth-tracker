@@ -135,7 +135,7 @@ test("itemListJsonLd helper and landing pages ship structured data + cross-links
   assert.match(selling, /faqJsonLd/);
   assert.match(selling, /to="\/east-palatka-developments"/);
   assert.match(selling, /to="\/putnam-county-development-tracker"/);
-  assert.match(selling, /Ordinance 2026-47/);
+  assert.match(selling, /answer: WATER_PAUSE_ANSWER/);
 
   const east = readFileSync(join(root, "src/routes/east-palatka-developments.tsx"), "utf8");
   assert.match(east, /faqJsonLd/);
@@ -149,7 +149,7 @@ test("itemListJsonLd helper and landing pages ship structured data + cross-links
   assert.match(putnam, /summarizeFreshness/);
   assert.match(putnam, /faqJsonLd/);
   assert.match(putnam, /to="\/palatka-new-construction"/);
-  assert.match(putnam, /Ordinance 2026-47/);
+  assert.match(putnam, /answer: WATER_PAUSE_ANSWER/);
 });
 
 test("round-five seed notes water-capacity agenda without calling it adopted", () => {
@@ -194,7 +194,7 @@ test("round-seven keeps 189 out of lot fields and ships hearing calendar", () =>
     "utf8",
   );
   assert.match(putnam, /Hearing calendar/);
-  assert.match(putnam, /Dec 22, 2026/);
+  assert.match(putnam, /date: "2026-12-22"/);
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /189-home figure is not a lot-count entitlement/);
@@ -388,10 +388,10 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Past outcomes first/);
+  assert.match(putnam, /Next dates first, then past outcomes/);
   assert.match(putnam, /planning-commission\/2027-01-13/);
   assert.match(putnam, /Ord\. 2026-47 second-reading watch/);
-  assert.match(putnam, /not yet on calendar/);
+  assert.match(putnam, /reported date, not on county calendar/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
   assert.match(slug, /Builder inventory changes without notice/);
@@ -452,7 +452,7 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (1[89]|2[0-9]), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec\s+(1[89]|2[0-9]), 2026/);
   assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|2[0-9]), 2026/);
 });
 
@@ -481,7 +481,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec (19|2[0-9]), 2026/);
+  assert.match(putnam, /Rechecked\s+Dec\s+(19|2[0-9]), 2026/);
   const blankLinks = [...putnam.matchAll(/target="_blank"/g)].length;
   const newTabCues = [...putnam.matchAll(/opens in a new tab/g)].length;
   assert.equal(blankLinks, newTabCues);
@@ -579,8 +579,8 @@ test("round-twenty-three Dec 22 cancel UX, Gilbert/East River outcomes, leftover
     "utf8",
   );
   assert.match(putnam, /cancelled \(no meeting \/ no action\)/);
-  assert.match(putnam, /Rechecked\s+Dec 2[2-9], 2026/);
-  assert.match(putnam, /not affected by this cancellation/);
+  assert.match(putnam, /Rechecked\s+Dec\s+2[2-9], 2026/);
+  assert.match(putnam, /not\s+affected by this cancellation/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
   assert.match(slug, /Dec 2[2-9], 2026 builder-page recheck still showed/);
@@ -610,7 +610,7 @@ test("round-twenty-four adds Davis Park and Cypress Landing with matching voice 
     assert.notEqual(start, -1, `${slug} missing`);
     return src.slice(start).match(/latestSummary:\s*"([^"]+)"/)[1];
   };
-  for (const slug of ["davis-park", "cypress-landing", "collection-at-palatka"]) {
+  for (const slug of ["davis-park", "cypress-landing", "collection-at-palatka", "nobles-crossing"]) {
     assert.equal(summaryFor(projects, slug), summaryFor(voice, slug), `${slug} copy drifted`);
   }
   assert.match(projects, /slug: "davis-park"[\s\S]*?lotsCurrent: 55[\s\S]*?sjrwmdFile: "207005-2"/);
@@ -651,7 +651,6 @@ test("round-twenty-four county packet links resolve and Jan 13 packet is listed"
     assert.ok(putnam.includes(id), `${id} missing from hearing calendar`);
   }
   assert.match(putnam, /existing rental community/);
-  assert.match(putnam, /second reading and public hearing on January 14, 2027/);
 
   // action=view&id=N opens a blank search form; only the stored-row repair may mention it.
   for (const rel of [

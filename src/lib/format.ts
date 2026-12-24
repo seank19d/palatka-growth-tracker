@@ -1,28 +1,39 @@
-import { format, parseISO } from "date-fns";
+const PALATKA_TZ = "America/New_York";
 
 export function asDate(value: string | Date | null | undefined): Date | null {
   if (!value) return null;
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
   const trimmed = value.trim();
   if (!trimmed) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    const d = parseISO(trimmed);
-    return Number.isNaN(d.getTime()) ? null : d;
-  }
-  const d = new Date(trimmed);
+  // Noon UTC keeps a date-only value on the same calendar day in Palatka.
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? `${trimmed}T12:00:00Z` : trimmed);
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
+// Pinned to Palatka time so the server (UTC) and every browser render the same day.
+const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: PALATKA_TZ });
+const shortDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: PALATKA_TZ });
+const isoDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: PALATKA_TZ,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 export function formatDate(value: string | Date | null | undefined): string {
   const d = asDate(value);
-  if (!d) return "—";
-  return format(d, "MMMM d, yyyy");
+  return d ? longDate.format(d) : "—";
 }
 
 export function formatDateShort(value: string | Date | null | undefined): string {
   const d = asDate(value);
-  if (!d) return "—";
-  return format(d, "MMM d, yyyy");
+  return d ? shortDate.format(d) : "—";
+}
+
+/** YYYY-MM-DD in Palatka, valid for `<time dateTime>` and safe to compare as a string. */
+export function isoDay(value: string | Date | null | undefined): string | undefined {
+  const d = asDate(value);
+  return d ? isoDate.format(d) : undefined;
 }
 
 export function formatNumber(value: number | null | undefined): string {
