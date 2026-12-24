@@ -236,7 +236,7 @@ export const SEED_UPDATES: {
   {
     projectSlug: "b-and-r-east-palatka-pud",
     title: "Dec 8 BOCC: East Palatka Horton PUD continued to Jan 22, 2027",
-    body: "At the Dec 8, 2026 Putnam BOCC meeting, commissioners left PUD26-000006 / draft Ordinance 2026-022 pending after the first of two public hearings and voted to bring the East River Estates proposal back on Jan 22, 2027 at 9 a.m. D.R. Horton asked for up to 165 fee-simple homes and 4,500 sq ft lots; Planning Commission had recommended a 160-unit / 5,000 sq ft cap with Phase 1 turn lanes. No ordinance was adopted and there is no recorded plat or sales opening. Palatka Daily News covered the continuance on Dec 11, 2026.",
+    body: "At the Dec 8, 2026 Putnam BOCC meeting, commissioners left PUD26-000006 / draft Ordinance 2026-022 pending after the first of two public hearings and voted to bring the East River Estates proposal back on Jan 22, 2027. D.R. Horton asked for up to 165 fee-simple homes and 4,500 sq ft lots; Planning Commission had recommended a 160-unit / 5,000 sq ft cap with Phase 1 turn lanes. No ordinance was adopted and there is no recorded plat or sales opening. Palatka Daily News covered the continuance on Dec 11, 2026.",
     kind: "whats_new",
     sourceLabel:
       "Palatka Daily News — https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/",
@@ -412,6 +412,33 @@ export const SEED_UPDATES: {
     sourceLabel:
       "SJRWMD staff report 207005-2 — https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_9005151",
     createdAt: "2026-12-23T14:06:00.000Z",
+  },
+  {
+    projectSlug: "nobles-crossing",
+    title: "Nobles Crossing: 2025 permit opens Lots 2 and 3 for homes",
+    body: "New to this site on Dec 24. SJRWMD issued permit 97645-3 to Nobles Crossing, LLC on Nov 21, 2025. It released a conservation easement on Lots 2 and 3 so they can be built on, and split the old recreation area into Lots 26 and 27. The subdivision was first permitted for 26 lots in 2006. The permit is not a sales listing: the builder page still showed Sold Out / New Releases Coming Soon on Dec 24.",
+    kind: "whats_new",
+    sourceLabel:
+      "SJRWMD staff report 97645-3 — https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8691021",
+    createdAt: "2026-12-24T13:21:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Palatka swears in a new mayor and commissioners Jan 4, before the water vote",
+    body: "The City’s meeting portal lists a Jan 4, 2027 commission meeting to swear in the newly elected mayor and city commissioners. Staff recommended the final vote on Ordinance 2026-47, the temporary pause on new City water connections, for Jan 14. No agenda is posted for either meeting yet. Under the draft, homes already connected to City water are exempt if their water use does not increase.",
+    kind: "whats_new",
+    sourceLabel:
+      "City of Palatka CivicClerk event 1500 — https://palatkafl.portal.civicclerk.com/event/1500/overview",
+    createdAt: "2026-12-24T13:22:00.000Z",
+  },
+  {
+    projectSlug: "b-and-r-east-palatka-pud",
+    title: "East River Road hearing: reported Jan 22 date is not on the county calendar",
+    body: "News reports say Putnam commissioners continued PUD26-000006 (BNR / D.R. Horton) from Dec 8 to Jan 22, 2027. As of Dec 24 the county calendar lists no Jan 22 meeting. It shows regular commission meetings on Tuesday, Jan 12 and Tuesday, Jan 26, both at 9 a.m. Check the posted agenda or call the county before you go. The rezoning has not been approved.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County calendar: Jan 26 commission meeting — https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting/2027-01-26/",
+    createdAt: "2026-12-24T13:23:00.000Z",
   },
 ];
 

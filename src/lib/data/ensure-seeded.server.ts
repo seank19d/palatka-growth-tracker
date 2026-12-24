@@ -161,7 +161,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-23T14:06:00.000Z",
+    "2026-12-24T13:23:00.000Z",
   ]);
 
   await sql.query(
@@ -666,10 +666,23 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     [
       "BOCC first reading scheduled (Meeting 1 of 2)",
       "BOCC continues first reading to Jan 22, 2027",
-      "Dec 8, 2026 BOCC left PUD26-000006 / draft Ordinance 2026-022 pending after Meeting 1 of 2 and voted to return Jan 22, 2027 at 9 a.m. Horton asked for up to 165 homes / 4,500 sq ft lots; no ordinance adopted.",
+      "Dec 8, 2026 BOCC left PUD26-000006 / draft Ordinance 2026-022 pending after Meeting 1 of 2 and voted to return Jan 22, 2027. Horton asked for up to 165 homes / 4,500 sq ft lots; no ordinance adopted.",
       "Palatka Daily News Dec 11, 2026",
       "https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/",
     ],
+  );
+  // No cited source gives a 9 a.m. start, and the county calendar lists no Jan 22 meeting.
+  await sql.query(
+    `update project_milestones
+     set body = replace(body, 'Jan 22, 2027 at 9 a.m.', 'Jan 22, 2027.')
+     where title = $1 and body like '%Jan 22, 2027 at 9 a.m.%'`,
+    ["BOCC continues first reading to Jan 22, 2027"],
+  );
+  await sql.query(
+    `update project_updates
+     set body = replace(body, 'Jan 22, 2027 at 9 a.m.', 'Jan 22, 2027.')
+     where title = $1 and body like '%Jan 22, 2027 at 9 a.m.%'`,
+    ["Dec 8 BOCC: East Palatka Horton PUD continued to Jan 22, 2027"],
   );
   await sql.query(
     `update project_milestones
@@ -686,9 +699,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-23T14:06:00.000Z'
+     set value = '2026-12-24T13:23:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-23T14:06:00.000Z')`,
+       and (value is null or value < '2026-12-24T13:23:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already
