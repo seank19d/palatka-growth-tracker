@@ -972,7 +972,7 @@ export const PUNCH: KitDef = {
     {
       question: "Is The Collection still selling?",
       answer:
-        "Yes, as of the files this site reviews. Century Complete lists The Collection as selling (sales address 2706 Cecille Ave on a December 24, 2026 check), inside Palatka city. Plan prices start at about $214,990 (Dec 24, 2026 check). Confirm with the builder.",
+        "Yes, as of the files this site reviews. Century Complete lists The Collection as selling (sales address 2706 Cecille Ave on a December 25, 2026 check), inside Palatka city. Plan prices start at about $214,990 (Dec 25, 2026 check). Confirm with the builder.",
     },
     {
       question: "What about Alford Farms?",
