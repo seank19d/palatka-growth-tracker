@@ -1,3 +1,4 @@
+import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
 import type { Confidence, OfficialLink, ProjectStatus } from "@/lib/types";
 
 export type SeedProject = {
@@ -160,8 +161,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     acres: null,
     lotsCurrent: null,
     lotsRezoning: null,
-    unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft) from about $214,990 (Lanier II). As of a December 24, 2026 builder-page recheck, the community header showed “Starting from $266,990,” and available quick move-in inventory included 256 Mango Dr at $266,990 and 264 Mango Dr at $270,990 (Cabot). 1408 Carr St (Briscoe) is now marked Sold. Directions address: 2706 Cecille Ave. Verify live — prices and lots change.",
+    unitsNote: COLLECTION_UNITS_NOTE,
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete",
@@ -175,9 +175,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
-    latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 24, 2026) shows a directions address at 2706 Cecille Ave, and the community header now reads “Starting from $266,990,” compared with about $214,990 on the Dec 16–19 checks. One-story plan asks are unchanged at about $214,990–$239,990 (Lanier II from $214,990, Briscoe from $229,990, Abernathy from $239,990). Two quick move-in homes are listed on Mango Dr: 256 Mango (Lot 0017) at $266,990 and 264 Mango (Lot 0018) at $270,990 (both Cabot, est. Feb. move-in). 1408 Carr St (Briscoe), pending since the Dec 16 check, is now marked Sold and no longer appears on the community page. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    latestSummaryAt: "2026-12-24T13:20:00.000Z",
+    latestSummary: COLLECTION_SUMMARY,
+    latestSummaryAt: "2026-12-25T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -238,6 +237,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/2615-1408-carr-st/",
       },
+      {
+        occurredOn: "2026-12-25",
+        title: "1208 S 12th St listed at $285,990",
+        body: "Builder page recheck: a third quick move-in home is listed. 1208 S 12th St (Lot 0020) is a Berkshire plan with 4 beds, 2.5 baths and 1,965 sq ft, with an estimated March move-in. It was not on the page on Dec 24.",
+        sourceLabel: "Century Complete lot page",
+        sourceUrl:
+          "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0020-1208-s-12th-st/",
+      },
     ],
   },
   {
@@ -252,7 +259,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 24, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 25, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete (builder); Nobles Crossing, LLC (SJRWMD permit holder)",
@@ -275,8 +282,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 24, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
-    latestSummaryAt: "2026-12-24T13:20:00.000Z",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 25, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
+    latestSummaryAt: "2026-12-25T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -476,7 +483,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     ],
     latestSummary:
       "PUD26-000006 (BNR Palatka LLC; agent Crain T. Rogers / D.R. Horton, Inc.) — about 55.5 acres at Putnam County Blvd / East River Road / W. Louis Broer Rd — went to Putnam BOCC on Dec 8, 2026 as Meeting 1 of 2 under draft Ordinance 2026-022. Commissioners continued the hearing to Jan 22, 2027 after questions on turn lanes, pedestrian crossings, lot size, and who pays for road work. The county calendar lists no Jan 22 meeting, only regular meetings on Jan 12 and Jan 26, so confirm the date with the county. Horton asked for up to 165 homes and 4,500 sq ft lots; Planning Commission (Nov 4, 2026) had recommended a 160-unit / 5,000 sq ft / 50-foot-lot cap with Phase 1 turn lanes. No ordinance adopted, no recorded plat, not selling. SJRWMD issued permit 232741-1 (East River Estates) to BNR Palatka on Jan 15, 2026 for an earlier plan of 160 residential rental lots on 40.5 acres; the District file shows no later permit for the current single-family request. Separate from Alford Farms and from Fullwood Wright PUD26-000003.",
-    latestSummaryAt: "2026-12-24T13:20:00.000Z",
+    latestSummaryAt: "2026-12-25T13:20:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,

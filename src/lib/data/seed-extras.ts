@@ -1,3 +1,4 @@
+import { COLLECTION_NOW } from "./collection-homes";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
 export const SEED_PRODUCTS: {
@@ -356,7 +357,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "Are there new construction homes for sale in Palatka right now?",
     answer:
-      "The Collection at Palatka (Century Complete directions address 2706 Cecille Ave as of a December 24, 2026 builder-page check) is listed as selling, with plan asks from about $214,990 and available quick move-in homes at 256 and 264 Mango Dr. The community header now shows “Starting from $266,990,” which matches 256 Mango Dr. 1408 Carr St is now marked Sold. Nobles Crossing (157 Newcastle Road) still shows plan asks from about $304,990 but also showed a “Sold Out / New Releases Coming Soon” banner — confirm live inventory before planning a closing. Alford Farms in East Palatka is not selling lots in the public record this site reviews.",
+      `${COLLECTION_NOW} Nobles Crossing (157 Newcastle Road) still shows plan asks from about $304,990 but also showed a “Sold Out / New Releases Coming Soon” banner — confirm live inventory before planning a closing. Alford Farms in East Palatka is not selling lots in the public record this site reviews.`,
     sortOrder: 1,
   },
   {

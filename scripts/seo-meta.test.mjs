@@ -380,10 +380,6 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
   assert.match(meta, /Jan 13 Planning on calendar/);
   assert.match(meta, /Ord\. 2026-47 still first reading only/);
 
-  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
-  assert.match(voice, /from about \$214,990/);
-  assert.match(voice, /pending since the Dec 16 check, is now marked Sold/);
-
   const putnam = readFileSync(
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
@@ -427,10 +423,6 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
   assert.match(meta, /256 Mango Dr \(Lot 0017\) at \$266,990/);
   assert.match(meta, /264 Mango Dr \(Lot 0018\) at \$270,990/);
 
-  const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
-  assert.match(voice, /256 Mango/);
-  assert.match(voice, /\$266,990/);
-  assert.match(voice, /rechecked Dec (1[89]|2[0-9]), 2026/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /256 & 264 Mango Dr listed available/);
@@ -467,7 +459,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.doesNotMatch(hub, /is on the Dec 8 BOCC agenda as Meeting 1 of 2/);
 
   const decide = readFileSync(join(root, "src/lib/decide.ts"), "utf8");
-  assert.match(decide, /256 and 264 Mango Dr \(Dec (19|2[0-9]), 2026 check\)/);
+  assert.match(decide, /\$\{COLLECTION_NOW\}/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /slug: "nobles-crossing"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
@@ -497,7 +489,6 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(meta, /2026-12-20T13:30:00\.000Z/);
 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
-  assert.match(voice, /community header now reads .Starting from \$266,990/);
   assert.match(voice, /rechecked Dec 2[0-9], 2026/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
@@ -505,10 +496,10 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(projects, /occurredOn: "2026-12-20"/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
-  assert.match(slug, /header shows starting from \$266,990, matching 256 Mango Dr/);
+  assert.match(slug, /Three quick move-in homes from \$266,990/);
 
   const extras = readFileSync(join(root, "src/lib/data/seed-extras.ts"), "utf8");
-  assert.match(extras, /header now shows .Starting from \$266,990,. which matches 256 Mango Dr/);
+  assert.match(extras, /\$\{COLLECTION_NOW\}/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   assert.match(ensure, /2026-12-2[0-9]T1[34]:/);
@@ -610,7 +601,7 @@ test("round-twenty-four adds Davis Park and Cypress Landing with matching voice 
     assert.notEqual(start, -1, `${slug} missing`);
     return src.slice(start).match(/latestSummary:\s*"([^"]+)"/)[1];
   };
-  for (const slug of ["davis-park", "cypress-landing", "collection-at-palatka", "nobles-crossing"]) {
+  for (const slug of ["davis-park", "cypress-landing", "nobles-crossing"]) {
     assert.equal(summaryFor(projects, slug), summaryFor(voice, slug), `${slug} copy drifted`);
   }
   assert.match(projects, /slug: "davis-park"[\s\S]*?lotsCurrent: 55[\s\S]*?sjrwmdFile: "207005-2"/);
@@ -623,9 +614,8 @@ test("round-twenty-four adds Davis Park and Cypress Landing with matching voice 
   assert.match(projects, /slug: "b-and-r-east-palatka-pud"[\s\S]*?sjrwmdFile: "232741-1"/);
 });
 
-test("round-twenty-four Carr St sold, no stale pending copy", () => {
+test("Collection inventory copy comes only from the shared module", () => {
   for (const rel of [
-    "src/lib/data/voice-card-summaries.ts",
     "src/lib/data/project-faqs.ts",
     "src/lib/data/seed-extras.ts",
     "src/lib/decide.ts",
@@ -633,8 +623,8 @@ test("round-twenty-four Carr St sold, no stale pending copy", () => {
     "src/routes/developments/index.tsx",
   ]) {
     const src = readFileSync(join(root, rel), "utf8");
-    assert.match(src, /1408 Carr St[^.]*marked Sold/, rel);
-    assert.doesNotMatch(src, /1408 Carr St[^.]*(Pending|Already Taken)/, rel);
+    assert.match(src, /\$\{COLLECTION_NOW\}/, rel);
+    assert.doesNotMatch(src, /Mango Dr|1408 Carr St/, rel);
   }
   const kits = readFileSync(join(root, "src/lib/kits.ts"), "utf8");
   assert.doesNotMatch(kits, /\$199k/);

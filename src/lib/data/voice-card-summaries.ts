@@ -1,4 +1,6 @@
 /** Inviteful card summaries pinned so automation digests cannot re-bot them. */
+import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
+
 export const VOICE_CARD_SUMMARIES: {
   slug: string;
   latestSummary: string;
@@ -28,10 +30,8 @@ export const VOICE_CARD_SUMMARIES: {
   },
   {
     slug: "collection-at-palatka",
-    latestSummary:
-      "The Collection at Palatka by Century Complete is listed as selling. The builder page (rechecked Dec 24, 2026) shows a directions address at 2706 Cecille Ave, and the community header now reads “Starting from $266,990,” compared with about $214,990 on the Dec 16–19 checks. One-story plan asks are unchanged at about $214,990–$239,990 (Lanier II from $214,990, Briscoe from $229,990, Abernathy from $239,990). Two quick move-in homes are listed on Mango Dr: 256 Mango (Lot 0017) at $266,990 and 264 Mango (Lot 0018) at $270,990 (both Cabot, est. Feb. move-in). 1408 Carr St (Briscoe), pending since the Dec 16 check, is now marked Sold and no longer appears on the community page. Prices and lots change on the builder site. Alford Farms on SR 207 remains a Putnam PUD file with an issued SJRWMD ERP and no recorded plat.",
-    unitsNote:
-      "Century Complete lists three one-story floor plans (about 1,114–1,290 sq ft) from about $214,990 (Lanier II). As of a December 24, 2026 builder-page recheck, the community header showed “Starting from $266,990,” and available quick move-in inventory included 256 Mango Dr at $266,990 and 264 Mango Dr at $270,990 (Cabot). 1408 Carr St (Briscoe) is now marked Sold. Directions address: 2706 Cecille Ave. Verify live — prices and lots change.",
+    latestSummary: COLLECTION_SUMMARY,
+    unitsNote: COLLECTION_UNITS_NOTE,
     locationLabel: "2706 Cecille Ave / Carr Street area, Palatka",
     lat: 29.6534,
     lng: -81.6459,
@@ -50,9 +50,9 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "nobles-crossing",
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 24, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 25, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
     unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 24, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 25, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     locationLabel: "157 Newcastle Road, Palatka",
     acres: 38.62,
     developer: "Century Complete (builder); Nobles Crossing, LLC (SJRWMD permit holder)",

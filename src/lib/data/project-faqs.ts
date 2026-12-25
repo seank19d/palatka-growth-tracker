@@ -1,3 +1,5 @@
+import { COLLECTION_NOW } from "./collection-homes";
+
 export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
   "alford-farms": [
     {
@@ -45,7 +47,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are there new construction homes for sale in Palatka right now?",
       answer:
-        "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave on a December 24, 2026 builder-page check), with plan asks from about $214,990 and available quick move-in homes at 256 Mango Dr ($266,990) and 264 Mango Dr ($270,990). The community header now shows Starting from $266,990. 1408 Carr St is now marked Sold. Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Both differ from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.",
+        `${COLLECTION_NOW} Nobles Crossing still shows plan asks from about $304,990 but also showed a sold-out / new-releases banner — verify live inventory. Both differ from Alford Farms in East Palatka, which has an issued SJRWMD ERP but no recorded plat and is not selling lots.`,
     },
     {
       question: "Who builds The Collection at Palatka?",
@@ -58,7 +60,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Nobles Crossing selling homes in Palatka?",
       answer:
-        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 24, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
+        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 25, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
     },
     {
       question: "Could more homes be built at Nobles Crossing?",
@@ -96,7 +98,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "When is the next county hearing on the BNR / Horton rezoning?",
       answer:
-        "News reports say commissioners continued it to January 22, 2027. As of December 24, 2026 the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.",
+        "News reports say commissioners continued it to January 22, 2027, and an AI-generated record of the December 8 meeting gives a 9 a.m. start. As of December 25, 2026 the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.",
     },
     {
       question: "Does the BNR site already have a water management permit?",

@@ -161,7 +161,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-24T13:23:00.000Z",
+    "2026-12-25T13:22:00.000Z",
   ]);
 
   await sql.query(
@@ -671,19 +671,22 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
       "https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/",
     ],
   );
-  // No cited source gives a 9 a.m. start, and the county calendar lists no Jan 22 meeting.
+  // The county retired this URL. Rows outside SEED_PROJECTS never get their links refreshed above.
+  const planningUrls = [
+    "https://www.putnam-fl.gov/241/Planning-Zoning",
+    "https://www.putnam-fl.gov/departments/development-services/planning-and-zoning/",
+  ];
   await sql.query(
-    `update project_milestones
-     set body = replace(body, 'Jan 22, 2027 at 9 a.m.', 'Jan 22, 2027.')
-     where title = $1 and body like '%Jan 22, 2027 at 9 a.m.%'`,
-    ["BOCC continues first reading to Jan 22, 2027"],
+    `update project_milestones set source_url = $2 where source_url = $1`,
+    planningUrls,
   );
   await sql.query(
-    `update project_updates
-     set body = replace(body, 'Jan 22, 2027 at 9 a.m.', 'Jan 22, 2027.')
-     where title = $1 and body like '%Jan 22, 2027 at 9 a.m.%'`,
-    ["Dec 8 BOCC: East Palatka Horton PUD continued to Jan 22, 2027"],
+    `update projects
+     set official_links = replace(official_links::text, $1, $2)::jsonb, updated_at = now()
+     where position($1 in official_links::text) > 0`,
+    planningUrls,
   );
+
   await sql.query(
     `update project_milestones
      set title = $2, body = $3, source_label = $4, source_url = $5
@@ -699,9 +702,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-24T13:23:00.000Z'
+     set value = '2026-12-25T13:22:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-24T13:23:00.000Z')`,
+       and (value is null or value < '2026-12-25T13:22:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already

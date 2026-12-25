@@ -110,7 +110,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
         <p className="mt-1 text-muted">
           Commission advanced the temporary potable-water capacity / connection pause on first
           reading. Staff recommended a second reading and public hearing on Jan 14, 2027; it is not
-          final unless adopted then. Dec 10 minutes were still unposted as of Dec 24, 2026.{" "}
+          final unless adopted then. Dec 10 minutes were still unposted as of Dec 25, 2026.{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1488/files"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -156,12 +156,23 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
   },
   {
     date: "2027-01-04",
-    title: "City of Palatka — new mayor and commissioners sworn in",
+    title: "7:30 p.m. · City of Palatka — new mayor and commissioners sworn in",
     body: (
       <>
         <p className="mt-1 text-muted">
-          The City’s portal lists this as an official commission meeting to swear in the newly
-          elected mayor and city commissioners. No agenda is posted yet.{" "}
+          Mayor-Elect Karl N. Flagg and Commissioners-Elect Justin Campbell and James Norwood take
+          their oaths at the Florida School of the Arts theater, 5001 St. Johns Ave, Palatka. No
+          agenda is posted yet.{" "}
+          <a
+            href="https://palatkafl.portal.civicclerk.com/event/1488/files"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            City Dec 10 packet
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>{" "}
+          (page 740) ·{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1500/overview"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -182,7 +193,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
     body: (
       <>
         <p className="mt-1 text-muted">
-          No agenda posted as of Dec 24, 2026.{" "}
+          No agenda posted as of Dec 25, 2026.{" "}
           <a
             href="https://www.putnam-fl.gov/event/port-authority-bocc-meeting/2027-01-12/"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -262,7 +273,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
         <p className="mt-1 text-muted">
           Staff recommended this date for the second reading and public hearing on the City water
           pause. If adopted, it takes effect immediately. CivicClerk event 1499 had no agenda files
-          as of Dec 24, 2026.{" "}
+          as of Dec 25, 2026.{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1499"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -292,9 +303,19 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
             PUD26-000006
           </Link>{" "}
           / draft Ordinance 2026-022 (BNR / Horton East River Estates) to this date after the first
-          of two public hearings, according to news reports. As of Dec 24, 2026 the county calendar
-          lists no Jan 22 meeting, only regular meetings on Jan 12 and Jan 26. Confirm with the
-          county before you go.{" "}
+          of two public hearings, according to news reports. An AI-generated record of the meeting
+          gives a 9 a.m. start. As of Dec 25, 2026 the county calendar lists no Jan 22 meeting, only
+          regular meetings on Jan 12 and Jan 26. Confirm with the county before you go.{" "}
+          <a
+            href="https://citizenportal.ai/source/12882175/putnam-county-fl-board-of-county-commission-meeting-12-8-26"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Citizen Portal meeting record
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .{" "}
           <a
             href="https://www.palatkadailynews.com/articles/local-news/board-seeks-changes-before-2nd-hearing-about-east-palatka-subdivision/"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -325,7 +346,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
     body: (
       <>
         <p className="mt-1 text-muted">
-          No agenda posted as of Dec 24, 2026. Check it for{" "}
+          No agenda posted as of Dec 25, 2026. Check it for{" "}
           <Link
             to="/developments/$slug"
             params={{ slug: "b-and-r-east-palatka-pud" }}
@@ -453,7 +474,7 @@ function PutnamCountyTrackerPage() {
         </h2>
         <p className="mt-2 text-base text-muted">
           Next dates first, then past outcomes. Agenda postings are not final votes. Rechecked Dec
-          24, 2026.
+          25, 2026.
         </p>
         <h3 className="mt-6 font-display text-xl font-semibold">Upcoming dates</h3>
         {upcoming.length ? (
@@ -496,7 +517,9 @@ function PutnamCountyTrackerPage() {
               {p.latestSummaryAt ? (
                 <p className="mt-1 text-sm text-subtle">
                   Verified{" "}
-                  <time dateTime={isoDay(p.latestSummaryAt)}>{formatDateShort(p.latestSummaryAt)}</time>
+                  <time dateTime={isoDay(p.latestSummaryAt)}>
+                    {formatDateShort(p.latestSummaryAt)}
+                  </time>
                 </p>
               ) : null}
             </li>

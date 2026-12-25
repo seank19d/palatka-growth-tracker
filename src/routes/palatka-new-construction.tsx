@@ -8,6 +8,7 @@ import {
   formatFreshnessLine,
   summarizeFreshness,
 } from "@/lib/data/freshness";
+import { COLLECTION_NOW } from "@/lib/data/collection-homes";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
 import { formatDateShort, shortCardBlurb, isoDay } from "@/lib/format";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
@@ -18,7 +19,7 @@ const PAGE_FAQS = [
   {
     question: "Which Palatka new-construction communities are listed as selling?",
     answer:
-      "Century Complete lists The Collection at Palatka as selling (directions address 2706 Cecille Ave; plan asks from about $214,990 as of a Dec 24, 2026 builder-page check; community header Starting from $266,990; available quick move-in homes at 256 and 264 Mango Dr; 1408 Carr St now marked Sold). Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.",
+      `${COLLECTION_NOW} Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.`,
   },
   {
     question: "Is Alford Farms selling in Palatka?",

@@ -16,6 +16,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { STATUS_META } from "@/lib/constants";
+import { COLLECTION_CHECKED, COLLECTION_HOMES } from "@/lib/data/collection-homes";
 import { PROJECT_FAQS } from "@/lib/data/project-faqs";
 import { formatDateShort, formatNumber } from "@/lib/format";
 import { fetchProjectPage } from "@/lib/data/api";
@@ -60,13 +61,13 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Century Complete lists The Collection as selling (directions 2706 Cecille Ave). Plan asks from about $214,990; on Dec 24, 2026 the community header shows starting from $266,990, matching 256 Mango Dr. Verify live. Independent tracker, not the builder.",
+                "Three quick move-in homes from $266,990 on the builder page Dec 25, 2026. Floor plans start at $214,990. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 24, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 25, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
@@ -193,7 +194,7 @@ function ProjectPage() {
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
           Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
-          about $305k, but a Dec 24, 2026 builder-page recheck still showed “Sold Out / New
+          about $305k, but a Dec 25, 2026 builder-page recheck still showed “Sold Out / New
           Releases Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
@@ -294,6 +295,41 @@ function ProjectPage() {
             : STATUS_META[project.status].hint}
         </p>
       </div>
+
+      {project.slug === "collection-at-palatka" ? (
+        <section className="mt-8" aria-labelledby="homes-listed">
+          <h2 id="homes-listed" className="font-display text-2xl font-semibold">
+            Quick move-in homes
+          </h2>
+          <p className="mt-1 text-base text-muted">
+            From the builder page on {COLLECTION_CHECKED}. Move-in months are the builder’s estimates.
+          </p>
+          <ul className="mt-4 grid gap-3 md:grid-cols-3">
+            {COLLECTION_HOMES.map((home) => (
+              <li key={home.address} className="border border-border bg-card px-4 py-3">
+                <p className="text-lg font-medium">{home.address}</p>
+                <p className="mt-1 text-lg tabular-nums">{home.price}</p>
+                <p className="mt-1 text-base text-muted">
+                  {home.plan} plan: {home.size}
+                </p>
+                <p className="text-base text-muted">Move-in: {home.moveIn}</p>
+                <a
+                  href={home.url}
+                  className="mt-2 inline-block font-medium text-primary underline-offset-4 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Builder listing
+                  <span className="sr-only">
+                    {" "}
+                    for {home.address} (opens in a new tab)
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {project.slug === "collection-at-palatka" || project.slug === "nobles-crossing" ? (
         <aside
