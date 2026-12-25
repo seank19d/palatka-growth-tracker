@@ -440,6 +440,33 @@ export const SEED_UPDATES: {
       "Putnam County calendar: Jan 26 commission meeting — https://www.putnam-fl.gov/event/board-of-county-commissioners-meeting/2027-01-26/",
     createdAt: "2026-12-24T13:23:00.000Z",
   },
+  {
+    projectSlug: "b-and-r-east-palatka-pud",
+    title: "East River Road: meeting record says Jan 22 at 9 a.m., still not on the county calendar",
+    body: "An AI-generated Citizen Portal record of the Dec 8 meeting says Putnam commissioners voted to bring PUD26-000006 (BNR / D.R. Horton) back Jan 22, 2027 at 9 a.m. As of Dec 25 the county calendar still lists no Jan 22 meeting, only regular meetings on Jan 12 and Jan 26, and no 2027 commission agenda is posted. Confirm the date with the county before you go.",
+    kind: "whats_new",
+    sourceLabel:
+      "Citizen Portal record of the Dec 8 meeting — https://citizenportal.ai/source/12882175/putnam-county-fl-board-of-county-commission-meeting-12-8-26",
+    createdAt: "2026-12-25T13:20:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Palatka’s Jan 4 swearing-in is at 7:30 p.m. at the Florida School of the Arts",
+    body: "The City’s Dec 10 packet sets the Jan 4, 2027 meeting for 7:30 p.m. at the Florida School of the Arts theater, 5001 St. Johns Ave, Palatka. Mayor-Elect Karl N. Flagg and Commissioners-Elect Justin Campbell and James Norwood take their oaths then. Staff recommended the final vote on Ordinance 2026-47, the pause on new City water connections, for Jan 14. As of Dec 25 no agenda is posted for either meeting.",
+    kind: "whats_new",
+    sourceLabel:
+      "City of Palatka Dec 10 packet, page 740 — https://palatkafl.portal.civicclerk.com/event/1488/files",
+    createdAt: "2026-12-25T13:21:00.000Z",
+  },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "The Collection adds a third quick move-in home: 1208 S 12th St at $285,990",
+    body: "Century Complete now lists 1208 S 12th St (Lot 0020), a Berkshire plan with 4 beds, 2.5 baths and 1,965 sq ft, with an estimated March move-in. It was not on the community page on Dec 24. 256 Mango Dr ($266,990) and 264 Mango Dr ($270,990) are still listed, and floor plans still start at $214,990. Nobles Crossing still shows Sold Out / New Releases Coming Soon.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — 1208 S 12th St — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0020-1208-s-12th-st/",
+    createdAt: "2026-12-25T13:22:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
