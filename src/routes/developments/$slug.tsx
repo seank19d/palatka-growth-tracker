@@ -61,13 +61,13 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Three quick move-in homes from $266,990 on the builder page Dec 25, 2026. Floor plans start at $214,990. Independent tracker, not the builder.",
+                "Three quick move-in homes from $266,990 on the builder page Dec 26, 2026. Floor plans start at $214,990. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 25, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 26, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
@@ -89,9 +89,9 @@ export const Route = createFileRoute("/developments/$slug")({
                     }
                   : p.slug === "fairway-estates"
                     ? {
-                        title: "Fairway Estates Palatka: recorded plat status",
+                        title: "Fairway Estates Palatka: six-lot recorded plat",
                         description:
-                          "Fairway Estates, City of Palatka: recorded plat at Plat Book 7 / Page 17. City Commission accepted the final plat (Res 2025-R-32). Not listed as selling here.",
+                          "Fairway Estates at Moseley Ave, Palatka: six single-family lots, Plat Book 7 / Page 17 (Res 2025-R-32). No homes on record or for sale as of Dec 26, 2026.",
                       }
                     : p.slug === "davis-park"
                       ? {
@@ -194,7 +194,7 @@ function ProjectPage() {
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
           Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
-          about $305k, but a Dec 25, 2026 builder-page recheck still showed “Sold Out / New
+          about $305k, but a Dec 26, 2026 builder-page recheck still showed “Sold Out / New
           Releases Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (

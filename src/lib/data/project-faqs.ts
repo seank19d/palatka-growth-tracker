@@ -60,7 +60,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Nobles Crossing selling homes in Palatka?",
       answer:
-        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 25, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
+        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 26, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
     },
     {
       question: "Could more homes be built at Nobles Crossing?",
@@ -98,7 +98,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "When is the next county hearing on the BNR / Horton rezoning?",
       answer:
-        "News reports say commissioners continued it to January 22, 2027, and an AI-generated record of the December 8 meeting gives a 9 a.m. start. As of December 25, 2026 the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.",
+        "News reports say commissioners continued it to January 22, 2027, and an AI-generated record of the December 8 meeting gives a 9 a.m. start. As of December 26, 2026 the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.",
     },
     {
       question: "Does the BNR site already have a water management permit?",
@@ -155,12 +155,12 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Beverly's Crossing the same as The Collection or Nobles Crossing?",
       answer:
-        "No. Collection and Nobles Crossing are Century Complete communities on the builder site — Collection is listed as selling; Nobles recently showed a sold-out / new-releases banner, so confirm inventory live. Beverly's Crossing is custom new construction on Peniel Church Road with an HOA entity on Sunbiz (N25000010683). Different product, different street.",
+        "No. Collection and Nobles Crossing are Century Complete communities on the builder site — Collection is listed as selling; Nobles recently showed a sold-out / new-releases banner, so confirm inventory live. Beverly's Crossing is a separate 16-lot subdivision of custom-built homes on Peniel Church Road, with its own homeowners' association on Sunbiz (N25000010683).",
     },
     {
       question: "Are Beverly's Crossing homes for sale?",
       answer:
-        "Listings have advertised custom build packages on Peniel Church Road lots, often from about $385,000. That is listing-level information — verify price, well/septic, and seller on the live MLS or builder sheet. This site is not a brokerage.",
+        "Two listings were active on December 26, 2026, at 263 and 267 Peniel Church Rd, each at $385,000. They are custom build packages, so that is a starting price for a home still to be built. Ask the listing agent what the price includes, and about water and septic, before you sign. This site is not a brokerage.",
     },
   ],
 
@@ -168,12 +168,17 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are Fairway Estates homes for sale?",
       answer:
-        "City Commission accepted the final plat on March 27, 2025 (Resolution 2025-R-32), and the Putnam clerk shows Fairway Estates at Plat Book 7, Page 17. A recorded plat is not the same as homes listed for sale. This page does not show inventory or prices until a builder listing or other primary source says so.",
+        "None turned up in this check on December 26, 2026. The final plat is recorded, but county parcel records show no building on any of the six lots. A recorded plat is not the same as homes listed for sale.",
+    },
+    {
+      question: "How many homes are planned at Fairway Estates?",
+      answer:
+        "Six. City Resolution 2025-R-32 and the City staff report both describe six single-family lots, at Moseley Avenue and Edgemoor Street.",
     },
     {
       question: "Is Fairway Estates the same as Fairway Crossing?",
       answer:
-        "No. The public records in this pack are for Fairway Estates. Fairway Crossing has no clerk or CivicClerk hit yet.",
+        "No. The plat and City files are all for Fairway Estates, which was first filed as Moseley Heights. No clerk or City meeting record turned up under the name Fairway Crossing.",
     },
     {
       question: "Who is the builder named in city files?",
@@ -181,6 +186,19 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
         "Covenant docs in the March 27, 2025 City Commission packet name A&M Home Builders, LLC.",
     },
   ],
+  "gilbert-road-tract": [
+    {
+      question: "Is a data center coming to Gilbert Road?",
+      answer:
+        "None is approved. The Palatka Daily News reported in April 2026 that no data-center application had been filed for the land. On September 8, 2026 the county adopted Ordinance 2026-014, a temporary moratorium on medium- and large-scale data centers. The paper reports that it covers data centers of 5 megawatts and up and runs until at least August 30, 2027.",
+    },
+    {
+      question: "Are homes planned on Gilbert Road?",
+      answer:
+        "No housing request turned up in the county files. The pending county request, CPA26-000004 and REZ26-000013, covers 220.97 acres for expanding the county wastewater plant.",
+    },
+  ],
+
   "east-river-road": [
     {
       question: "Is D.R. Horton building on East River Road?",

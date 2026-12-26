@@ -1,5 +1,11 @@
 /** Inviteful card summaries pinned so automation digests cannot re-bot them. */
 import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
+import {
+  BEVERLYS_SUMMARY,
+  BEVERLYS_UNITS_NOTE,
+  FAIRWAY_SUMMARY,
+  FAIRWAY_UNITS_NOTE,
+} from "./small-subdivisions";
 
 export const VOICE_CARD_SUMMARIES: {
   slug: string;
@@ -15,8 +21,8 @@ export const VOICE_CARD_SUMMARIES: {
   countyCase?: string | null;
   sjrwmdFile?: string | null;
   confidence?: string;
-  lat?: number;
-  lng?: number;
+  /** Only for rows that are not in SEED_PROJECTS, which carry their own date. */
+  checkedAt?: string;
 }[] = [
   {
     slug: "alford-farms",
@@ -33,14 +39,15 @@ export const VOICE_CARD_SUMMARIES: {
     latestSummary: COLLECTION_SUMMARY,
     unitsNote: COLLECTION_UNITS_NOTE,
     locationLabel: "2706 Cecille Ave / Carr Street area, Palatka",
-    lat: 29.6534,
-    lng: -81.6459,
     status: "selling",
   },
   {
     slug: "gilbert-road-tract",
     latestSummary:
-      "Gilbert Road is not a residential sales community. At the Dec 8, 2026 Putnam BOCC meeting, commissioners transmitted large-scale plan amendment CPA26-000004 (draft Ordinance 2026-023) to the state and moved companion rezoning REZ26-000013 (draft Ordinance 2026-024) to a later hearing for about 220.97 acres at 135 Gilbert Road — Agriculture to Public Facilities / AG to Public use, Heavy (P-2) to expand the county wastewater plant beyond 500,000 gpd. That is a Type 4 community facility, not homes for sale. The treatment-plant project was not approved at that stage.",
+      "Gilbert Road is not a residential sales community. At the Dec 8, 2026 Putnam BOCC meeting, commissioners transmitted large-scale plan amendment CPA26-000004 (draft Ordinance 2026-023) to the state and moved companion rezoning REZ26-000013 (draft Ordinance 2026-024) to a later hearing for about 220.97 acres at 135 Gilbert Road — Agriculture to Public Facilities / AG to Public use, Heavy (P-2) to expand the county wastewater plant beyond 500,000 gpd. That is a Type 4 community facility, not homes for sale. The treatment-plant project was not approved at that stage. A separate, privately marketed tract of about 1,300 acres on Gilbert Road drew talk of a data center. On September 8, 2026 the county adopted Ordinance 2026-014, a temporary moratorium on medium- and large-scale data centers.",
+    unitsNote:
+      "The 220.97 acres are four county-owned parcels in the wastewater plant request, not the privately marketed tract. The Palatka Daily News reported in April 2026 that no data-center application had been filed, and in September that the moratorium covers data centers of 5 megawatts and up until at least August 30, 2027.",
+    checkedAt: "2026-12-26T13:39:00.000Z",
     status: "concept",
     confidence: "watch",
     countyCase: "CPA26-000004 / REZ26-000013",
@@ -50,9 +57,9 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "nobles-crossing",
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 25, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 26, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
     unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 25, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 26, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     locationLabel: "157 Newcastle Road, Palatka",
     acres: 38.62,
     developer: "Century Complete (builder); Nobles Crossing, LLC (SJRWMD permit holder)",
@@ -61,9 +68,10 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "east-river-road",
     latestSummary:
-      "East River Road is no longer an orphan rumor file. PUD26-000006 (BNR / Horton) was continued by BOCC on Dec 8, 2026 to Jan 22, 2027 — Planning Commission still recommends a 160-unit cap; Horton asked for up to 165. Separately, Dec 9 Planning Commission unanimously recommended denial of PUD26-000003 (Fullwood Wright) on about 175 acres along East River Road / Fulwood Road (old River Bend Estates area); BOCC decides later. Use the dedicated project pages for case IDs; keep lot fields blank here.",
+      "Two rezoning requests are pending along East River Road in East Palatka, and neither is selling homes. PUD26-000006 (BNR / D.R. Horton) covers about 55.5 acres. The Planning Commission recommended a 160-unit cap, Horton asked for up to 165, and on December 8, 2026 commissioners continued the hearing to January 22, 2027. The county calendar still lists no January 22 meeting as of December 26, so confirm the date with the county. PUD26-000003 (Fullwood Wright) covers about 175 acres along East River Road and Fulwood Road, in the old River Bend Estates area. On December 9 the Planning Commission unanimously recommended denial; county commissioners make the final decision. Each request has its own page on this site.",
     unitsNote:
-      "Watch index only. Confirmed East River Road filings live on PUD26-000006 and PUD26-000003 pages — do not treat rumored unit counts as entitlements here.",
+      "This page is an index for the corridor. Unit counts are on the PUD26-000006 and PUD26-000003 pages, and none has been adopted by the county.",
+    checkedAt: "2026-12-26T13:39:00.000Z",
     status: "concept",
     confidence: "watch",
     lotsCurrent: null,
@@ -73,10 +81,18 @@ export const VOICE_CARD_SUMMARIES: {
   },
   {
     slug: "beverlys-crossing",
-    latestSummary:
-      "Beverly's Crossing shows up as custom new construction on Peniel Church Road in Palatka. Florida Sunbiz lists Beverly's Crossing Homeowner's Association, Inc. as active (document N25000010683, formed August 15, 2025). Multiple MLS-style listings advertise build packages from about $385,000 on well/septic lots — prices and plans change; verify on the live listing. This is a different product from Century Complete's Collection and Nobles Crossing.",
-    unitsNote:
-      "Custom new-construction lots on Peniel Church Road listed as Beverly's Crossing. Listings describe build packages advertised from about $385,000 — verify live on any listing and with the seller. Not Century Complete Collection/Nobles.",
+    latestSummary: BEVERLYS_SUMMARY,
+    unitsNote: BEVERLYS_UNITS_NOTE,
+    acres: 12.9,
+    lotsCurrent: 16,
+  },
+  {
+    slug: "fairway-estates",
+    latestSummary: FAIRWAY_SUMMARY,
+    unitsNote: FAIRWAY_UNITS_NOTE,
+    locationLabel: "Moseley Avenue and Edgemoor Street, Palatka",
+    acres: 2.17,
+    lotsCurrent: 6,
   },
   {
     slug: "b-and-r-east-palatka-pud",
@@ -94,8 +110,6 @@ export const VOICE_CARD_SUMMARIES: {
     lotsRezoning: null,
     builder: "D.R. Horton, Inc. (agent)",
     developer: "BNR Palatka LLC",
-    lat: 29.6755,
-    lng: -81.582,
   },
   {
     slug: "fulwood-wright-east-river",
@@ -112,8 +126,6 @@ export const VOICE_CARD_SUMMARIES: {
     lotsRezoning: null,
     builder: null,
     developer: "Fullwood Wright Properties, LLC",
-    lat: 29.682,
-    lng: -81.595,
   },
   {
     slug: "davis-park",

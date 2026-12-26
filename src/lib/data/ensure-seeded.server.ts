@@ -8,6 +8,7 @@ import {
   SEED_SOURCES,
   SEED_UPDATES,
 } from "./projects-catalog";
+import { PROJECT_PINS } from "./project-pins";
 import { VOICE_CARD_SUMMARIES } from "./voice-card-summaries";
 
 const globalRef = globalThis as typeof globalThis & {
@@ -161,7 +162,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-25T13:22:00.000Z",
+    "2026-12-26T13:42:00.000Z",
   ]);
 
   await sql.query(
@@ -313,7 +314,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
   // Stamp latest_summary_at from the matching seed project (never rewind to an older date).
   for (const row of VOICE_CARD_SUMMARIES) {
     const seedStamp =
-      SEED_PROJECTS.find((p) => p.slug === row.slug)?.latestSummaryAt ?? null;
+      SEED_PROJECTS.find((p) => p.slug === row.slug)?.latestSummaryAt ?? row.checkedAt ?? null;
     await sql.query(
       `update projects
        set latest_summary = $2,
@@ -332,8 +333,6 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
            county_case = coalesce($12, county_case),
            sjrwmd_file = coalesce($13, sjrwmd_file),
            confidence = coalesce($14, confidence),
-           lat = coalesce($15, lat),
-           lng = coalesce($16, lng),
            updated_at = now()
        where slug = $1
          and (
@@ -368,9 +367,16 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
         row.countyCase ?? null,
         row.sjrwmdFile ?? null,
         row.confidence ?? null,
-        row.lat ?? null,
-        row.lng ?? null,
       ],
+    );
+  }
+
+  for (const [slug, pin] of Object.entries(PROJECT_PINS)) {
+    await sql.query(
+      `update projects set lat = $2::float8, lng = $3::float8, updated_at = now()
+       where slug = $1
+         and (lat is distinct from $2::float8 or lng is distinct from $3::float8)`,
+      [slug, pin.lat, pin.lng],
     );
   }
 
@@ -494,6 +500,23 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
          or title ilike '%gradeview%'
          or title ilike '%remington%'
        )`,
+  );
+
+  await sql.query(
+    `insert into project_milestones (
+       project_id, occurred_on, title, body, source_url, source_label, sort_order
+     )
+     select id, '2026-09-08', $1, $2, $3, $4, 1 from projects p
+     where slug = 'gilbert-road-tract'
+       and not exists (
+         select 1 from project_milestones m where m.project_id = p.id and m.title = $1
+       )`,
+    [
+      "County pauses medium and large data centers",
+      "Putnam commissioners adopted Ordinance 2026-014, a temporary moratorium on medium- and large-scale data centers. The Palatka Daily News reports that it covers data centers of 5 megawatts and up and runs until at least August 30, 2027.",
+      "https://www.palatkadailynews.com/articles/local-news/temporary-data-center-ban-enacted-after-2nd-approval/",
+      "Palatka Daily News, September 2026",
+    ],
   );
 
   // Keep a single Gilbert Road What's New note (drop older duplicates).
@@ -702,9 +725,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-25T13:22:00.000Z'
+     set value = '2026-12-26T13:42:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-25T13:22:00.000Z')`,
+       and (value is null or value < '2026-12-26T13:42:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already
