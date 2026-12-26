@@ -467,6 +467,33 @@ export const SEED_UPDATES: {
       "Century Complete — 1208 S 12th St — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0020-1208-s-12th-st/",
     createdAt: "2026-12-25T13:22:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Eight project map pins corrected",
+    body: "On Dec 26 we checked the map pins against Putnam County parcel records and moved eight of them. Beverly’s Crossing was 4.8 miles off. Fairway Estates, The Collection, Alford Farms, American Gardens, Gilbert Road and the two East River Road rezoning sites were off by 0.7 to 1.7 miles. The address checker measures distance from these pins, so check your address again if you used it before.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County parcel map data — https://pamap.putnam-fl.gov/server/rest/services/CadastralData/MapServer/2",
+    createdAt: "2026-12-26T13:40:00.000Z",
+  },
+  {
+    projectSlug: "fairway-estates",
+    title: "Fairway Estates: six lots platted, no homes on record yet",
+    body: "The City’s final plat resolution (2025-R-32) and staff report describe six single-family lots on about 2.17 acres at Moseley Avenue and Edgemoor Street. This page had left the lot count blank. County parcel records checked Dec 26 show A&M Home Builders, LLC owning all six lots, with no building on record. No homes for sale turned up.",
+    kind: "whats_new",
+    sourceLabel:
+      "City of Palatka Resolution 2025-R-32 — https://palatkafl.portal.civicclerk.com/event/195/files/attachment/2663",
+    createdAt: "2026-12-26T13:41:00.000Z",
+  },
+  {
+    projectSlug: "beverlys-crossing",
+    title: "Beverly’s Crossing: 16 lots, two custom-build listings at $385,000",
+    body: "Two listings were active on Dec 26, at 263 and 267 Peniel Church Rd. Both are priced at $385,000 for a home still to be built, shown as 3 beds, 2 baths and 1,545 sq ft on 0.75 acre. County parcel records show 16 lots in the recorded plat (Map Book 7, Page 16) and no building on either listed lot. Two other lots sold as vacant land in September 2025 and March 2026 and now have homes on record.",
+    kind: "whats_new",
+    sourceLabel:
+      "Listing for 263 Peniel Church Rd, MLS 2112232 — https://www.welakarealty.com/property/2112232/",
+    createdAt: "2026-12-26T13:42:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
