@@ -61,7 +61,7 @@ export function summarizeFreshness(reports: FreshnessReport[]) {
   return {
     total: reports.length,
     ...counts,
-    staleSlugs: reports.filter((r) => r.grade === "stale").map((r) => r.slug),
+    staleNames: reports.filter((r) => r.grade === "stale").map((r) => r.name),
   };
 }
 
@@ -71,14 +71,14 @@ export function formatFreshnessLine(
   stalePreview = 4,
 ): string {
   const parts = [
-    `${summary.fresh} fresh`,
-    `${summary.aging} aging`,
-    `${summary.stale} stale`,
+    `in the last 14 days: ${summary.fresh}`,
+    `15–${FRESHNESS_STALE_DAYS} days ago: ${summary.aging}`,
+    `longer ago: ${summary.stale}`,
   ];
-  if (summary.unknown) parts.push(`${summary.unknown} unchecked`);
-  let line = `Data freshness: ${parts.join(" · ")}`;
-  if (summary.staleSlugs.length) {
-    line += ` (review: ${summary.staleSlugs.slice(0, stalePreview).join(", ")})`;
-  }
-  return `${line}.`;
+  if (summary.unknown) parts.push(`no date: ${summary.unknown}`);
+  const line = `Project files checked ${parts.join(" · ")}.`;
+  if (!summary.staleNames.length) return line;
+  const shown = summary.staleNames.slice(0, stalePreview).join(", ");
+  const more = summary.staleNames.length - stalePreview;
+  return `${line} Due for a recheck: ${shown}${more > 0 ? ` and ${more} more` : ""}.`;
 }

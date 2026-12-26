@@ -1,56 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const FRESHNESS_STALE_DAYS = 45;
-
-function gradeFreshness(age, staleDays = FRESHNESS_STALE_DAYS) {
-  if (age == null) return "unknown";
-  if (age <= 14) return "fresh";
-  if (age <= staleDays) return "aging";
-  return "stale";
-}
-
-function ageDays(iso, now) {
-  if (!iso) return null;
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return null;
-  return Math.floor((now - t) / (24 * 60 * 60 * 1000));
-}
-
-function buildFreshnessReport(projects, now, staleDays = FRESHNESS_STALE_DAYS) {
-  return projects.map((p) => {
-    const age = ageDays(p.latestSummaryAt, now);
-    return {
-      slug: p.slug,
-      ageDays: age,
-      grade: gradeFreshness(age, staleDays),
-    };
-  });
-}
-
-function summarizeFreshness(reports) {
-  const counts = { fresh: 0, aging: 0, stale: 0, unknown: 0 };
-  for (const r of reports) counts[r.grade] += 1;
-  return {
-    total: reports.length,
-    ...counts,
-    staleSlugs: reports.filter((r) => r.grade === "stale").map((r) => r.slug),
-  };
-}
-
-function formatFreshnessLine(summary, stalePreview = 4) {
-  const parts = [
-    `${summary.fresh} fresh`,
-    `${summary.aging} aging`,
-    `${summary.stale} stale`,
-  ];
-  if (summary.unknown) parts.push(`${summary.unknown} unchecked`);
-  let line = `Data freshness: ${parts.join(" · ")}`;
-  if (summary.staleSlugs.length) {
-    line += ` (review: ${summary.staleSlugs.slice(0, stalePreview).join(", ")})`;
-  }
-  return `${line}.`;
-}
+import {
+  buildFreshnessReport,
+  formatFreshnessLine,
+  gradeFreshness,
+  summarizeFreshness,
+} from "../src/lib/data/freshness.ts";
 
 test("gradeFreshness thresholds", () => {
   assert.equal(gradeFreshness(0), "fresh");
@@ -65,9 +21,9 @@ test("buildFreshnessReport flags stale source checks", () => {
   const now = Date.parse("2026-12-05T22:00:00.000Z");
   const reports = buildFreshnessReport(
     [
-      { slug: "collection-at-palatka", latestSummaryAt: "2026-12-05T20:00:00.000Z" },
-      { slug: "east-river-road", latestSummaryAt: "2026-01-20T12:00:00.000Z" },
-      { slug: "mystery", latestSummaryAt: null },
+      { slug: "collection-at-palatka", name: "The Collection at Palatka", latestSummaryAt: "2026-12-05T20:00:00.000Z" },
+      { slug: "east-river-road", name: "East River Road tract", latestSummaryAt: "2026-01-20T12:00:00.000Z" },
+      { slug: "mystery", name: "Mystery", latestSummaryAt: null },
     ],
     now,
   );
@@ -76,7 +32,7 @@ test("buildFreshnessReport flags stale source checks", () => {
   assert.equal(reports.find((r) => r.slug === "mystery").grade, "unknown");
   const summary = summarizeFreshness(reports);
   assert.equal(summary.stale, 1);
-  assert.deepEqual(summary.staleSlugs, ["east-river-road"]);
+  assert.deepEqual(summary.staleNames, ["East River Road tract"]);
 });
 
 test("formatFreshnessLine summarizes grades for landings", () => {
@@ -86,11 +42,16 @@ test("formatFreshnessLine summarizes grades for landings", () => {
     aging: 1,
     stale: 1,
     unknown: 0,
-    staleSlugs: ["east-river-road"],
+    staleNames: ["East River Road tract"],
   });
-  assert.match(line, /^Data freshness: 1 fresh · 1 aging · 1 stale/);
-  assert.match(line, /review: east-river-road/);
-  assert.match(line, /\.$/);
+  assert.equal(
+    line,
+    "Project files checked in the last 14 days: 1 · 15–45 days ago: 1 · longer ago: 1. Due for a recheck: East River Road tract.",
+  );
+  assert.match(
+    formatFreshnessLine({ total: 5, fresh: 0, aging: 0, stale: 5, unknown: 0, staleNames: [..."ABCDE"] }),
+    /Due for a recheck: A, B, C, D and 1 more\.$/,
+  );
 });
 
 test("freshness.ts is exported from the app data layer", async () => {
