@@ -12,7 +12,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PIPELINE_STATUSES, STATUS_META } from "@/lib/constants";
+import { isPipelineProject, STATUS_META } from "@/lib/constants";
 import { formatNumber } from "@/lib/format";
 import { fetchProjects } from "@/lib/data/api";
 import { ProjectFocusProvider } from "@/lib/project-focus";
@@ -76,7 +76,7 @@ function DevelopmentsPage() {
   const filtered = useMemo(() => {
     const list = projects.filter((p) => {
       if (filter === "all") return true;
-      if (filter === "pipeline") return PIPELINE_STATUSES.includes(p.status);
+      if (filter === "pipeline") return isPipelineProject(p);
       if (filter === "watch") return p.confidence === "watch";
       return p.area === filter;
     });
@@ -87,7 +87,7 @@ function DevelopmentsPage() {
     for (const f of FILTERS) {
       tally[f.id] = projects.filter((p) => {
         if (f.id === "all") return true;
-        if (f.id === "pipeline") return PIPELINE_STATUSES.includes(p.status);
+        if (f.id === "pipeline") return isPipelineProject(p);
         if (f.id === "watch") return p.confidence === "watch";
         return p.area === f.id;
       }).length;

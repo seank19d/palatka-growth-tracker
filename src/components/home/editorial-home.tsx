@@ -15,7 +15,7 @@ import { ProductBlock } from "@/components/guide/product-block";
 import { DigestSignupForm } from "@/components/leads/digest-signup-form";
 import {
   EXISTING_MARKET_SLUGS,
-  PIPELINE_STATUSES,
+  isPipelineProject,
   STATUS_META,
   STATUS_ORDER,
 } from "@/lib/constants";
@@ -33,7 +33,7 @@ const FILTERS: { key: Filter; label: string }[] = [
 ];
 function matchesFilter(p: Project, filter: Filter) {
   if (filter === "selling") return p.status === "selling" && !EXISTING_MARKET_SLUGS.has(p.slug);
-  if (filter === "pipeline") return PIPELINE_STATUSES.includes(p.status);
+  if (filter === "pipeline") return isPipelineProject(p);
   if (filter === "context") return EXISTING_MARKET_SLUGS.has(p.slug) || p.status === "built_out";
   return true;
 }

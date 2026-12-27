@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Kicker } from "@/components/brand/kicker";
 import { StatusBadge, ConfidenceBadge } from "@/components/projects/status-badge";
 import { JsonLd } from "@/components/json-ld";
-import { EXISTING_MARKET_SLUGS, PIPELINE_STATUSES } from "@/lib/constants";
+import { EXISTING_MARKET_SLUGS, isPipelineProject } from "@/lib/constants";
 import { fetchProjects } from "@/lib/data/api";
 import { formatDateShort, shortCardBlurb, isoDay } from "@/lib/format";
 import {
@@ -110,7 +110,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
         <p className="mt-1 text-muted">
           Commission advanced the temporary potable-water capacity / connection pause on first
           reading. Staff recommended a second reading and public hearing on Jan 14, 2027; it is not
-          final unless adopted then. Dec 10 minutes were still unposted as of Dec 26, 2026.{" "}
+          final unless adopted then. Dec 10 minutes were still unposted as of Dec 27, 2026.{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1488/files"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -193,7 +193,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
     body: (
       <>
         <p className="mt-1 text-muted">
-          No agenda posted as of Dec 26, 2026.{" "}
+          No agenda posted as of Dec 27, 2026.{" "}
           <a
             href="https://www.putnam-fl.gov/event/port-authority-bocc-meeting/2027-01-12/"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -273,7 +273,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
         <p className="mt-1 text-muted">
           Staff recommended this date for the second reading and public hearing on the City water
           pause. If adopted, it takes effect immediately. CivicClerk event 1499 had no agenda files
-          as of Dec 26, 2026.{" "}
+          as of Dec 27, 2026.{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1499"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -304,7 +304,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
           </Link>{" "}
           / draft Ordinance 2026-022 (BNR / Horton East River Estates) to this date after the first
           of two public hearings, according to news reports. An AI-generated record of the meeting
-          gives a 9 a.m. start. As of Dec 26, 2026 the county calendar lists no Jan 22 meeting, only
+          gives a 9 a.m. start. As of Dec 27, 2026 the county calendar lists no Jan 22 meeting, only
           regular meetings on Jan 12 and Jan 26. Confirm with the county before you go.{" "}
           <a
             href="https://citizenportal.ai/source/12882175/putnam-county-fl-board-of-county-commission-meeting-12-8-26"
@@ -346,7 +346,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
     body: (
       <>
         <p className="mt-1 text-muted">
-          No agenda posted as of Dec 26, 2026. Check it for{" "}
+          No agenda posted as of Dec 27, 2026. Check it for{" "}
           <Link
             to="/developments/$slug"
             params={{ slug: "b-and-r-east-palatka-pud" }}
@@ -407,7 +407,7 @@ function PutnamCountyTrackerPage() {
   const { projects, today } = Route.useLoaderData();
   const { upcoming, past } = splitHearings(HEARINGS, today);
   const pipeline = projects.filter(
-    (p) => PIPELINE_STATUSES.includes(p.status) || p.confidence === "watch",
+    (p) => isPipelineProject(p) || p.confidence === "watch",
   );
   const selling = projects.filter(
     (p) => p.status === "selling" && !EXISTING_MARKET_SLUGS.has(p.slug),

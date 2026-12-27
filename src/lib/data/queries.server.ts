@@ -1,7 +1,7 @@
 import { getSql } from "@/lib/db";
 import { amazonTag, amazonUrl, cleanAsin, freshAmazonPriceLabel } from "@/lib/amazon";
 import { parseJson } from "@/lib/format";
-import { PIPELINE_STATUSES } from "@/lib/constants";
+import { isPipelineProject } from "@/lib/constants";
 import type {
   AffiliateProduct,
   Confidence,
@@ -408,7 +408,7 @@ export async function getHomeData() {
     getProducts(),
   ]);
   const featured = projects.find((p) => p.featured) ?? projects[0] ?? null;
-  const pipeline = projects.filter((p) => PIPELINE_STATUSES.includes(p.status));
+  const pipeline = projects.filter(isPipelineProject);
   const lots = pipeline.reduce((sum, p) => sum + (p.lotsCurrent ?? 0), 0);
   const homeFaqs = HOME_FAQ_QUESTIONS.map((q) => faqs.find((f) => f.question === q)).filter(
     (f): f is Faq => Boolean(f),

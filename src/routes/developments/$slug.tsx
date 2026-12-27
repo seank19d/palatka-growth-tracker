@@ -15,7 +15,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { STATUS_META } from "@/lib/constants";
+import { statusHint } from "@/lib/constants";
 import { COLLECTION_CHECKED, COLLECTION_HOMES } from "@/lib/data/collection-homes";
 import { PROJECT_FAQS } from "@/lib/data/project-faqs";
 import { formatDateShort, formatNumber } from "@/lib/format";
@@ -61,13 +61,13 @@ export const Route = createFileRoute("/developments/$slug")({
           ? {
               title: "The Collection at Palatka: Century Complete homes",
               description:
-                "Three quick move-in homes from $266,990 on the builder page Dec 26, 2026. Floor plans start at $214,990. Independent tracker, not the builder.",
+                "Three quick move-in homes from $266,990 on the builder page Dec 27, 2026. Floor plans start at $214,990. Independent tracker, not the builder.",
           }
           : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
                 description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 26, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
+                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 27, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
@@ -105,6 +105,24 @@ export const Route = createFileRoute("/developments/$slug")({
                             description:
                               "Cypress Landing at St. Johns Ave and Zeagler Dr, Palatka: 64 townhome lots proposed on 4.23 acres. SJRWMD application 239494-2 is still under review. Not for sale.",
                           }
+                    : p.slug === "american-gardens"
+                      ? {
+                          title: "American Gardens, East Palatka: homes and lots",
+                          description:
+                            "American Gardens in East Palatka: 194 county parcels, median 2.35 acres. 91 are classed as mobile homes, 36 as single-family, 37 as vacant. Checked Dec 27, 2026.",
+                        }
+                    : p.slug === "interlachen-lakes"
+                      ? {
+                          title: "Interlachen Lakes Estates, FL: lots on record",
+                          description:
+                            "Interlachen Lakes Estates in Putnam County, Florida: 17,990 parcels, 13,818 of them classed as vacant. What to ask before buying a lot. Checked Dec 27, 2026.",
+                        }
+                    : p.slug === "palatka-riverfront-infill"
+                      ? {
+                          title: "Downtown Palatka housing and riverfront filings",
+                          description:
+                            "Downtown Palatka: a hotel and restaurant plan approved June 11, 2026 and one new home design approved Nov 5. No large housing project found on file.",
+                        }
                     : {
                         title: `${p.name} in ${p.area}, FL — status and public record`,
                         description: truncateMetaDescription(
@@ -194,7 +212,7 @@ function ProjectPage() {
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
           Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
-          about $305k, but a Dec 26, 2026 builder-page recheck still showed “Sold Out / New
+          about $305k, but a Dec 27, 2026 builder-page recheck still showed “Sold Out / New
           Releases Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
@@ -290,9 +308,7 @@ function ProjectPage() {
       <div className="mt-8">
         <StatusPipeline current={project.status} />
         <p className="mt-2 text-base text-muted">
-          {project.slug === "east-river-road"
-            ? "Corridor index for published East River Road filings — not a separate entitlement."
-            : STATUS_META[project.status].hint}
+          {statusHint(project)}
         </p>
       </div>
 

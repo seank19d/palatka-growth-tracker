@@ -1,27 +1,25 @@
-import { STATUS_META } from "@/lib/constants";
+import { EXISTING_MARKET_SLUGS, STATUS_META, statusHint } from "@/lib/constants";
 import { formatDateShort, formatNumber } from "@/lib/format";
 import type { Project } from "@/lib/types";
 
-function sellingAnswer(status: Project["status"]): { label: string; detail: string } {
+function sellingAnswer({ slug, status }: Project): { label: string; detail: string } {
   if (status === "selling") return { label: "Yes", detail: "Listed for sale / on the builder site" };
   if (status === "built_out") return { label: "Built-out", detail: "Community largely complete" };
+  if (status === "plat_recorded" && EXISTING_MARKET_SLUGS.has(slug))
+    return { label: "Resale only", detail: "Older homes and lots, not one builder’s community" };
   if (status === "under_construction")
     return { label: "Not yet", detail: "Dirt or buildings moving; not confirmed open sales" };
   return { label: "No", detail: "No confirmed home sales in the public file" };
 }
 
 export function ProjectAnswerBar({ project }: { project: Project }) {
-  const selling = sellingAnswer(project.status);
+  const selling = sellingAnswer(project);
   const lots = project.lotsCurrent ?? project.lotsRezoning;
-  const statusHint =
-    project.slug === "east-river-road"
-      ? "Corridor index for published East River Road filings — not a separate entitlement"
-      : STATUS_META[project.status].hint;
   const cells = [
     {
       label: "Status",
       value: STATUS_META[project.status].label,
-      hint: statusHint,
+      hint: statusHint(project),
     },
     {
       label: "Selling homes?",
