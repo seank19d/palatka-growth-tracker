@@ -181,7 +181,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary: COLLECTION_SUMMARY,
-    latestSummaryAt: "2026-12-26T13:39:00.000Z",
+    latestSummaryAt: "2026-12-27T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -264,7 +264,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     lotsCurrent: null,
     lotsRezoning: null,
     unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 26, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 27, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete (builder); Nobles Crossing, LLC (SJRWMD permit holder)",
@@ -287,8 +287,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 26, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
-    latestSummaryAt: "2026-12-26T13:39:00.000Z",
+      "Nobles Crossing (Century Complete) — builder page rechecked Dec 27, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
+    latestSummaryAt: "2026-12-27T13:20:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -501,7 +501,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     ],
     latestSummary:
       "PUD26-000006 (BNR Palatka LLC; agent Crain T. Rogers / D.R. Horton, Inc.) — about 55.5 acres at Putnam County Blvd / East River Road / W. Louis Broer Rd — went to Putnam BOCC on Dec 8, 2026 as Meeting 1 of 2 under draft Ordinance 2026-022. Commissioners continued the hearing to Jan 22, 2027 after questions on turn lanes, pedestrian crossings, lot size, and who pays for road work. The county calendar lists no Jan 22 meeting, only regular meetings on Jan 12 and Jan 26, so confirm the date with the county. Horton asked for up to 165 homes and 4,500 sq ft lots; Planning Commission (Nov 4, 2026) had recommended a 160-unit / 5,000 sq ft / 50-foot-lot cap with Phase 1 turn lanes. No ordinance adopted, no recorded plat, not selling. SJRWMD issued permit 232741-1 (East River Estates) to BNR Palatka on Jan 15, 2026 for an earlier plan of 160 residential rental lots on 40.5 acres; the District file shows no later permit for the current single-family request. Separate from Alford Farms and from Fullwood Wright PUD26-000003.",
-    latestSummaryAt: "2026-12-26T13:39:00.000Z",
+    latestSummaryAt: "2026-12-27T13:20:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: true,

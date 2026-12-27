@@ -60,7 +60,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Nobles Crossing selling homes in Palatka?",
       answer:
-        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 26, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
+        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 27, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
     },
     {
       question: "Could more homes be built at Nobles Crossing?",
@@ -98,7 +98,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "When is the next county hearing on the BNR / Horton rezoning?",
       answer:
-        "News reports say commissioners continued it to January 22, 2027, and an AI-generated record of the December 8 meeting gives a 9 a.m. start. As of December 26, 2026 the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.",
+        "News reports say commissioners continued it to January 22, 2027, and an AI-generated record of the December 8 meeting gives a 9 a.m. start. As of December 27, 2026 the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.",
     },
     {
       question: "Does the BNR site already have a water management permit?",
@@ -184,6 +184,42 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
       question: "Who is the builder named in city files?",
       answer:
         "Covenant docs in the March 27, 2025 City Commission packet name A&M Home Builders, LLC.",
+    },
+  ],
+  "american-gardens": [
+    {
+      question: "How many homes are in American Gardens?",
+      answer:
+        "County parcel records checked December 27, 2026 show 194 parcels. The county classes 91 as mobile homes and 36 as single-family homes, 127 in all. Another 37 are vacant, and the rest include farm, church and business property.",
+    },
+    {
+      question: "Is American Gardens a new-construction community?",
+      answer:
+        "No. It is an existing neighborhood of large lots, with a median size of 2.35 acres. For new subdivisions in East Palatka, see Alford Farms and the East River Road files, none of which is selling homes yet.",
+    },
+  ],
+  "interlachen-lakes": [
+    {
+      question: "Is Interlachen Lakes Estates built out?",
+      answer:
+        "No. County parcel records checked December 27, 2026 class 13,818 of its 17,990 parcels as vacant. That does not mean those lots are for sale or ready to build on.",
+    },
+    {
+      question: "Can I build on a lot in Interlachen Lakes Estates?",
+      answer:
+        "It depends on the lot. Before you buy, give Putnam County Planning and Zoning the parcel number and ask about zoning, road access, water, septic and flood rules. Most lots are small, with a median of 0.23 acre, so ask whether one lot is enough.",
+    },
+  ],
+  "palatka-riverfront-infill": [
+    {
+      question: "Are apartments or condos planned in downtown Palatka?",
+      answer:
+        "None turned up in the City records checked December 27, 2026. The eight-parcel plan approved June 11 (Ordinance 2026-28) covers hotel rooms, restaurants and event space. The staff report said homes were possible later but none were proposed.",
+    },
+    {
+      question: "Can I build a new house in Palatka’s historic districts?",
+      answer:
+        "Yes, with design approval from the Historic Preservation Board as well as the usual permits. On November 5, 2026 the board approved a new single-family home at 506 Kirby Street, on the condition that its exterior colors come from the City’s approved palette.",
     },
   ],
   "gilbert-road-tract": [

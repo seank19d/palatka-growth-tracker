@@ -8,6 +8,7 @@ import {
   formatFreshnessLine,
   summarizeFreshness,
 } from "@/lib/data/freshness";
+import { CITY_HOMES_ANSWER, CITY_HOMES_QUESTION, CITY_HOMES_SOURCES } from "@/lib/data/city-homes";
 import { COLLECTION_NOW } from "@/lib/data/collection-homes";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
 import { formatDateShort, shortCardBlurb, isoDay } from "@/lib/format";
@@ -64,7 +65,7 @@ function PalatkaNewConstructionPage() {
               description: shortCardBlurb(p.latestSummary, 160),
             })),
           ),
-          faqJsonLd([...PAGE_FAQS]),
+          faqJsonLd([{ question: CITY_HOMES_QUESTION, answer: CITY_HOMES_ANSWER }, ...PAGE_FAQS]),
         ]}
       />
       <Kicker>Selling now</Kicker>
@@ -134,6 +135,27 @@ function PalatkaNewConstructionPage() {
           </li>
         ))}
       </ul>
+      <section className="mt-12 border-t border-border pt-8" aria-labelledby="city-homes">
+        <h2 id="city-homes" className="font-display text-2xl font-semibold">
+          {CITY_HOMES_QUESTION}
+        </h2>
+        <p className="mt-3 text-base leading-relaxed text-muted">{CITY_HOMES_ANSWER}</p>
+        <ul className="mt-3 space-y-1 text-sm">
+          {CITY_HOMES_SOURCES.map((s) => (
+            <li key={s.url}>
+              <a
+                href={s.url}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {s.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="mt-12 border-t border-border pt-8" aria-labelledby="selling-faq">
         <h2 id="selling-faq" className="font-display text-2xl font-semibold">
           Quick answers

@@ -494,6 +494,42 @@ export const SEED_UPDATES: {
       "Listing for 263 Peniel Church Rd, MLS 2112232 — https://www.welakarealty.com/property/2112232/",
     createdAt: "2026-12-26T13:42:00.000Z",
   },
+  {
+    projectSlug: "interlachen-lakes",
+    title: "Correction: Interlachen Lakes is not built out",
+    body: "This site had listed the Interlachen Lakes area as built-out. County parcel records checked Dec 27 show 17,990 parcels in the Interlachen Lakes Estates plat, and 13,818 of them are classed as vacant. The page now shows it as an older recorded plat, and its map pin moved onto the plat. Being on the plat does not make a lot ready to build on.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County parcel map data — https://pamap.putnam-fl.gov/server/rest/services/CadastralData/MapServer/2",
+    createdAt: "2026-12-27T13:21:00.000Z",
+  },
+  {
+    projectSlug: "american-gardens",
+    title: "Correction: American Gardens has 194 parcels, not 211 lots",
+    body: "We could not find a source for the 211 lots shown on this page. County parcel records checked Dec 27 show 194 parcels with a median size of 2.35 acres. The county classes 91 as mobile homes, 36 as single-family homes and 37 as vacant. We also removed a line saying some homes date from the late 19th century, because no record we found supports it.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County parcel map data — https://pamap.putnam-fl.gov/server/rest/services/CadastralData/MapServer/2",
+    createdAt: "2026-12-27T13:22:00.000Z",
+  },
+  {
+    projectSlug: "palatka-riverfront-infill",
+    title: "Downtown Palatka: what the City has approved so far",
+    body: "City records show two approvals this year. On June 11 the City Commission adopted Ordinance 2026-28 for eight parcels on St. Johns Avenue and Reid Street. The plan is for hotel rooms, restaurants and event space, with no homes proposed. On November 5 the Historic Preservation Board approved the design of a new single-family home at 506 Kirby Street.",
+    kind: "whats_new",
+    sourceLabel:
+      "City Commission packet, June 11, 2026 — https://palatkafl.portal.civicclerk.com/event/1427/files",
+    createdAt: "2026-12-27T13:23:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Three new City-built homes are finished but not for sale yet",
+    body: "The City of Palatka built three homes with 3 bedrooms and 2 baths at 1310 and 1312 Washington St and 700 N 17th St, using a state affordable housing grant. They received certificates of occupancy on June 30. In November the City was talking with the Palatka Housing Authority about buying them. If that falls through, staff may sell them through a broker to buyers within the grant’s income limit. Commissioners also ordered a forensic audit of the grant. No sale prices or date were given.",
+    kind: "whats_new",
+    sourceLabel:
+      "City of Palatka report, Nov 12, 2026, packet pages 17–18 — https://palatkafl.portal.civicclerk.com/event/1484/files",
+    createdAt: "2026-12-27T13:24:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

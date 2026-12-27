@@ -8,6 +8,7 @@ import {
   SEED_SOURCES,
   SEED_UPDATES,
 } from "./projects-catalog";
+import { STORED_PROJECT_MILESTONES } from "./stored-milestones";
 import { PROJECT_PINS } from "./project-pins";
 import { VOICE_CARD_SUMMARIES } from "./voice-card-summaries";
 
@@ -162,7 +163,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-26T13:42:00.000Z",
+    "2026-12-27T13:24:00.000Z",
   ]);
 
   await sql.query(
@@ -474,13 +475,6 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        and (lots_current is not null or lots_rezoning is not null)`,
   );
 
-  // Interlachen is existing-market context, not a selling community on this tracker.
-  await sql.query(
-    `update projects
-     set status = 'built_out', updated_at = now()
-     where slug = 'interlachen-lakes' and status is distinct from 'built_out'`,
-  );
-
   // Collapse Gilbert digests + drop wrong-state What's New noise.
   await sql.query(
     `delete from project_updates
@@ -502,22 +496,19 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
        )`,
   );
 
-  await sql.query(
-    `insert into project_milestones (
-       project_id, occurred_on, title, body, source_url, source_label, sort_order
-     )
-     select id, '2026-09-08', $1, $2, $3, $4, 1 from projects p
-     where slug = 'gilbert-road-tract'
-       and not exists (
-         select 1 from project_milestones m where m.project_id = p.id and m.title = $1
-       )`,
-    [
-      "County pauses medium and large data centers",
-      "Putnam commissioners adopted Ordinance 2026-014, a temporary moratorium on medium- and large-scale data centers. The Palatka Daily News reports that it covers data centers of 5 megawatts and up and runs until at least August 30, 2027.",
-      "https://www.palatkadailynews.com/articles/local-news/temporary-data-center-ban-enacted-after-2nd-approval/",
-      "Palatka Daily News, September 2026",
-    ],
-  );
+  for (const m of STORED_PROJECT_MILESTONES) {
+    await sql.query(
+      `insert into project_milestones (
+         project_id, occurred_on, title, body, source_url, source_label, sort_order
+       )
+       select id, $2::date, $3, $4, $5, $6, 1 from projects p
+       where slug = $1
+         and not exists (
+           select 1 from project_milestones m where m.project_id = p.id and m.title = $3
+         )`,
+      [m.slug, m.occurredOn, m.title, m.body, m.sourceUrl, m.sourceLabel],
+    );
+  }
 
   // Keep a single Gilbert Road What's New note (drop older duplicates).
   await sql.query(
@@ -725,9 +716,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-26T13:42:00.000Z'
+     set value = '2026-12-27T13:24:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-26T13:42:00.000Z')`,
+       and (value is null or value < '2026-12-27T13:24:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already

@@ -32,11 +32,11 @@ export const fetchProjectPage = createServerFn({ method: "GET" })
 
 export const fetchGuideHub = createServerFn({ method: "GET" }).handler(async () => {
   const { listGuides, listPublishedProjects } = await import("./queries.server");
-  const { PIPELINE_STATUSES } = await import("@/lib/constants");
+  const { isPipelineProject } = await import("@/lib/constants");
   const [guides, projects] = await Promise.all([listGuides(), listPublishedProjects()]);
   return {
     guides,
-    pipeline: projects.filter((p) => PIPELINE_STATUSES.includes(p.status)),
+    pipeline: projects.filter(isPipelineProject),
   };
 });
 

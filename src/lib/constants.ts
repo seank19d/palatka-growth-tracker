@@ -70,7 +70,7 @@ export const DISCLOSURE =
 export const FOOTER_DISCLOSURE = DISCLOSURE;
 
 /** Dirt still moving through a county file — not open sales, not built-out. */
-export const PIPELINE_STATUSES: ProjectStatus[] = [
+const PIPELINE_STATUSES: ProjectStatus[] = [
   "concept",
   "rezoning",
   "engineering",
@@ -85,3 +85,18 @@ export const EXISTING_MARKET_SLUGS = new Set([
   "american-gardens",
   "palatka-riverfront-infill",
 ]);
+
+/** An older neighborhood's recorded plat is not a project moving through the county file. */
+export function isPipelineProject(p: { slug: string; status: ProjectStatus }): boolean {
+  if (p.status === "plat_recorded" && EXISTING_MARKET_SLUGS.has(p.slug)) return false;
+  return PIPELINE_STATUSES.includes(p.status);
+}
+
+/** Pages that index several filings need their own line, not the hint for a single project. */
+export function statusHint(p: { slug: string; status: ProjectStatus }): string {
+  if (p.slug === "east-river-road")
+    return "Corridor index for published East River Road filings — not a separate entitlement.";
+  if (p.slug === "palatka-riverfront-infill")
+    return "Area file covering several small City filings, not one project.";
+  return STATUS_META[p.status].hint;
+}

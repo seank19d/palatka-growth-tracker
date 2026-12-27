@@ -11,4 +11,5 @@ export const PROJECT_PINS = {
   "fairway-estates": { lat: 29.6276, lng: -81.6501 },
   "fulwood-wright-east-river": { lat: 29.6718, lng: -81.6157 },
   "gilbert-road-tract": { lat: 29.6303, lng: -81.5583 },
+  "interlachen-lakes": { lat: 29.6526, lng: -81.8635 },
 } as const;

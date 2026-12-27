@@ -411,15 +411,6 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
         [slug, summary],
       );
     }
-    await sql.query(
-      `update projects
-       set latest_summary = $1, latest_summary_at = now()
-       where slug = 'interlachen-lakes' and latest_summary ilike '%volleyball%'`,
-      [
-        "Interlachen-area lakes development is on file as existing-market context, not a current Palatka or East Palatka sale.",
-      ],
-    );
-
     const sources = await sql<SourceRow>`select id, name, url, kind, enabled from sources where enabled = true`;
     const projects = await sql<ProjectLite>`
       select id, slug, name, status, published from projects
