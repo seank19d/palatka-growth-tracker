@@ -4,8 +4,11 @@ import { GuideProse } from "@/components/guide/prose";
 import { ProductBlock } from "@/components/guide/product-block";
 import { JsonLd } from "@/components/json-ld";
 import { formatDateShort } from "@/lib/format";
+import { UtilityContacts, UtilityFaq } from "@/components/guide/utility-answers";
 import { fetchGuidePage } from "@/lib/data/api";
-import { breadcrumbJsonLd, seo } from "@/lib/seo";
+import { GUIDE_SEO } from "@/lib/data/page-seo";
+import { UTILITY_FAQS } from "@/lib/data/utility-contacts";
+import { breadcrumbJsonLd, faqJsonLd, seo } from "@/lib/seo";
 import type { GuideSection } from "@/lib/types";
 
 const SCHOOLS_CALLOUT: GuideSection = {
@@ -37,6 +40,8 @@ export const Route = createFileRoute("/guide/$slug")({
       title: loaderData?.page.title ?? "Guide",
       description: loaderData?.page.excerpt ?? "",
       path: loaderData ? `/guide/${loaderData.page.slug}` : "/guide",
+      siteName: !(loaderData && loaderData.page.slug in GUIDE_SEO),
+      ...(loaderData ? GUIDE_SEO[loaderData.page.slug] : undefined),
     }),
   component: GuidePage,
 });
@@ -84,6 +89,7 @@ function GuidePage() {
                 name: "Palatka, East Palatka, and Putnam County, Florida",
               },
             },
+            ...(page.slug === "utilities" ? [faqJsonLd([...UTILITY_FAQS])] : []),
           ]}
         />
         <Link to="/guide" className="text-base text-muted hover:text-primary">
@@ -98,9 +104,11 @@ function GuidePage() {
         <p className="mt-2 text-xs text-subtle">
           Last refreshed {formatDateShort(page.lastRefreshedAt)}
         </p>
+        {page.slug === "utilities" ? <UtilityContacts /> : null}
         <div className="mt-10">
           <GuideProse sections={sections} />
         </div>
+        {page.slug === "utilities" ? <UtilityFaq /> : null}
         <div className="mt-12">
           <ProductBlock products={products} />
         </div>
@@ -125,14 +133,6 @@ function GuidePage() {
                 . Working from the house?{" "}
                 <Link to="/office" className="font-medium text-primary underline-offset-4 hover:underline">
                   Office list
-                </Link>
-                . Alford Farms still a PUD file? Status is on the{" "}
-                <Link
-                  to="/developments/$slug"
-                  params={{ slug: "alford-farms" }}
-                  className="font-medium text-primary underline-offset-4 hover:underline"
-                >
-                  project page
                 </Link>
                 .
               </>

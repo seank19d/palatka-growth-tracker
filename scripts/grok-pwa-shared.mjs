@@ -28,6 +28,17 @@ const SHARE_META_KEYS = new Set([
   "x:game:image:height",
 ]);
 
+/** Share metas an app may set per page when the platform has no value of its own. */
+const PAGE_META_KEYS = new Set([
+  "og:description",
+  "og:type",
+  "og:url",
+  "og:site_name",
+  "twitter:title",
+  "twitter:description",
+  "twitter:image",
+]);
+
 export function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -44,6 +55,7 @@ function unescapeHtml(value) {
     .replaceAll("&gt;", ">")
     .replaceAll("&quot;", '"')
     .replaceAll("&#39;", "'")
+    .replaceAll("&#x27;", "'")
     .replaceAll("&amp;", "&");
 }
 
@@ -331,14 +343,25 @@ export function grokOgHeadTags({
   return tags;
 }
 
-export function stripShareMetaTags(html) {
-  return String(html).replace(/<meta\b[^>]*>/gi, (tag) => {
-    const attrs = [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)];
-    for (const match of attrs) {
-      if (SHARE_META_KEYS.has(String(match[1]).toLowerCase())) return "";
-    }
-    return tag;
-  });
+function metaKeys(tag) {
+  return [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)].map((match) =>
+    match[1].toLowerCase(),
+  );
+}
+
+/**
+ * Strip share-card metas the platform is about to write. Page-level metas it has no value for
+ * (description, url, site name) stay, so link previews keep them.
+ */
+export function stripShareMetaTags(html, platformTags = []) {
+  const written = new Set(platformTags.flatMap(metaKeys));
+  return String(html).replace(/<meta\b[^>]*>/gi, (tag) =>
+    metaKeys(tag).some(
+      (key) => SHARE_META_KEYS.has(key) && (written.has(key) || !PAGE_META_KEYS.has(key)),
+    )
+      ? ""
+      : tag,
+  );
 }
 
 function insertAfterHeadOpen(html, snippet) {
@@ -381,7 +404,8 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
-  let next = stripShareMetaTags(html);
+  const shareTags = grokOgHeadTags({ host, appName, site, documentTitle });
+  let next = stripShareMetaTags(html, shareTags);
 
   const missing = grokPwaHeadTags(appName)
     .filter(([key]) => {
@@ -391,10 +415,7 @@ export function injectGrokPwaHead(html, ctx = {}) {
     })
     .map(([, tag]) => tag);
 
-  next = insertAfterHeadOpen(
-    next,
-    grokOgHeadTags({ host, appName, site, documentTitle }).join(""),
-  );
+  next = insertAfterHeadOpen(next, shareTags.join(""));
 
   if (!next.includes("/grok-app-builder/extensions.js")) {
     missing.push(...grokExtensionsHeadTags(projectId));

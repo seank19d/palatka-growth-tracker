@@ -40,5 +40,15 @@ export const COLLECTION_NOW =
 export const COLLECTION_SUMMARY =
   "The Collection at Palatka by Century Complete is listed as selling. The builder page, rechecked Dec 27, 2026, shows three quick move-in homes. 256 Mango Dr (Lot 0017) is $266,990 and 264 Mango Dr (Lot 0018) is $270,990, both Cabot plans with an estimated February move-in. 1208 S 12th St (Lot 0020) is $285,990, a Berkshire plan with an estimated March move-in; it was not on the page on Dec 24. Floor plans start at $214,990 (Lanier II), $229,990 (Briscoe) and $239,990 (Abernathy). 1408 Carr St is marked Sold. The directions address is 2706 Cecille Ave. Prices and lots change on the builder site.";
 
+export const COLLECTION_BRIEF =
+  "Three quick move-in homes from $266,990 to $285,990. Floor plans start at $214,990.";
+
+/** Search copy for /palatka-new-construction. It quotes Collection prices, so it lives here. */
+export const NEW_HOMES_SEO = {
+  title: "New homes for sale in Palatka, FL: what’s selling now",
+  description:
+    "The Collection has three move-in homes from $266,990 and plans from $214,990. See each new community selling around Palatka, FL and what’s coming next.",
+};
+
 export const COLLECTION_UNITS_NOTE =
   "The builder lists three one-story floor plans of about 1,114–1,290 sq ft. The quick move-in homes are larger plans that are not on that list: Cabot (1,684 sq ft) and Berkshire (1,965 sq ft).";

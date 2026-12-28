@@ -3,6 +3,9 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { COLLECTION_BRIEF, COLLECTION_HOMES, NEW_HOMES_SEO } from "../src/lib/data/collection-homes.ts";
+import { GUIDE_SEO, PAGE_SEO, PROJECT_SEO } from "../src/lib/data/page-seo.ts";
+import { CLAY, FPL } from "../src/lib/data/utility-contacts.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -695,4 +698,42 @@ test("VOICE_CARD_BY_SLUG pins curated digests in run-update", () => {
   assert.match(run, /VOICE_CARD_BY_SLUG/);
   assert.match(run, /Update: Gilbert Road large tract/);
   assert.doesNotMatch(run, /import \{ GILBERT_ROAD_LATEST_SUMMARY \}/);
+});
+
+test("search copy for the high-impression pages fits the space Google shows", () => {
+  const pages = {
+    ...PAGE_SEO,
+    ...GUIDE_SEO,
+    ...PROJECT_SEO,
+    newConstruction: NEW_HOMES_SEO,
+  };
+  for (const [name, { title, description }] of Object.entries(pages)) {
+    assert.ok(title.length >= 45 && title.length <= 60, `${name} title ${title.length}`);
+    assert.ok(
+      description.length >= 130 && description.length <= 155,
+      `${name} description ${description.length}`,
+    );
+  }
+  assert.ok(NEW_HOMES_SEO.description.includes(COLLECTION_HOMES[0].price));
+  assert.ok(COLLECTION_BRIEF.includes(COLLECTION_HOMES[0].price));
+  assert.ok(COLLECTION_BRIEF.includes(COLLECTION_HOMES.at(-1).price));
+});
+
+test("every page prints the current utility numbers from one place", () => {
+  assert.equal(CLAY.outage, "1-855-939-3840");
+  assert.equal(FPL.phone, "1-888-988-8249");
+  for (const rel of [
+    "src/lib/kits.ts",
+    "src/lib/storm.ts",
+    "src/lib/decode.server.ts",
+    "src/lib/data/guides-catalog.ts",
+    "src/lib/data/seed-extras.ts",
+  ]) {
+    const src = readFileSync(join(root, rel), "utf8");
+    assert.match(src, /utility-contacts"/, rel);
+    assert.doesNotMatch(src, /1-8\d\d-\d{3}-\d{4}|328-1432|4OUTAGE/, rel);
+  }
+  const guide = readFileSync(join(root, "src/routes/guide/$slug.tsx"), "utf8");
+  assert.match(guide, /faqJsonLd\(\[\.\.\.UTILITY_FAQS\]\)/);
+  assert.match(guide, /<UtilityFaq \/>/);
 });

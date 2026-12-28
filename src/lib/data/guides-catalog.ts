@@ -1,4 +1,5 @@
 import type { GuidePage } from "@/lib/types";
+import { CLAY, FPL } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
 export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
@@ -64,32 +65,26 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "utilities",
-    title: "Clay Electric vs FPL in Palatka and East Palatka",
+    title: "Clay Electric and FPL in Palatka, FL",
     navLabel: "Utilities",
     excerpt:
-      "Clay Electric vs FPL in Palatka and East Palatka is by street, not city name. City water vs well and septic differ inside city limits vs unincorporated Putnam.",
+      "Two companies supply power in Palatka and East Palatka, and the street decides which one you have. Here are both sets of numbers, plus what to expect for water, sewer, gas, trash and internet.",
     affiliateCategory: "home-setup",
     sortOrder: 2,
     sections: [
       {
-        callout: {
-          title: "Call these numbers",
-          body: "Clay Electric Cooperative — (386) 328-1432 · Outages 1-888-434-9844 · Office 300 N. State Road 19, Palatka. FPL — 1-800-226-3545. Look up the exact street on each site; territory is by line, not by city name.",
-        },
-      },
-      {
-        heading: "Electric",
+        heading: "Which electric company serves your address?",
         paragraphs: [
-          "Two providers cover Putnam County: Clay Electric Cooperative and Florida Power & Light. Territory is by line, not by city name. East Palatka lots can go either way.",
+          "Clay Electric Cooperative and Florida Power & Light both serve Putnam County, and an East Palatka lot can be on either one. You don’t get to choose. The street is already assigned.",
         ],
         list: [
-          "Clay Electric Cooperative — Palatka district office, 300 N. State Road 19, Palatka. Main: (386) 328-1432. Outages: 1-888-434-9844. Member-owned co-op.",
-          "Florida Power & Light — 1-800-226-3545. Use FPL’s address lookup.",
-          "Florida PSC has a statewide utility-territory map if both sites are unclear.",
+          "Ask the seller, landlord or builder for a recent electric bill for the address.",
+          "No bill? Call either company with the exact street address and ask whether it serves that home.",
+          "The Florida Public Service Commission has a statewide map of utility territories. Use it as a guide, then confirm by phone.",
         ],
         callout: {
-          title: "Co-op vs IOU",
-          body: "Clay Electric is a cooperative. You typically pay a membership and get capital credits over time. FPL is an investor-owned utility. Neither is “better” in the abstract; your street is already assigned.",
+          title: "A co-op and a power company",
+          body: "Clay Electric is owned by its members. You pay a $5 membership fee and earn capital credits, which the co-op can refund later. FPL is owned by investors.",
         },
       },
       {
@@ -318,7 +313,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
       {
         heading: "Utilities: Clay Electric vs FPL, city vs well",
         paragraphs: [
-          "Clay Electric Cooperative and FPL both serve Putnam. Territory follows the power line on the parcel, not the word “Palatka” on the listing. Call Clay Electric at (386) 328-1432 (outages 1-888-434-9844) or FPL at 1-800-226-3545 with the street — the wrong call center cannot start the other company’s service.",
+          `Clay Electric Cooperative and FPL both serve Putnam. Territory follows the power line on the parcel, not the word “Palatka” on the listing. Call Clay Electric at ${CLAY.phone} (outages ${CLAY.outage}) or FPL at ${FPL.phone} with the street — the wrong call center cannot start the other company’s service.`,
           `Inside the City of Palatka, expect municipal water and sewer (confirm with city utilities). ${WATER_PAUSE_SHORT} Unincorporated East Palatka and a lot of the county still run private wells and septic. That changes the first-week list: drinking water you can carry, a test kit, and a long hose. See the utilities guide and the well list on this site.`,
         ],
       },

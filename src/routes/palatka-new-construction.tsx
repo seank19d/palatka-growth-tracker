@@ -10,7 +10,7 @@ import {
 } from "@/lib/data/freshness";
 import { CITY_LIST, CITY_LIST_SOURCE } from "@/lib/data/city-projects";
 import { CITY_HOMES_ANSWER, CITY_HOMES_QUESTION, CITY_HOMES_SOURCES } from "@/lib/data/city-homes";
-import { COLLECTION_NOW } from "@/lib/data/collection-homes";
+import { COLLECTION_BRIEF, COLLECTION_CHECKED, COLLECTION_NOW, NEW_HOMES_SEO } from "@/lib/data/collection-homes";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
 import { formatDateShort, shortCardBlurb, isoDay } from "@/lib/format";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
@@ -37,12 +37,7 @@ const PAGE_FAQS = [
 export const Route = createFileRoute("/palatka-new-construction")({
   loader: () => fetchProjects(),
   head: () =>
-    seo({
-      title: "Palatka new construction homes currently selling",
-      description:
-        "New homes for sale in Palatka, FL: The Collection from about $214,990, 55+ homes at Silver Bay, Nobles Crossing status, and what the City says is coming next.",
-      path: "/palatka-new-construction",
-    }),
+    seo({ ...NEW_HOMES_SEO, path: "/palatka-new-construction", siteName: false }),
   component: PalatkaNewConstructionPage,
 });
 
@@ -59,7 +54,7 @@ function PalatkaNewConstructionPage() {
             { name: "Palatka new construction", path: "/palatka-new-construction" },
           ]),
           itemListJsonLd(
-            "Palatka new construction homes currently selling",
+            "New home communities in and around Palatka, FL",
             selling.map((p) => ({
               name: p.name,
               path: `/developments/${p.slug}`,
@@ -71,12 +66,111 @@ function PalatkaNewConstructionPage() {
       />
       <Kicker>Selling now</Kicker>
       <h1 className="mt-2 font-display text-4xl font-semibold">
-        Palatka new construction homes currently selling
+        New homes for sale in Palatka, FL
       </h1>
       <p className="mt-3 text-lg leading-relaxed text-muted">
-        Builder-listed inventory in Palatka city — not East Palatka pipeline files. Prices and
-        availability change; every figure below is a dated advertised snapshot, not a quote.
+        The Collection and Silver Bay are selling new homes in Palatka now, and Beverly’s Crossing
+        sells custom builds just outside the city. Prices are what the seller advertised on the date
+        shown, so confirm before you visit.
       </p>
+      <h2 className="mt-8 font-display text-2xl font-semibold">What you can buy now</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "collection-at-palatka" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            The Collection at Palatka
+          </Link>{" "}
+          by Century Complete. {COLLECTION_BRIEF} Checked {COLLECTION_CHECKED}.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "silver-bay" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Silver Bay
+          </Link>{" "}
+          for buyers 55 and over. Manufactured homes at about $225,000 to $250,000, plus lot rent of
+          $550 to $650 a month, from an April 2026 post on its website.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "beverlys-crossing" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Beverly’s Crossing
+          </Link>{" "}
+          on Peniel Church Road. Two custom builds listed from $385,000 on December 26, 2026.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "nobles-crossing" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Nobles Crossing
+          </Link>{" "}
+          is worth a call first. Plans are listed from about $304,990, but the builder page says “Sold
+          Out / New Releases Coming Soon.”
+        </li>
+      </ul>
+      <h2 className="mt-8 font-display text-2xl font-semibold">Approved or planned, not for sale yet</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "mclaury-cove" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            McLaury Cove
+          </Link>
+          : 100 townhome lots in the first phase off St. Johns Avenue.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "sherwood-landing" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Sherwood Landing
+          </Link>
+          : up to 78 lots approved on Moody Road.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "davis-park" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Davis Park
+          </Link>
+          : a stormwater permit for 55 single-family lots.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "cypress-landing" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Cypress Landing
+          </Link>
+          : 64 to 68 townhomes proposed, with a stormwater permit pending.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "alford-farms" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Alford Farms
+          </Link>
+          : a 559-lot plan across the river in East Palatka.
+        </li>
+      </ul>
       <p className="mt-3 text-sm text-subtle" role="status">
         {formatFreshnessLine(freshness)}
       </p>
@@ -94,14 +188,15 @@ function PalatkaNewConstructionPage() {
           Latest verified updates
         </Link>
       </p>
-      <ul className="mt-8 space-y-6">
+      <h2 className="mt-10 font-display text-2xl font-semibold">Details and sources</h2>
+      <ul className="mt-4 space-y-6">
         {selling.map((p) => (
           <li key={p.slug} className="border-t border-border pt-6">
             <div className="flex flex-wrap gap-2">
               <StatusBadge status={p.status} />
               <ConfidenceBadge confidence={p.confidence} />
             </div>
-            <h2 className="mt-2 font-display text-2xl font-semibold">
+            <h3 className="mt-2 font-display text-xl font-semibold">
               <Link
                 to="/developments/$slug"
                 params={{ slug: p.slug }}
@@ -109,7 +204,7 @@ function PalatkaNewConstructionPage() {
               >
                 {p.name}
               </Link>
-            </h2>
+            </h3>
             <p className="mt-1 text-sm text-muted">{p.locationLabel}</p>
             <p className="mt-3 text-base leading-relaxed text-muted">
               {shortCardBlurb(p.latestSummary, 280)}

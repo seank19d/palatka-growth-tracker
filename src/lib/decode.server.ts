@@ -1,5 +1,6 @@
 import { EXISTING_MARKET_SLUGS } from "@/lib/constants";
 import type { DecodeNearby, DecodeResult, Jurisdiction } from "@/lib/decode";
+import { CLAY, FPL } from "@/lib/data/utility-contacts";
 import { WATER_PAUSE_SHORT } from "@/lib/data/water-pause";
 import type { Project } from "@/lib/types";
 
@@ -281,8 +282,8 @@ export async function decodeStreet(raw: string, projects: Project[]): Promise<De
   const electric = {
     label: "Clay Electric or FPL — look up the street",
     detail: city
-      ? "Both serve Putnam. Territory is by power line, not by the word Palatka. Call Clay (386) 328-1432 or FPL 1-800-226-3545 with the matched address."
-      : "East Palatka lots go either way. Clay Electric’s Palatka office is 300 N. State Road 19. FPL has an address lookup. Do not guess from the listing.",
+      ? `Both serve Putnam. Territory is by power line, not by the word Palatka. Call Clay ${CLAY.phone} or FPL ${FPL.phone} with the matched address.`
+      : `East Palatka lots go either way. Call Clay ${CLAY.phone} or FPL ${FPL.phone} with the matched address. Do not guess from the listing.`,
     href: "https://www.clayelectric.com/",
     hrefLabel: "Clay Electric",
   };

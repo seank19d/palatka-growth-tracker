@@ -575,6 +575,14 @@ export const SEED_UPDATES: {
       "City of Palatka packet, October 22, 2026, page 452 — https://palatkafl.portal.civicclerk.com/event/1482/files",
     createdAt: "2026-12-28T13:24:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Correction: Clay Electric’s outage number is 1-855-939-3840",
+    body: "Our storm, moving and utilities pages gave an older Clay Electric outage number, 1-888-434-9844. The co-op’s website and 2026 member handbook now list 1-855-939-3840, so save that one instead. We also switched our FPL customer service number to the one on FPL’s contact page, 1-888-988-8249.",
+    kind: "whats_new",
+    sourceLabel: "Clay Electric outage page — https://www.clayelectric.com/how-report-outage",
+    createdAt: "2026-12-28T14:35:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

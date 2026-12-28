@@ -258,6 +258,23 @@ test("document title entities are not double-escaped on og:title", () => {
   );
   assert.match(out, /property="og:title" content="Cats &amp; Dogs"/);
   assert.doesNotMatch(out, /Cats &amp;amp; Dogs/);
+  const quoted = injectGrokPwaHead(
+    "<html><head><title>Beverly&#x27;s Crossing</title></head></html>",
+  );
+  assert.match(quoted, /property="og:title" content="Beverly&#39;s Crossing"/);
+});
+
+test("page-level share metas survive when the platform has no value for them", () => {
+  const html =
+    '<html><head><title>Page</title><meta property="og:description" content="Page copy"/><meta property="og:url" content="https://example.com/page"/><meta name="twitter:description" content="Page copy"/><meta property="og:title" content="Old"/></head></html>';
+  const kept = injectGrokPwaHead(html, { site: {} });
+  assert.match(kept, /property="og:description" content="Page copy"/);
+  assert.match(kept, /property="og:url" content="https:\/\/example\.com\/page"/);
+  assert.match(kept, /name="twitter:description" content="Page copy"/);
+  assert.doesNotMatch(kept, /content="Old"/);
+  const site = injectGrokPwaHead(html, { site: { description: "Site copy" } });
+  assert.match(site, /property="og:description" content="Site copy"/);
+  assert.equal(site.split('property="og:description"').length - 1, 1);
 });
 
 test("site.json title wins over the host slug", () => {

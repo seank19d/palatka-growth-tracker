@@ -4,17 +4,13 @@ import { JsonLd } from "@/components/json-ld";
 import { DigestSignupForm } from "@/components/leads/digest-signup-form";
 import { formatDateShort, splitSourceLabel } from "@/lib/format";
 import { fetchUpdates } from "@/lib/data/api";
+import { PAGE_SEO } from "@/lib/data/page-seo";
 import { absoluteUrl, breadcrumbJsonLd, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/whats-new")({
   loader: () => fetchUpdates(),
   head: () =>
-    seo({
-      title: "Palatka & Putnam County FL housing development news",
-      description:
-        "Verified Palatka and East Palatka housing updates — Collection prices, Putnam hearing calendar, Alford Farms permits, Ord. 2026-47. Florida-only; out-of-state Putnam noise excluded.",
-      path: "/whats-new",
-    }),
+    seo({ ...PAGE_SEO.whatsNew, path: "/whats-new", siteName: false }),
   component: WhatsNew,
 });
 
@@ -31,7 +27,7 @@ function WhatsNew() {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Palatka & Putnam County FL housing development news",
+            name: "Palatka and Putnam County development news",
             itemListElement: updates.slice(0, 20).map((u, i) => ({
               "@type": "ListItem",
               position: i + 1,
@@ -43,12 +39,18 @@ function WhatsNew() {
       />
       <Kicker>Updates</Kicker>
       <h1 className="mt-3 font-display text-4xl font-semibold">
-        Palatka &amp; Putnam County housing development news
+        Palatka and Putnam County development news
       </h1>
       <p className="mt-3 text-lg text-muted">
-        Short entries when a Florida status changes, a document lands, or a source item is worth
-        keeping. Automatic out-of-state Putnam headlines are quarantined. Older summaries stay on
-        each project page.
+        Short, dated notes when a project moves, a permit is issued, a price changes or a hearing is
+        set. Looking for a home now? See{" "}
+        <Link
+          to="/palatka-new-construction"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          new homes for sale in Palatka
+        </Link>
+        .
       </p>
       <div className="mt-8">
         <DigestSignupForm source="whats-new" />
