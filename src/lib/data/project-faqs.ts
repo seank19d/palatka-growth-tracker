@@ -120,16 +120,83 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     },
   ],
 
+  "mclaury-cove": [
+    {
+      question: "Can I buy a home at McLaury Cove yet?",
+      answer:
+        "No homes there turned up for sale as of December 28, 2026. The City lists the project as under construction, and county parcel records show no buildings on the Phase 1 lots. In July 2026 Forestar was offering the lots to homebuilders, not to the public.",
+    },
+    {
+      question: "Is D.R. Horton building McLaury Cove?",
+      answer:
+        "We have not found a builder named for it. The developer is Forestar, which prepares lots and sells them to builders. D.R. Horton owned 62 percent of Forestar as of September 30, 2025, but that does not mean it will build here.",
+    },
+    {
+      question: "How many homes are planned at McLaury Cove?",
+      answer:
+        "Phase 1 has 100 townhome lots, and the City approved up to 248 townhomes in all. Forestar says the second phase could be 148 more townhomes or up to 98 single-family homes. The City’s October 2026 project list says 268 units, which does not match the approval.",
+    },
+  ],
+
+  "silver-bay": [
+    {
+      question: "How much does it cost to live at Silver Bay in Palatka?",
+      answer:
+        "An April 14, 2026 post on the community’s website puts homes at about $225,000 to $250,000 and lot rent at $550 to $650 a month. Water, sewer, electricity and home insurance are extra. Call 386-242-2488 for current prices.",
+    },
+    {
+      question: "Do you own the land at Silver Bay?",
+      answer:
+        "No. You buy the home and rent the lot. The community says lot rent covers mowing, irrigation, the clubhouse, the pool and streetlights, and that it can rise each year with notice. Ask for the lot lease and the rules on increases before you sign.",
+    },
+    {
+      question: "Is Silver Bay only for people 55 and older?",
+      answer:
+        "It is marketed as a 55+ community. Ask the office how the age rule applies to a younger spouse, family member or long-term guest.",
+    },
+  ],
+
+  "st-johns-cottages": [
+    {
+      question: "Are St. Johns Cottages for sale?",
+      answer:
+        "No. They are rental homes. The community’s website offers leases of 12 to 24 months.",
+    },
+    {
+      question: "How much is rent at St. Johns Cottages?",
+      answer:
+        "On December 28, 2026 the community’s website listed 1-bedroom homes from $1,399 a month, 2-bedroom homes from $1,699 and 3-bedroom homes from $1,999. Utilities and some fees are extra. Rents change often, so confirm with the leasing office at 386-866-8219.",
+    },
+  ],
+
+  "sherwood-landing": [
+    {
+      question: "Are homes for sale at Sherwood Landing?",
+      answer:
+        "No. The City lists the project in permitting, with completion in 2027. We found no builder, prices or stormwater permit for it as of December 28, 2026.",
+    },
+    {
+      question: "How many homes are planned at Sherwood Landing?",
+      answer:
+        "Up to 78. The plan described when the City approved the site in August 2025 was 61 single-family homes, and the agreement allows as many as 78 lots. The first proposal was 128 townhomes.",
+    },
+    {
+      question: "Is Sherwood Landing close to the airport?",
+      answer:
+        "Yes. The site is next to the Palatka Municipal Airport. The City’s staff report called for a recorded easement protecting the City from noise complaints by future residents, so ask to see it before you buy.",
+    },
+  ],
+
   "cypress-landing": [
     {
       question: "Is Cypress Landing approved?",
       answer:
-        "No. As of December 24, 2026 the SJRWMD stormwater application (239494-2) was still waiting on a complete response from the applicant. The file includes a City of Palatka site-plan application form, but the District had asked for proof that it was actually submitted.",
+        "Partly. The City Commission approved townhome zoning for the site on March 27, 2025 (Ordinances 2025-1 and 2025-2). The SJRWMD stormwater permit (239494-2) has not been issued. SJRWMD still listed the application as pending on December 28, 2026. The City’s October 2026 project list shows the plat still under review.",
     },
     {
       question: "What would be built at Cypress Landing?",
       answer:
-        "The application describes 64 townhome lots on 4.23 acres southwest of St. Johns Avenue and Zeagler Drive. That is the applicant’s proposal, not an approved count.",
+        "Townhomes on 4.23 acres southwest of St. Johns Avenue and Zeagler Drive. The City approved the zoning on a plan for 68 townhomes. The later stormwater application describes 64 lots, so the final number is not settled.",
     },
     {
       question: "Would the City water pause affect Cypress Landing?",

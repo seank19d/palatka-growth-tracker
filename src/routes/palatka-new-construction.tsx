@@ -8,6 +8,7 @@ import {
   formatFreshnessLine,
   summarizeFreshness,
 } from "@/lib/data/freshness";
+import { CITY_LIST, CITY_LIST_SOURCE } from "@/lib/data/city-projects";
 import { CITY_HOMES_ANSWER, CITY_HOMES_QUESTION, CITY_HOMES_SOURCES } from "@/lib/data/city-homes";
 import { COLLECTION_NOW } from "@/lib/data/collection-homes";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
@@ -20,7 +21,7 @@ const PAGE_FAQS = [
   {
     question: "Which Palatka new-construction communities are listed as selling?",
     answer:
-      `${COLLECTION_NOW} Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately.`,
+      `${COLLECTION_NOW} Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Silver Bay is a 55+ community selling manufactured homes on rented lots.`,
   },
   {
     question: "Is Alford Farms selling in Palatka?",
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/palatka-new-construction")({
     seo({
       title: "Palatka new construction homes currently selling",
       description:
-        "Date-stamped builder availability for Palatka new construction — The Collection from about $214,990, Nobles inventory caveats, and how they differ from East Palatka pipeline files.",
+        "New homes for sale in Palatka, FL: The Collection from about $214,990, 55+ homes at Silver Bay, Nobles Crossing status, and what the City says is coming next.",
       path: "/palatka-new-construction",
     }),
   component: PalatkaNewConstructionPage,
@@ -155,6 +156,43 @@ function PalatkaNewConstructionPage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="mt-12 border-t border-border pt-8" aria-labelledby="city-list">
+        <h2 id="city-list" className="font-display text-2xl font-semibold">
+          What else is being built in the City of Palatka?
+        </h2>
+        <p className="mt-3 text-base leading-relaxed text-muted">
+          These are the five housing projects on the City’s October 2026 list of major developments.
+          The counts and years are the City’s. Our project pages note where other records disagree.
+          St. Johns Cottages is for rent, and Silver Bay is already selling homes.
+        </p>
+        <ul className="mt-4 divide-y divide-border border-y border-border">
+          {CITY_LIST.map((p) => (
+            <li key={p.slug} className="py-3">
+              <Link
+                to="/developments/$slug"
+                params={{ slug: p.slug }}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                {p.name}
+              </Link>
+              <p className="mt-0.5 text-base text-muted">
+                {p.units} units. {p.status}, completion listed as {p.completion}.
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm">
+          <a
+            href={CITY_LIST_SOURCE.url}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {CITY_LIST_SOURCE.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
       </section>
       <section className="mt-12 border-t border-border pt-8" aria-labelledby="selling-faq">
         <h2 id="selling-faq" className="font-display text-2xl font-semibold">

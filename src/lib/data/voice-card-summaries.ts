@@ -1,4 +1,5 @@
 /** Inviteful card summaries pinned so automation digests cannot re-bot them. */
+import { CITY_PROJECTS } from "./city-projects";
 import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
 import {
   BEVERLYS_SUMMARY,
@@ -19,6 +20,7 @@ export const VOICE_CARD_SUMMARIES: {
   builder?: string | null;
   developer?: string | null;
   countyCase?: string | null;
+  ordinance?: string | null;
   sjrwmdFile?: string | null;
   confidence?: string;
   /** Only for rows that are not in SEED_PROJECTS, which carry their own date. */
@@ -169,13 +171,22 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "cypress-landing",
     latestSummary:
-      "Cypress Landing is a proposed townhome subdivision southwest of St. Johns Avenue and Zeagler Drive, inside the City of Palatka. The application describes 64 townhome lots on 4.23 acres. SJRWMD received stormwater application 239494-2 on April 20, 2026 from the Palmetto Palatka Land Trust, and it is still under review: on August 31 the District said the applicant’s August response was only partial and asked for the fee, signatures, homeowners-association documents and proof the site plan had been submitted for city or county review. No permit has been issued, no plat turned up in this check, and nothing is for sale.",
+      "Cypress Landing is a proposed townhome neighborhood southwest of St. Johns Avenue and Zeagler Drive in Palatka, and nothing is for sale. The City Commission approved townhome zoning for the site on March 27, 2025, based on a plan for 68 townhomes on 4.23 acres. The later stormwater application to SJRWMD (239494-2) describes 64 townhome lots. That application is still under review. On August 31, 2026 the District said the applicant’s response was only partial and asked for the fee, signatures, homeowners-association documents and proof the site plan had been submitted for local review. No permit has been issued. The City’s October 2026 project list shows 68 units in plat approval review.",
     unitsNote:
-      "64 townhome lots is the applicant’s figure in the April 2026 SJRWMD application; the August drainage report says approximately 64 units. It is a proposal, not an approved count.",
+      "64 townhome lots is the figure in the April 2026 SJRWMD application, and the August drainage report says approximately 64 units. The City approved the zoning on a 68-townhome plan and still lists 68, so the final count is not settled.",
     status: "permitting",
+    lotsRezoning: 68,
+    ordinance: "City of Palatka 2025-1 and 2025-2",
     sjrwmdFile: "239494-2",
     confidence: "confirmed",
   },
+  ...CITY_PROJECTS.map((p) => ({
+    slug: p.slug,
+    latestSummary: p.latestSummary,
+    unitsNote: p.unitsNote,
+    status: p.status,
+    confidence: p.confidence,
+  })),
 ];
 
 /** Fast lookup so automation digests cannot overwrite curated project cards. */

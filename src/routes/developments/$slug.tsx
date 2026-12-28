@@ -16,6 +16,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { statusHint } from "@/lib/constants";
+import { CITY_PROJECT_SEO } from "@/lib/data/city-projects";
 import { COLLECTION_CHECKED, COLLECTION_HOMES } from "@/lib/data/collection-homes";
 import { PROJECT_FAQS } from "@/lib/data/project-faqs";
 import { formatDateShort, formatNumber } from "@/lib/format";
@@ -51,7 +52,8 @@ export const Route = createFileRoute("/developments/$slug")({
     const p = loaderData?.project;
     if (!p) return seo({ title: "Development", path: "/developments" });
     const custom =
-      p.slug === "alford-farms"
+      CITY_PROJECT_SEO[p.slug] ??
+      (p.slug === "alford-farms"
         ? {
             title: "Alford Farms, East Palatka — permit & development status",
             description:
@@ -101,9 +103,9 @@ export const Route = createFileRoute("/developments/$slug")({
                         }
                       : p.slug === "cypress-landing"
                         ? {
-                            title: "Cypress Landing Palatka: 64 townhomes proposed",
+                            title: "Cypress Landing Palatka: townhomes proposed",
                             description:
-                              "Cypress Landing at St. Johns Ave and Zeagler Dr, Palatka: 64 townhome lots proposed on 4.23 acres. SJRWMD application 239494-2 is still under review. Not for sale.",
+                              "Cypress Landing at St. Johns Ave and Zeagler Dr, Palatka: 64 to 68 townhomes proposed. City zoning approved in 2025, stormwater permit pending. Not for sale.",
                           }
                     : p.slug === "american-gardens"
                       ? {
@@ -128,7 +130,7 @@ export const Route = createFileRoute("/developments/$slug")({
                         description: truncateMetaDescription(
                           p.latestSummary ?? `${p.name} in ${p.area}, Putnam County, Florida.`,
                         ),
-                      };
+                      });
     return seo({ ...custom, path: `/developments/${p.slug}` });
   },
   component: ProjectPage,

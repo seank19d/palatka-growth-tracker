@@ -530,6 +530,51 @@ export const SEED_UPDATES: {
       "City of Palatka report, Nov 12, 2026, packet pages 17–18 — https://palatkafl.portal.civicclerk.com/event/1484/files",
     createdAt: "2026-12-27T13:24:00.000Z",
   },
+  {
+    projectSlug: "cypress-landing",
+    title: "Cypress Landing: the City has already approved the zoning",
+    body: "This page used to say Cypress Landing was not approved. That missed a City vote. On March 27, 2025 the City Commission approved townhome zoning for the site, based on a plan for 68 townhomes. The stormwater permit is still pending, and that application describes 64 lots. Nothing is for sale.",
+    kind: "whats_new",
+    sourceLabel:
+      "City Commission minutes, March 27, 2025, in the April 10, 2025 packet — https://palatkafl.portal.civicclerk.com/event/184/files",
+    createdAt: "2026-12-28T13:20:00.000Z",
+  },
+  {
+    projectSlug: "sherwood-landing",
+    title: "Sherwood Landing: up to 78 homes planned on Moody Road",
+    body: "New to this site. The City annexed this 16.72-acre site near Lowe’s and the airport in August 2025 and approved zoning for up to 78 lots. The City’s October 2026 list shows it in permitting, with completion in 2027. No homes are for sale.",
+    kind: "whats_new",
+    sourceLabel:
+      "City of Palatka packet, October 22, 2026, page 452 — https://palatkafl.portal.civicclerk.com/event/1482/files",
+    createdAt: "2026-12-28T13:21:00.000Z",
+  },
+  {
+    projectSlug: "st-johns-cottages",
+    title: "St. Johns Cottages: 194 new homes for rent in Palatka",
+    body: "New to this site. These homes at 6805 St. Johns Ave are rentals, not for sale. On December 28 the community’s website listed 1-bedroom homes from $1,399 a month, 2-bedroom homes from $1,699 and 3-bedroom homes from $1,999, with some ready for immediate move-in.",
+    kind: "whats_new",
+    sourceLabel:
+      "Living Fully St. Johns Cottages — https://livingfullystjohnscottages.com/floorplans/",
+    createdAt: "2026-12-28T13:22:00.000Z",
+  },
+  {
+    projectSlug: "silver-bay",
+    title: "Silver Bay: a new 55+ community is selling homes in Palatka",
+    body: "New to this site. Silver Bay on Old Wolf Bay Road sells manufactured homes, and buyers rent the lot. An April 14, 2026 post on its website gives prices of about $225,000 to $250,000 and lot rent of $550 to $650 a month. The City lists 100 units there, with completion in 2027.",
+    kind: "whats_new",
+    sourceLabel:
+      "Silver Bay cost breakdown — https://silverbaypalatka.com/what-does-it-really-cost-to-live-at-silver-bay-an-honest-monthly-breakdown/",
+    createdAt: "2026-12-28T13:23:00.000Z",
+  },
+  {
+    projectSlug: "mclaury-cove",
+    title: "McLaury Cove: 100 townhome lots in the first phase off St. Johns Ave",
+    body: "New to this site. The City lists McLaury Cove as under construction. Phase 1 has 100 townhome lots, and the City approved up to 248 townhomes in all. The developer, Forestar, was offering lots to homebuilders in July. No homes turned up for sale as of December 28.",
+    kind: "whats_new",
+    sourceLabel:
+      "City of Palatka packet, October 22, 2026, page 452 — https://palatkafl.portal.civicclerk.com/event/1482/files",
+    createdAt: "2026-12-28T13:24:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

@@ -1,8 +1,9 @@
-import { EXISTING_MARKET_SLUGS, STATUS_META, statusHint } from "@/lib/constants";
+import { EXISTING_MARKET_SLUGS, RENTAL_SLUGS, STATUS_META, statusHint } from "@/lib/constants";
 import { formatDateShort, formatNumber } from "@/lib/format";
 import type { Project } from "@/lib/types";
 
 function sellingAnswer({ slug, status }: Project): { label: string; detail: string } {
+  if (RENTAL_SLUGS.has(slug)) return { label: "No, for rent", detail: "Rental homes, not sold individually" };
   if (status === "selling") return { label: "Yes", detail: "Listed for sale / on the builder site" };
   if (status === "built_out") return { label: "Built-out", detail: "Community largely complete" };
   if (status === "plat_recorded" && EXISTING_MARKET_SLUGS.has(slug))

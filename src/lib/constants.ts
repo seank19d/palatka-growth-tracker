@@ -92,11 +92,17 @@ export function isPipelineProject(p: { slug: string; status: ProjectStatus }): b
   return PIPELINE_STATUSES.includes(p.status);
 }
 
+/** Rental communities. Their homes are leased, so they never count as selling. */
+export const RENTAL_SLUGS = new Set(["st-johns-cottages"]);
+
 /** Pages that index several filings need their own line, not the hint for a single project. */
 export function statusHint(p: { slug: string; status: ProjectStatus }): string {
   if (p.slug === "east-river-road")
     return "Corridor index for published East River Road filings — not a separate entitlement.";
   if (p.slug === "palatka-riverfront-infill")
     return "Area file covering several small City filings, not one project.";
+  if (p.slug === "silver-bay") return "Homes are for sale. Buyers rent the lot.";
+  if (p.slug === "st-johns-cottages")
+    return "Leasing now. The City’s October 2026 list still shows it under construction.";
   return STATUS_META[p.status].hint;
 }

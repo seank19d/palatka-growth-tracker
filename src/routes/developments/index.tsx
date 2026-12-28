@@ -29,7 +29,7 @@ const HUB_FAQS = [
   {
     question: "Which communities are listed as selling?",
     answer:
-      `${COLLECTION_NOW} Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Fairway Estates has a recorded plat only — not listed as selling here.`,
+      `${COLLECTION_NOW} Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Silver Bay is a 55+ community selling manufactured homes on rented lots. Fairway Estates has a recorded plat only — not listed as selling here.`,
   },
   {
     question: "What East Palatka PUD cases are live besides Alford Farms?",
