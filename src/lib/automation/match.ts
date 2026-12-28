@@ -70,6 +70,11 @@ export const MATCHERS: Rule[] = [
   { slug: "davis-park", keys: ["davis park"], requirePlace: true },
   { slug: "cypress-landing", keys: ["239494-2"] },
   { slug: "cypress-landing", keys: ["cypress landing"], requirePlace: true },
+  { slug: "mclaury-cove", keys: ["mclaury cove", "223774-2"] },
+  { slug: "silver-bay", keys: ["112051-2", "silver bay luxury living"] },
+  { slug: "silver-bay", keys: ["silver bay"], requirePlace: true },
+  { slug: "st-johns-cottages", keys: ["st. johns cottages", "st johns cottages", "cottages at st johns", "176541-2"] },
+  { slug: "sherwood-landing", keys: ["sherwood landing"], requirePlace: true },
   {
     slug: "b-and-r-east-palatka-pud",
     keys: ["putnam county blvd", "putnam county boulevard", "w. louis broer", "louis broer"],

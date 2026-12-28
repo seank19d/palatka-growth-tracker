@@ -1,3 +1,4 @@
+import { CITY_PROJECTS } from "./city-projects";
 import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
 import { PROJECT_PINS } from "./project-pins";
 import {
@@ -688,14 +689,14 @@ export const SEED_PROJECTS: SeedProject[] = [
     status: "permitting",
     acres: 4.23,
     lotsCurrent: 64,
-    lotsRezoning: null,
+    lotsRezoning: 68,
     unitsNote:
-      "64 townhome lots is the applicant’s figure in the April 2026 SJRWMD application; the August drainage report says approximately 64 units. It is a proposal, not an approved count.",
+      "64 townhome lots is the figure in the April 2026 SJRWMD application, and the August drainage report says approximately 64 units. The City approved the zoning on a 68-townhome plan and still lists 68, so the final count is not settled.",
     commercialSqft: null,
     builder: null,
     developer: "Palmetto Palatka Land Trust",
     countyCase: null,
-    ordinance: null,
+    ordinance: "City of Palatka 2025-1 and 2025-2",
     sjrwmdFile: "239494-2",
     officialLinks: [
       {
@@ -714,15 +715,29 @@ export const SEED_PROJECTS: SeedProject[] = [
         label: "Drainage report with project description (Aug 2026)",
         url: "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8923802",
       },
-      { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
+      {
+        label: "City zoning report for 68 townhomes (Mar 27, 2025 packet, from page 529)",
+        url: "https://palatkafl.portal.civicclerk.com/event/195/files",
+      },
+      {
+        label: "City list of major developments (Oct 22, 2026 packet, page 452)",
+        url: "https://palatkafl.portal.civicclerk.com/event/1482/files",
+      },
     ],
     latestSummary:
-      "Cypress Landing is a proposed townhome subdivision southwest of St. Johns Avenue and Zeagler Drive, inside the City of Palatka. The application describes 64 townhome lots on 4.23 acres. SJRWMD received stormwater application 239494-2 on April 20, 2026 from the Palmetto Palatka Land Trust, and it is still under review: on August 31 the District said the applicant’s August response was only partial and asked for the fee, signatures, homeowners-association documents and proof the site plan had been submitted for city or county review. No permit has been issued, no plat turned up in this check, and nothing is for sale.",
-    latestSummaryAt: "2026-12-24T13:20:00.000Z",
+      "Cypress Landing is a proposed townhome neighborhood southwest of St. Johns Avenue and Zeagler Drive in Palatka, and nothing is for sale. The City Commission approved townhome zoning for the site on March 27, 2025, based on a plan for 68 townhomes on 4.23 acres. The later stormwater application to SJRWMD (239494-2) describes 64 townhome lots. That application is still under review. On August 31, 2026 the District said the applicant’s response was only partial and asked for the fee, signatures, homeowners-association documents and proof the site plan had been submitted for local review. No permit has been issued. The City’s October 2026 project list shows 68 units in plat approval review.",
+    latestSummaryAt: "2026-12-28T13:20:00.000Z",
     confidence: "confirmed",
     published: true,
     featured: false,
     milestones: [
+      {
+        occurredOn: "2025-03-27",
+        title: "City approves townhome zoning",
+        body: "The City Commission unanimously adopted Ordinances 2025-1 and 2025-2, which rezoned the site and set up a planned development based on 68 townhomes. This is zoning approval, not a plat or a building permit.",
+        sourceLabel: "March 27, 2025 minutes, in the April 10, 2025 City packet, page 7",
+        sourceUrl: "https://palatkafl.portal.civicclerk.com/event/184/files",
+      },
       {
         occurredOn: "2026-04-20",
         title: "SJRWMD application received",
@@ -749,4 +764,9 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
     ],
   },
+  ...CITY_PROJECTS.map((p) => ({
+    ...p,
+    officialLinks: [...p.officialLinks],
+    milestones: [...p.milestones],
+  })),
 ];

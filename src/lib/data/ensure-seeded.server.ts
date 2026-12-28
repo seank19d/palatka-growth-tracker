@@ -163,7 +163,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-27T13:24:00.000Z",
+    "2026-12-28T13:24:00.000Z",
   ]);
 
   await sql.query(
@@ -334,6 +334,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
            county_case = coalesce($12, county_case),
            sjrwmd_file = coalesce($13, sjrwmd_file),
            confidence = coalesce($14, confidence),
+           ordinance = coalesce($15, ordinance),
            updated_at = now()
        where slug = $1
          and (
@@ -349,6 +350,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
            or ($12::text is not null and coalesce(county_case, '') is distinct from $12)
            or ($13::text is not null and coalesce(sjrwmd_file, '') is distinct from $13)
            or ($14::text is not null and confidence is distinct from $14)
+           or ($15::text is not null and coalesce(ordinance, '') is distinct from $15)
            or ($3::timestamptz is not null and (
              latest_summary_at is null or latest_summary_at < $3::timestamptz
            ))
@@ -368,6 +370,7 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
         row.countyCase ?? null,
         row.sjrwmdFile ?? null,
         row.confidence ?? null,
+        row.ordinance ?? null,
       ],
     );
   }
@@ -716,9 +719,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-27T13:24:00.000Z'
+     set value = '2026-12-28T13:24:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-27T13:24:00.000Z')`,
+       and (value is null or value < '2026-12-28T13:24:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already
