@@ -33,14 +33,17 @@ export function seo({
   description = APP_DESCRIPTION,
   path,
   noIndex = false,
+  siteName = true,
 }: {
   title: string;
   description?: string;
   path: string;
   noIndex?: boolean;
+  /** Set false when the title already fills the space Google shows. */
+  siteName?: boolean;
 }) {
   const url = absoluteUrl(path);
-  const fullTitle = title.includes(APP_NAME) ? title : `${title} | ${APP_NAME}`;
+  const fullTitle = !siteName || title.includes(APP_NAME) ? title : `${title} | ${APP_NAME}`;
   const metaDescription = truncateMetaDescription(description);
   const image = absoluteUrl("/og.jpg");
   return {

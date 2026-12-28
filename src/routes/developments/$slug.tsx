@@ -18,6 +18,7 @@ import {
 import { statusHint } from "@/lib/constants";
 import { CITY_PROJECT_SEO } from "@/lib/data/city-projects";
 import { COLLECTION_CHECKED, COLLECTION_HOMES } from "@/lib/data/collection-homes";
+import { PROJECT_SEO } from "@/lib/data/page-seo";
 import { PROJECT_FAQS } from "@/lib/data/project-faqs";
 import { formatDateShort, formatNumber } from "@/lib/format";
 import { fetchProjectPage } from "@/lib/data/api";
@@ -52,6 +53,7 @@ export const Route = createFileRoute("/developments/$slug")({
     const p = loaderData?.project;
     if (!p) return seo({ title: "Development", path: "/developments" });
     const custom =
+      PROJECT_SEO[p.slug] ??
       CITY_PROJECT_SEO[p.slug] ??
       (p.slug === "alford-farms"
         ? {
@@ -131,7 +133,11 @@ export const Route = createFileRoute("/developments/$slug")({
                           p.latestSummary ?? `${p.name} in ${p.area}, Putnam County, Florida.`,
                         ),
                       });
-    return seo({ ...custom, path: `/developments/${p.slug}` });
+    return seo({
+      ...custom,
+      path: `/developments/${p.slug}`,
+      siteName: !(p.slug in PROJECT_SEO),
+    });
   },
   component: ProjectPage,
 });

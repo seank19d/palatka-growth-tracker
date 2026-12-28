@@ -3,6 +3,7 @@ import { Kicker } from "@/components/brand/kicker";
 import { StatusBadge, ConfidenceBadge } from "@/components/projects/status-badge";
 import { JsonLd } from "@/components/json-ld";
 import { fetchProjects } from "@/lib/data/api";
+import { PAGE_SEO } from "@/lib/data/page-seo";
 import {
   buildFreshnessReport,
   formatFreshnessLine,
@@ -27,12 +28,7 @@ const PAGE_FAQS = [
 export const Route = createFileRoute("/east-palatka-developments")({
   loader: () => fetchProjects(),
   head: () =>
-    seo({
-      title: "East Palatka subdivisions and planned housing",
-      description:
-        "East Palatka pipeline: Alford Farms PUD24-000004, PUD26-000006 (BNR/Horton; continued to Jan 22), and PUD26-000003 (Fullwood Wright; Planning recommend denial) — entitlements and hearings, not homes for sale.",
-      path: "/east-palatka-developments",
-    }),
+    seo({ ...PAGE_SEO.eastPalatka, path: "/east-palatka-developments", siteName: false }),
   component: EastPalatkaDevelopmentsPage,
 });
 
@@ -49,7 +45,7 @@ function EastPalatkaDevelopmentsPage() {
             { name: "East Palatka developments", path: "/east-palatka-developments" },
           ]),
           itemListJsonLd(
-            "East Palatka subdivisions and planned housing",
+            "New homes and subdivisions in East Palatka, FL",
             east.map((p) => ({
               name: p.name,
               path: `/developments/${p.slug}`,
@@ -61,49 +57,83 @@ function EastPalatkaDevelopmentsPage() {
       />
       <Kicker>East Palatka</Kicker>
       <h1 className="mt-2 font-display text-4xl font-semibold">
-        East Palatka subdivisions and planned housing
+        New homes and subdivisions in East Palatka, FL
       </h1>
       <p className="mt-3 text-lg leading-relaxed text-muted">
-        Entitled and reported files on the St. Augustine side of the river. A PUD case or SJRWMD
-        permit is not a recorded plat and not a sales opening.
+        None of the large planned subdivisions in East Palatka is selling homes yet. If you need a
+        house now, see{" "}
+        <Link
+          to="/palatka-new-construction"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          new homes for sale in Palatka
+        </Link>
+        , across the river.
       </p>
+      <h2 className="mt-8 font-display text-2xl font-semibold">Where each one stands</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "alford-farms" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Alford Farms
+          </Link>{" "}
+          on SR 207 has a 559-lot plan and a state stormwater permit. Lots are not recorded and no
+          homes are for sale.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "b-and-r-east-palatka-pud" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            BNR / D.R. Horton on East River Road
+          </Link>{" "}
+          is asking for up to 165 homes. Planners recommended 160. The county hearing was continued to
+          January 22, 2027, but confirm the date because the county calendar does not list it.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "fulwood-wright-east-river" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Fullwood Wright on East River Road
+          </Link>{" "}
+          covers about 175 acres. On December 9, 2026 the Planning Commission recommended denial. County
+          commissioners make the final decision.
+        </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "american-gardens" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            American Gardens
+          </Link>{" "}
+          is an existing neighborhood of large lots, with a median of 2.35 acres. Expect resale homes
+          and vacant land, not a builder’s sales office.
+        </li>
+      </ul>
       <p className="mt-3 text-sm text-subtle" role="status">
         {formatFreshnessLine(freshness)}
       </p>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-        <Link
-          to="/developments/$slug"
-          params={{ slug: "alford-farms" }}
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Alford Farms file
-        </Link>
-        <Link
-          to="/developments/$slug"
-          params={{ slug: "b-and-r-east-palatka-pud" }}
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          PUD26-000006 file
-        </Link>
-        <Link
-          to="/developments/$slug"
-          params={{ slug: "fulwood-wright-east-river" }}
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          PUD26-000003 file
-        </Link>
         <Link to="/whats-new" className="font-medium text-primary underline-offset-4 hover:underline">
           Latest updates
         </Link>
       </p>
-      <ul className="mt-8 space-y-6">
+      <h2 className="mt-10 font-display text-2xl font-semibold">Details and sources</h2>
+      <ul className="mt-4 space-y-6">
         {east.map((p) => (
           <li key={p.slug} className="border-t border-border pt-6">
             <div className="flex flex-wrap gap-2">
               <StatusBadge status={p.status} />
               <ConfidenceBadge confidence={p.confidence} />
             </div>
-            <h2 className="mt-2 font-display text-2xl font-semibold">
+            <h3 className="mt-2 font-display text-xl font-semibold">
               <Link
                 to="/developments/$slug"
                 params={{ slug: p.slug }}
@@ -111,7 +141,7 @@ function EastPalatkaDevelopmentsPage() {
               >
                 {p.name}
               </Link>
-            </h2>
+            </h3>
             <p className="mt-1 text-sm text-muted">
               {p.locationLabel}
               {p.countyCase ? ` · ${p.countyCase}` : ""}
