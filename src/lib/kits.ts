@@ -1,3 +1,4 @@
+import { OUTAGE_LINES } from "@/lib/data/utility-contacts";
 import type { AffiliateProduct } from "@/lib/types";
 
 export type KitOption = { value: string; label: string; detail: string };
@@ -330,7 +331,7 @@ export const WELL: KitDef = {
         body: "If floodwater sat around the wellhead, the safe move is bottled or stored water until a test comes back. A home kit is a start; if anything looks wrong, a lab in the area can do the rest. Keep jugs in the house anyway — the pump still dies when the power does.",
         points: [
           "Stay off the tap for drinking until you’ve tested.",
-          "Clay Electric outages: 1-888-434-9844. FPL: 1-800-4OUTAGE.",
+          OUTAGE_LINES,
           "Putnam County Emergency Management is the official storm channel.",
         ],
       };
@@ -817,7 +818,7 @@ export const MOVE: KitDef = {
         body: "East Palatka lots are often a well and a septic. The move is still boxes, tape, and beds. The extra is drinking water in the house those first nights, and a test kit if the well’s been sitting. A long hose matters once you’re watering new sod. The well list on this site is the rest of that story.",
         points: [
           "Confirm it’s a well. A listing that says Palatka doesn’t settle it.",
-          "Clay Electric outages: 1-888-434-9844. FPL: 1-800-4OUTAGE.",
+          OUTAGE_LINES,
           "Closing-week tools are a separate bag if it’s new construction.",
         ],
       };

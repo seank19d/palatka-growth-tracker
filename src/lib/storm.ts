@@ -1,3 +1,4 @@
+import { CLAY, FPL } from "@/lib/data/utility-contacts";
 import type { AffiliateProduct } from "@/lib/types";
 
 export type House = "collection" | "east" | "old" | "looking";
@@ -79,7 +80,7 @@ export const STORM_QUESTIONS: [
   {
     key: "backup",
     prompt: "Do you have anything for backup power?",
-    hint: "If the lights go out, Clay Electric is 1-888-434-9844 and FPL is 1-800-4OUTAGE.",
+    hint: `If the lights go out, Clay Electric is ${CLAY.outage} and FPL is ${FPL.outageWord}.`,
     options: [
       {
         value: "none",
@@ -136,8 +137,8 @@ export function scoreStorm(a: StormAnswers): StormRead {
       headline: "If the power is out, the well is out.",
       body: "Most lots out in East Palatka are on a well, so when Clay Electric or FPL goes down, the pump goes with it. You’ll want drinking water you can actually carry, a flashlight that isn’t your phone, and a radio for when the cell network is slammed. Look up the street for which company you have — a listing that says Palatka doesn’t tell you.",
       points: [
-        "Clay Electric Cooperative, outages: 1-888-434-9844. Palatka office: (386) 328-1432.",
-        "FPL: 1-800-4OUTAGE.",
+        `Clay Electric Cooperative, outages: ${CLAY.outage}. Palatka office: ${CLAY.phone}.`,
+        `FPL: ${FPL.outageWord}.`,
         "If the county issues an evacuation, it comes from Putnam County Emergency Management.",
         "If water sat around the wellhead, get the well tested before you drink from the tap.",
       ],
@@ -271,7 +272,7 @@ export const STORM_FAQS = [
   {
     question: "Who do I call when the lights go out?",
     answer:
-      "It depends whose lines you’re on. Clay Electric is 1-888-434-9844, and the Palatka office is (386) 328-1432. FPL is 1-800-4OUTAGE. A listing that says Palatka doesn’t tell you which company you have — look up the street.",
+      `It depends whose lines you’re on. Clay Electric is ${CLAY.outage}, and the Palatka office is ${CLAY.phone}. FPL is ${FPL.outageWord}. A listing that says Palatka doesn’t tell you which company you have — look up the street.`,
   },
   {
     question: "Will a well run if the power is out?",

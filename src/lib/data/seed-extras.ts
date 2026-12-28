@@ -1,4 +1,5 @@
 import { COLLECTION_NOW } from "./collection-homes";
+import { CLAY, FPL } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
 export const SEED_PRODUCTS: {
@@ -375,7 +376,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "Clay Electric or FPL?",
     answer:
-      "Both serve Putnam County. Clay Electric Cooperative has a Palatka district office at 300 N. SR 19. FPL also has a large footprint. Territory follows lines on a map, not city names. Use each utility’s address lookup, or the Florida PSC map, before you schedule a connect.",
+      `Both serve Putnam County, and the street decides which one you have. Check a recent electric bill for the address, or call with the exact street: Clay Electric’s Palatka office is ${CLAY.phone} and FPL is ${FPL.phone}.`,
     sortOrder: 9,
   },
   {

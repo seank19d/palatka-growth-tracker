@@ -163,7 +163,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-28T13:24:00.000Z",
+    "2026-12-28T14:35:00.000Z",
   ]);
 
   await sql.query(
@@ -719,9 +719,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-28T13:24:00.000Z'
+     set value = '2026-12-28T14:35:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-28T13:24:00.000Z')`,
+       and (value is null or value < '2026-12-28T14:35:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already
