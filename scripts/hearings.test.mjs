@@ -84,3 +84,7 @@ test("Nobles Crossing summary carries the shared check date", () => {
   assert.ok(NOBLES_SUMMARY.includes(NOBLES_CHECKED.replace("December", "Dec")));
   assert.ok(NOBLES_UNITS_NOTE.includes(NOBLES_CHECKED));
 });
+
+test("links to a section on another page jump straight to it", () => {
+  assert.match(read("src/router.tsx"), /defaultHashScrollIntoView: \{ behavior: "instant" \}/);
+});
