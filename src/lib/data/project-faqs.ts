@@ -1,4 +1,6 @@
 import { COLLECTION_NOW } from "./collection-homes";
+import { CALENDAR_CHECKED } from "./county-calendar";
+import { NOBLES_CHECKED } from "./nobles-crossing";
 
 export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
   "alford-farms": [
@@ -60,7 +62,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Is Nobles Crossing selling homes in Palatka?",
       answer:
-        "Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A December 27, 2026 builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.",
+        `Century Complete still publishes Nobles Crossing as a Palatka community with plans from about $304,990 (directions address 157 Newcastle Road). A ${NOBLES_CHECKED} builder-page check still showed “Sold Out / New Releases Coming Soon,” so treat current move-in inventory as unconfirmed until you verify on the builder site.`,
     },
     {
       question: "Could more homes be built at Nobles Crossing?",
@@ -98,7 +100,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "When is the next county hearing on the BNR / Horton rezoning?",
       answer:
-        "News reports say commissioners continued it to January 22, 2027, and an AI-generated record of the December 8 meeting gives a 9 a.m. start. As of December 27, 2026 the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.",
+        `News reports say commissioners continued it to January 22, 2027, and an AI-generated record of the December 8 meeting gives a 9 a.m. start. As of ${CALENDAR_CHECKED} the county calendar lists no January 22 meeting. It shows regular commission meetings on January 12 and January 26, both at 9 a.m. Check the posted agenda or call the county before you go.`,
     },
     {
       question: "Does the BNR site already have a water management permit?",
@@ -281,12 +283,17 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are apartments or condos planned in downtown Palatka?",
       answer:
-        "None turned up in the City records checked December 27, 2026. The eight-parcel plan approved June 11 (Ordinance 2026-28) covers hotel rooms, restaurants and event space. The staff report said homes were possible later but none were proposed.",
+        "None turned up in the City records checked December 29, 2026. The eight-parcel plan approved June 11 (Ordinance 2026-28) covers hotel rooms, restaurants and event space. The staff report said homes were possible later but none were proposed.",
     },
     {
       question: "Can I build a new house in Palatka’s historic districts?",
       answer:
         "Yes, with design approval from the Historic Preservation Board as well as the usual permits. On November 5, 2026 the board approved a new single-family home at 506 Kirby Street, on the condition that its exterior colors come from the City’s approved palette.",
+    },
+    {
+      question: "Is downtown Palatka becoming a historic district?",
+      answer:
+        "It is proposed, not adopted. The Downtown/Newtown district would cover about 74 acres between the existing North and South historic districts and use the same design review. The Historic Preservation Board voted 5-1 on November 13, 2026 to recommend it. The Planning Board postponed it on November 3 and had it on the December 1 agenda, but no result is posted. A printed notice set City Commission hearings for November 12 and December 10, yet the ordinance (2026-44) was on neither agenda.",
     },
   ],
   "gilbert-road-tract": [

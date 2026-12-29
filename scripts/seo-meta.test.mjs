@@ -3,7 +3,13 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { COLLECTION_BRIEF, COLLECTION_HOMES, NEW_HOMES_SEO } from "../src/lib/data/collection-homes.ts";
+import {
+  COLLECTION_BRIEF,
+  COLLECTION_CHECKED,
+  COLLECTION_HOMES,
+  COLLECTION_SEO,
+  NEW_HOMES_SEO,
+} from "../src/lib/data/collection-homes.ts";
 import { GUIDE_SEO, PAGE_SEO, PROJECT_SEO } from "../src/lib/data/page-seo.ts";
 import { CLAY, FPL } from "../src/lib/data/utility-contacts.ts";
 
@@ -79,12 +85,11 @@ test("truncateMetaDescription cuts on word boundaries under 158", () => {
   assert.equal(truncateMetaDescription("Short meta."), "Short meta.");
 });
 
-test("hub SERP title stays within 60 chars before brand suffix", () => {
+test("hub SERP title stays within 60 chars and goes out without the brand suffix", () => {
   const src = readFileSync(join(root, "src/routes/developments/index.tsx"), "utf8");
-  const m = src.match(/title:\s*"([^"]+)"/);
-  assert.ok(m);
-  assert.ok(m[1].length <= 60, `title length ${m[1].length}: ${m[1]}`);
-  assert.match(m[1], /Palatka new construction/);
+  assert.match(src, /\.\.\.PAGE_SEO\.developments, path: "\/developments", siteName: false/);
+  assert.ok(PAGE_SEO.developments.title.length <= 60);
+  assert.match(PAGE_SEO.developments.title, /Palatka new construction/);
 });
 
 test("404 title and Collection redirects are wired", () => {
@@ -447,8 +452,8 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec\s+(1[89]|2[0-9]), 2026/);
-  assert.match(putnam, /minutes were still\s+unposted as of Dec (1[89]|2[0-9]), 2026/);
+  assert.match(putnam, /Rechecked\{" "\}\s+\{CALENDAR_CHECKED\}/);
+  assert.match(putnam, /minutes were still\s+unposted as of \{CALENDAR_CHECKED\}/);
 });
 
 test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", () => {
@@ -476,7 +481,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
     join(root, "src/routes/putnam-county-development-tracker.tsx"),
     "utf8",
   );
-  assert.match(putnam, /Rechecked\s+Dec\s+(19|2[0-9]), 2026/);
+  assert.match(putnam, /Rechecked\{" "\}\s+\{CALENDAR_CHECKED\}/);
   const blankLinks = [...putnam.matchAll(/target="_blank"/g)].length;
   const newTabCues = [...putnam.matchAll(/opens in a new tab/g)].length;
   assert.equal(blankLinks, newTabCues);
@@ -492,14 +497,15 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(meta, /2026-12-20T13:30:00\.000Z/);
 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
-  assert.match(voice, /rechecked Dec 2[0-9], 2026/);
+  assert.match(voice, /latestSummary: NOBLES_SUMMARY/);
+  assert.match(readFileSync(join(root, "src/lib/data/nobles-crossing.ts"), "utf8"), /rechecked Dec \d+, 2026/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /Community header shows Starting from \$266,990/);
   assert.match(projects, /occurredOn: "2026-12-20"/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
-  assert.match(slug, /Three quick move-in homes from \$266,990/);
+  assert.match(slug, /\? COLLECTION_SEO/);
 
   const extras = readFileSync(join(root, "src/lib/data/seed-extras.ts"), "utf8");
   assert.match(extras, /\$\{COLLECTION_NOW\}/);
@@ -543,7 +549,7 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   }
 
   const faqs = readFileSync(join(root, "src/lib/data/project-faqs.ts"), "utf8");
-  assert.match(faqs, /December 2[0-9], 2026 builder-page check still showed/);
+  assert.match(faqs, /\$\{NOBLES_CHECKED\} builder-page check still showed/);
   assert.match(faqs, /Horton asked for up to 165 homes/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
@@ -573,11 +579,11 @@ test("round-twenty-three Dec 22 cancel UX, Gilbert/East River outcomes, leftover
     "utf8",
   );
   assert.match(putnam, /cancelled \(no meeting \/ no action\)/);
-  assert.match(putnam, /Rechecked\s+Dec\s+2[2-9], 2026/);
+  assert.match(putnam, /Rechecked\{" "\}\s+\{CALENDAR_CHECKED\}/);
   assert.match(putnam, /not\s+affected by this cancellation/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
-  assert.match(slug, /Dec 2[2-9], 2026 builder-page recheck still showed/);
+  assert.match(slug, /\{NOBLES_CHECKED\}, so call before you visit/);
   assert.doesNotMatch(slug, /Dec 6, 2026 builder-page check also showed/);
 
   for (const rel of [
@@ -604,7 +610,7 @@ test("round-twenty-four adds Davis Park and Cypress Landing with matching voice 
     assert.notEqual(start, -1, `${slug} missing`);
     return src.slice(start).match(/latestSummary:\s*"([^"]+)"/)[1];
   };
-  for (const slug of ["davis-park", "cypress-landing", "nobles-crossing"]) {
+  for (const slug of ["davis-park", "cypress-landing"]) {
     assert.equal(summaryFor(projects, slug), summaryFor(voice, slug), `${slug} copy drifted`);
   }
   assert.match(projects, /slug: "davis-park"[\s\S]*?lotsCurrent: 55[\s\S]*?sjrwmdFile: "207005-2"/);
@@ -706,6 +712,7 @@ test("search copy for the high-impression pages fits the space Google shows", ()
     ...GUIDE_SEO,
     ...PROJECT_SEO,
     newConstruction: NEW_HOMES_SEO,
+    collection: COLLECTION_SEO,
   };
   for (const [name, { title, description }] of Object.entries(pages)) {
     assert.ok(title.length >= 45 && title.length <= 60, `${name} title ${title.length}`);
@@ -715,6 +722,9 @@ test("search copy for the high-impression pages fits the space Google shows", ()
     );
   }
   assert.ok(NEW_HOMES_SEO.description.includes(COLLECTION_HOMES[0].price));
+  assert.ok(COLLECTION_SEO.title.includes(COLLECTION_HOMES[0].price));
+  assert.ok(COLLECTION_SEO.description.includes(COLLECTION_HOMES[0].price));
+  assert.ok(COLLECTION_SEO.description.includes(COLLECTION_CHECKED.replace("December", "Dec")));
   assert.ok(COLLECTION_BRIEF.includes(COLLECTION_HOMES[0].price));
   assert.ok(COLLECTION_BRIEF.includes(COLLECTION_HOMES.at(-1).price));
 });
@@ -736,4 +746,17 @@ test("every page prints the current utility numbers from one place", () => {
   const guide = readFileSync(join(root, "src/routes/guide/$slug.tsx"), "utf8");
   assert.match(guide, /faqJsonLd\(\[\.\.\.UTILITY_FAQS\]\)/);
   assert.match(guide, /<UtilityFaq \/>/);
+});
+
+test("digest signup stays readable on the homepage and in the dark footer", () => {
+  const css = readFileSync(join(root, "src/editorial.css"), "utf8");
+  assert.doesNotMatch(
+    css,
+    /:where\([^)]*\) button \{\s*color: inherit/,
+    "an unlayered colour rule beats the button component's own text colour",
+  );
+  const form = readFileSync(join(root, "src/components/leads/digest-signup-form.tsx"), "utf8");
+  const cards = [...form.matchAll(/"border border-border bg-card [^"]*"/g)].map((m) => m[0]);
+  assert.equal(cards.length, 3);
+  assert.ok(cards.every((c) => c.includes("text-fg")));
 });

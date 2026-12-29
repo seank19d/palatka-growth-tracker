@@ -51,7 +51,7 @@ export function DigestSignupForm({
 
   if (status === "ok" || status === "confirmed") {
     return (
-      <div className={cn("border border-primary/20 bg-accent/40 p-5 md:p-6", className)}>
+      <div className={cn("border border-border bg-card p-5 text-fg md:p-6", className)}>
         <p className="font-display text-xl font-semibold">
           {status === "confirmed" ? "You’re already confirmed." : "Check your inbox."}
         </p>
@@ -69,8 +69,8 @@ export function DigestSignupForm({
       onSubmit={(e) => void onSubmit(e)}
       className={cn(
         compact
-          ? "border border-border bg-card p-4 md:p-5"
-          : "border border-border bg-card p-5 md:p-6",
+          ? "border border-border bg-card p-4 text-fg md:p-5"
+          : "border border-border bg-card p-5 text-fg md:p-6",
         className,
       )}
     >

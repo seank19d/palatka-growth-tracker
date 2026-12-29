@@ -17,7 +17,8 @@ import {
 } from "@/components/ui/accordion";
 import { statusHint } from "@/lib/constants";
 import { CITY_PROJECT_SEO } from "@/lib/data/city-projects";
-import { COLLECTION_CHECKED, COLLECTION_HOMES } from "@/lib/data/collection-homes";
+import { COLLECTION_CHECKED, COLLECTION_HOMES, COLLECTION_SEO } from "@/lib/data/collection-homes";
+import { NOBLES_CHECKED } from "@/lib/data/nobles-crossing";
 import { PROJECT_SEO } from "@/lib/data/page-seo";
 import { PROJECT_FAQS } from "@/lib/data/project-faqs";
 import { formatDateShort, formatNumber } from "@/lib/format";
@@ -55,23 +56,12 @@ export const Route = createFileRoute("/developments/$slug")({
     const custom =
       PROJECT_SEO[p.slug] ??
       CITY_PROJECT_SEO[p.slug] ??
-      (p.slug === "alford-farms"
-        ? {
-            title: "Alford Farms, East Palatka — permit & development status",
-            description:
-              "PUD24-000004 on SR 207 / Alford Road. ERP IND-107-224892-1 issued Nov 2025; transfer 224892-3 Sep 15, 2026; amenity 224892-2 Sep 23, 2026. No plat; not selling.",
-          }
-        : p.slug === "collection-at-palatka"
-          ? {
-              title: "The Collection at Palatka: Century Complete homes",
-              description:
-                "Three quick move-in homes from $266,990 on the builder page Dec 27, 2026. Floor plans start at $214,990. Independent tracker, not the builder.",
-          }
-          : p.slug === "nobles-crossing"
+      (p.slug === "collection-at-palatka"
+        ? COLLECTION_SEO
+        : p.slug === "nobles-crossing"
             ? {
                 title: "Nobles Crossing Palatka: Century Complete homes",
-                description:
-                  "Nobles Crossing at 157 Newcastle Road — plans from about $305k; Dec 27, 2026 builder page still showed sold-out / new releases. Confirm inventory live.",
+                description: `Nobles Crossing at 157 Newcastle Road in Palatka: plans from about $304,990, but the builder page said sold out on ${NOBLES_CHECKED}. Check before you go.`,
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
@@ -136,7 +126,7 @@ export const Route = createFileRoute("/developments/$slug")({
     return seo({
       ...custom,
       path: `/developments/${p.slug}`,
-      siteName: !(p.slug in PROJECT_SEO),
+      siteName: !(p.slug in PROJECT_SEO) && custom !== COLLECTION_SEO,
     });
   },
   component: ProjectPage,
@@ -219,9 +209,9 @@ function ProjectPage() {
         </>
       ) : project.slug === "nobles-crossing" ? (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Century Complete community at 157 Newcastle Road in Palatka. Plans still publish from
-          about $305k, but a Dec 27, 2026 builder-page recheck still showed “Sold Out / New
-          Releases Coming Soon” — confirm inventory live. Separate from The Collection at Palatka.
+          Century Complete community at 157 Newcastle Road in Palatka. Plans are listed from
+          about $304,990, but the builder page still said “Sold Out / New Releases Coming Soon” on{" "}
+          {NOBLES_CHECKED}, so call before you visit. Separate from The Collection at Palatka.
         </p>
       ) : project.slug === "b-and-r-east-palatka-pud" ? (
         <>
@@ -333,6 +323,9 @@ function ProjectPage() {
               <li key={home.address} className="border border-border bg-card px-4 py-3">
                 <p className="text-lg font-medium">{home.address}</p>
                 <p className="mt-1 text-lg tabular-nums">{home.price}</p>
+                {home.priceNote ? (
+                  <p className="text-base font-medium text-primary">{home.priceNote}</p>
+                ) : null}
                 <p className="mt-1 text-base text-muted">
                   {home.plan} plan: {home.size}
                 </p>

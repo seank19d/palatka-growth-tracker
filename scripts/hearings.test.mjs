@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { splitHearings } from "../src/lib/hearings.ts";
 import { formatDateShort, isoDay } from "../src/lib/format.ts";
+import { NOBLES_CHECKED, NOBLES_SUMMARY, NOBLES_UNITS_NOTE } from "../src/lib/data/nobles-crossing.ts";
 import { WATER_PAUSE_ANSWER, WATER_PAUSE_SHORT } from "../src/lib/data/water-pause.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,11 +28,14 @@ test("dates render in Palatka time on every machine", () => {
   assert.equal(isoDay(null), undefined);
 });
 
-test("tracker calendar has unique dates, and scheduled rows are not marked as decided", () => {
+test("tracker calendar rows have unique keys, share one check date, and scheduled rows are not marked as decided", () => {
   const src = read("src/routes/putnam-county-development-tracker.tsx");
   const calendar = src.slice(src.indexOf("const HEARINGS"), src.indexOf("export const Route"));
-  const found = [...calendar.matchAll(/date: "(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
-  assert.equal(new Set(found).size, found.length);
+  const rows = [...calendar.matchAll(/date: "(\d{4}-\d{2}-\d{2})",(?:\s*place: "([^"]+)")?/g)];
+  const found = rows.map((m) => m[1]);
+  const keys = rows.map((m) => `${m[1]} ${m[2] ?? ""}`);
+  assert.equal(new Set(keys).size, keys.length);
+  assert.doesNotMatch(src, /[Aa]s of Dec \d/);
   for (const date of ["2027-01-04", "2027-01-12", "2027-01-14", "2027-01-22", "2027-01-26"]) {
     assert.ok(found.includes(date), date);
   }
@@ -71,5 +75,16 @@ test("Nobles Crossing permit facts match between seed and voice card", () => {
     const block = read(rel).split('slug: "nobles-crossing"')[1].split(/slug: "/)[0];
     assert.match(block, /acres: 38\.62/, rel);
     assert.match(block, /sjrwmdFile: "97645-3"/, rel);
+    assert.match(block, /latestSummary: NOBLES_SUMMARY/, rel);
+    assert.match(block, /unitsNote: NOBLES_UNITS_NOTE/, rel);
   }
+});
+
+test("Nobles Crossing summary carries the shared check date", () => {
+  assert.ok(NOBLES_SUMMARY.includes(NOBLES_CHECKED.replace("December", "Dec")));
+  assert.ok(NOBLES_UNITS_NOTE.includes(NOBLES_CHECKED));
+});
+
+test("links to a section on another page jump straight to it", () => {
+  assert.match(read("src/router.tsx"), /defaultHashScrollIntoView: \{ behavior: "instant" \}/);
 });

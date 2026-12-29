@@ -1,5 +1,6 @@
 import { CITY_PROJECTS } from "./city-projects";
 import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
+import { NOBLES_SUMMARY, NOBLES_UNITS_NOTE } from "./nobles-crossing";
 import { PROJECT_PINS } from "./project-pins";
 import {
   BEVERLYS_SUMMARY,
@@ -182,7 +183,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary: COLLECTION_SUMMARY,
-    latestSummaryAt: "2026-12-27T13:20:00.000Z",
+    latestSummaryAt: "2026-12-29T13:40:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -251,6 +252,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0020-1208-s-12th-st/",
       },
+      {
+        occurredOn: "2026-12-29",
+        title: "256 Mango Dr drops to $252,888",
+        body: "Builder page recheck: 256 Mango Dr (Lot 0017), a Cabot plan, was $266,990 on Dec 27. 264 Mango Dr ($270,990), 1208 S 12th St ($285,990) and all three floor plan prices are unchanged.",
+        sourceLabel: "Century Complete lot page",
+        sourceUrl:
+          "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0017-256-mango-dr/",
+      },
     ],
   },
   {
@@ -264,8 +273,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     acres: 38.62,
     lotsCurrent: null,
     lotsRezoning: null,
-    unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 27, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+    unitsNote: NOBLES_UNITS_NOTE,
     commercialSqft: null,
     builder: "Century Complete (Century Communities)",
     developer: "Century Complete (builder); Nobles Crossing, LLC (SJRWMD permit holder)",
@@ -287,9 +295,8 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
-    latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 27, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
-    latestSummaryAt: "2026-12-27T13:20:00.000Z",
+    latestSummary: NOBLES_SUMMARY,
+    latestSummaryAt: "2026-12-29T13:40:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,

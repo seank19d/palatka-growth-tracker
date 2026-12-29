@@ -40,4 +40,13 @@ export const STORED_PROJECT_MILESTONES: {
     sourceUrl: "https://palatkafl.portal.civicclerk.com/event/1492/files",
     sourceLabel: "November 5 minutes, in the December 3 Historic Preservation Board packet",
   },
+  {
+    slug: "palatka-riverfront-infill",
+    occurredOn: "2026-11-13",
+    title: "Preservation board backs the Downtown/Newtown historic district 5-1",
+    body: "The Historic Preservation Board voted 5-1 to recommend the district to the City Commission. Some property owners raised concerns about notice, restrictions and the cost of redevelopment. This is a recommendation, not a final decision.",
+    sourceUrl:
+      "https://citizenportal.ai/articles/12106481/florida/putnam-county/palatka/palatka-preservation-board-backs-proposed-downtown-newtown-historic-district",
+    sourceLabel: "Citizen Portal record of the November 13 meeting",
+  },
 ];
