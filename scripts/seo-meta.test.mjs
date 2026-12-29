@@ -747,3 +747,16 @@ test("every page prints the current utility numbers from one place", () => {
   assert.match(guide, /faqJsonLd\(\[\.\.\.UTILITY_FAQS\]\)/);
   assert.match(guide, /<UtilityFaq \/>/);
 });
+
+test("digest signup stays readable on the homepage and in the dark footer", () => {
+  const css = readFileSync(join(root, "src/editorial.css"), "utf8");
+  assert.doesNotMatch(
+    css,
+    /:where\([^)]*\) button \{\s*color: inherit/,
+    "an unlayered colour rule beats the button component's own text colour",
+  );
+  const form = readFileSync(join(root, "src/components/leads/digest-signup-form.tsx"), "utf8");
+  const cards = [...form.matchAll(/"border border-border bg-card [^"]*"/g)].map((m) => m[0]);
+  assert.equal(cards.length, 3);
+  assert.ok(cards.every((c) => c.includes("text-fg")));
+});
