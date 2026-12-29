@@ -1,6 +1,8 @@
 /** Inviteful card summaries pinned so automation digests cannot re-bot them. */
 import { CITY_PROJECTS } from "./city-projects";
+import { CALENDAR_CHECKED } from "./county-calendar";
 import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
+import { NOBLES_SUMMARY, NOBLES_UNITS_NOTE } from "./nobles-crossing";
 import {
   BEVERLYS_SUMMARY,
   BEVERLYS_UNITS_NOTE,
@@ -58,10 +60,8 @@ export const VOICE_CARD_SUMMARIES: {
   },
   {
     slug: "nobles-crossing",
-    latestSummary:
-      "Nobles Crossing (Century Complete) — builder page rechecked Dec 27, 2026 still shows “Sold Out / New Releases Coming Soon” while advertising three single-story plans from about $304,990–$338,990 and a directions address at 157 Newcastle Road. Treat current move-in inventory as unconfirmed on the primary builder page; verify there before planning a closing. SJRWMD first permitted the 38.6-acre subdivision for 26 lots in 2006. A Nov 21, 2025 change (permit 97645-3) released Lots 2 and 3 from a conservation easement so they can be built on, and split the old recreation area into Lots 26 and 27. Separate from The Collection at Palatka.",
-    unitsNote:
-      "Century Complete still publishes three single-story plans (about 1,684–2,023 sq ft) from about $304,990. A December 27, 2026 builder-page recheck still showed “Sold Out / New Releases Coming Soon,” so treat move-in inventory as unconfirmed on that primary source. Directions address listed as 157 Newcastle Road. Separate from The Collection at Palatka.",
+    latestSummary: NOBLES_SUMMARY,
+    unitsNote: NOBLES_UNITS_NOTE,
     locationLabel: "157 Newcastle Road, Palatka",
     acres: 38.62,
     developer: "Century Complete (builder); Nobles Crossing, LLC (SJRWMD permit holder)",
@@ -70,7 +70,7 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "east-river-road",
     latestSummary:
-      "Two rezoning requests are pending along East River Road in East Palatka, and neither is selling homes. PUD26-000006 (BNR / D.R. Horton) covers about 55.5 acres. The Planning Commission recommended a 160-unit cap, Horton asked for up to 165, and on December 8, 2026 commissioners continued the hearing to January 22, 2027. The county calendar still lists no January 22 meeting as of December 27, so confirm the date with the county. PUD26-000003 (Fullwood Wright) covers about 175 acres along East River Road and Fulwood Road, in the old River Bend Estates area. On December 9 the Planning Commission unanimously recommended denial; county commissioners make the final decision. Each request has its own page on this site.",
+      `Two rezoning requests are pending along East River Road in East Palatka, and neither is selling homes. PUD26-000006 (BNR / D.R. Horton) covers about 55.5 acres. The Planning Commission recommended a 160-unit cap, Horton asked for up to 165, and on December 8, 2026 commissioners continued the hearing to January 22, 2027. The county calendar still lists no January 22 meeting as of ${CALENDAR_CHECKED}, so confirm the date with the county. PUD26-000003 (Fullwood Wright) covers about 175 acres along East River Road and Fulwood Road, in the old River Bend Estates area. On December 9 the Planning Commission unanimously recommended denial; county commissioners make the final decision. Each request has its own page on this site.`,
     unitsNote:
       "This page is an index for the corridor. Unit counts are on the PUD26-000006 and PUD26-000003 pages, and none has been adopted by the county.",
     checkedAt: "2026-12-27T13:20:00.000Z",
@@ -161,10 +161,10 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "palatka-riverfront-infill",
     latestSummary:
-      "No large housing project turned up for downtown Palatka or the riverfront in the City records checked December 27, 2026. A downtown plan approved this year is mostly hotel rooms, restaurants and event space. On June 11 the City Commission adopted Ordinance 2026-28, a planned development for eight parcels (about 1.37 acres) on St. Johns Avenue and Reid Street, including the James Hotel. The staff report said homes were possible later but none were proposed. On November 5 the Historic Preservation Board approved the design of a new single-family home with a guest apartment at 506 Kirby Street. A proposed Downtown/Newtown historic district, which would add design review there, was on the Planning Board’s December 1 agenda. No result is posted.",
+      "No large housing project turned up for downtown Palatka or the riverfront in the City records checked December 29, 2026. A downtown plan approved this year is mostly hotel rooms, restaurants and event space. On June 11 the City Commission adopted Ordinance 2026-28, a planned development for eight parcels (about 1.37 acres) on St. Johns Avenue and Reid Street, including the James Hotel. The staff report said homes were possible later but none were proposed. On November 5 the Historic Preservation Board approved the design of a new single-family home with a guest apartment at 506 Kirby Street. A proposed Downtown/Newtown historic district would add design review there. The Historic Preservation Board backed it 5-1 on November 13. It was on the Planning Board’s December 1 agenda, but no result is posted.",
     unitsNote:
       "This page covers many small sites, so it has no lot count. The downtown plan gives the 200 block of St. Johns Avenue four years to finish and the remaining parcels ten, counted from when the agreement is recorded.",
-    checkedAt: "2026-12-27T13:20:00.000Z",
+    checkedAt: "2026-12-29T13:40:00.000Z",
     status: "concept",
     confidence: "watch",
   },

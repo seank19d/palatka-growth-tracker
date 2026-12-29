@@ -20,6 +20,11 @@ export const PAGE_SEO = {
     description:
       "The latest on new homes, permits and public hearings in Palatka, East Palatka and Putnam County, Florida. Each update is dated and names its source.",
   },
+  developments: {
+    title: "Palatka & East Palatka new construction and subdivisions",
+    description:
+      "See which Palatka and East Palatka communities are selling, planned or already built. Each page gives the status, the source and the date it was checked.",
+  },
 } satisfies Record<string, PageSeo>;
 
 export const GUIDE_SEO: Record<string, PageSeo> = {
@@ -31,6 +36,11 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
 };
 
 export const PROJECT_SEO: Record<string, PageSeo> = {
+  "alford-farms": {
+    title: "Alford Farms, East Palatka FL: is it selling yet?",
+    description:
+      "Not yet. Alford Farms on SR 207 has county zoning and a stormwater permit, but no recorded plat. See the 559-lot plan and what has to happen next.",
+  },
   "beverlys-crossing": {
     title: "Beverly’s Crossing, Palatka FL: custom homes from $385,000",
     description:

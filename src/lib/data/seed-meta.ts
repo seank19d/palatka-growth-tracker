@@ -583,6 +583,33 @@ export const SEED_UPDATES: {
     sourceLabel: "Clay Electric outage page — https://www.clayelectric.com/how-report-outage",
     createdAt: "2026-12-28T14:35:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Crescent City moves to allow more homes downtown",
+    body: "On December 10 Crescent City commissioners voted 5-0 to rezone 82 downtown parcels, about 24 acres, to Central Business. They also gave first approval to a zoning change that would let homes go on the ground floor or above, with a conditional-use permit. Commissioners dropped a rule that ground-floor homes sit behind an active business. That change still needs a final vote.",
+    kind: "whats_new",
+    sourceLabel:
+      "CivicTape record of the Dec 10, 2026 meeting — https://www.civictape.com/fl/crescent-city/meetings/amends-downtown-code-allow-ground-floor-2026-12-10",
+    createdAt: "2026-12-29T13:40:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "City will seek a forensic audit of its $2 million housing grant",
+    body: "On December 10 Palatka commissioners told the city manager to pursue a forensic audit of the state grant that paid for three new City homes. No firm was named. City staff described a first phase of about four to five weeks, and the last $478,534 of the grant stays on hold until commissioners review the findings. We listed the homes as 3-bedroom, as City records do. The Palatka Daily News reported that a commissioner found only two bedrooms in each of the two on Washington Street.",
+    kind: "whats_new",
+    sourceLabel:
+      "Citizen Portal record of the Dec 10, 2026 vote — https://citizenportal.ai/articles/12936627/florida/putnam-county/palatka/palatka-commission-directs-pursuit-of-forensic-audit-on-housing-grant",
+    createdAt: "2026-12-29T13:41:00.000Z",
+  },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "256 Mango Dr at The Collection drops to $252,888",
+    body: "Century Complete has cut this home’s price by $14,102 since December 27, when it was $266,990. It has 4 bedrooms, 2 baths and 1,684 sq ft, with move-in estimated for February. The other two homes did not change: 264 Mango Dr is $270,990 and 1208 S 12th St is $285,990. Floor plans still start at $214,990.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete lot page — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0017-256-mango-dr/",
+    createdAt: "2026-12-29T13:42:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

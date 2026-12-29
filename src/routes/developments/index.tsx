@@ -17,6 +17,7 @@ import { formatNumber } from "@/lib/format";
 import { fetchProjects } from "@/lib/data/api";
 import { ProjectFocusProvider } from "@/lib/project-focus";
 import { COLLECTION_NOW } from "@/lib/data/collection-homes";
+import { PAGE_SEO } from "@/lib/data/page-seo";
 import { breadcrumbJsonLd, faqJsonLd, seo } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 
@@ -41,12 +42,7 @@ const HUB_FAQS = [
 export const Route = createFileRoute("/developments/")({
   loader: () => fetchProjects(),
   head: () =>
-    seo({
-      title: "Palatka & East Palatka new construction and subdivisions",
-      description:
-        "Verified planned, selling, and existing housing files — Collection advertised from about $214,990; Nobles inventory unconfirmed; Alford Farms ERP issued/transferred, no plat yet.",
-      path: "/developments",
-    }),
+    seo({ ...PAGE_SEO.developments, path: "/developments", siteName: false }),
   component: DevelopmentsPage,
 });
 

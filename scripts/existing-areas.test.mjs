@@ -51,6 +51,7 @@ test("database-only milestones carry a source and are inserted once", () => {
 
 test("City-built homes are not presented as for sale", () => {
   assert.match(CITY_HOMES_ANSWER, /^Not yet\./);
-  assert.ok(CITY_HOMES_SOURCES.every((s) => s.url.startsWith("https://palatkafl.portal.civicclerk.com/")));
+  assert.ok(CITY_HOMES_SOURCES.every((s) => s.url.startsWith("https://")));
+  assert.ok(CITY_HOMES_SOURCES.some((s) => s.url.startsWith("https://palatkafl.portal.civicclerk.com/")));
   assert.match(read("src/routes/palatka-new-construction.tsx"), /answer: CITY_HOMES_ANSWER/);
 });

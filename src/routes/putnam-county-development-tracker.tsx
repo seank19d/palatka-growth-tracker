@@ -12,6 +12,7 @@ import {
   summarizeFreshness,
 } from "@/lib/data/freshness";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
+import { CALENDAR_CHECKED } from "@/lib/data/county-calendar";
 import { splitHearings } from "@/lib/hearings";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
@@ -37,7 +38,14 @@ const PAGE_FAQS = [
   },
 ] as const;
 
-const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: ReactNode }[] = [
+const HEARINGS: {
+  date: string;
+  /** Set when another board already has a row on the same date. */
+  place?: string;
+  title: ReactNode;
+  hasOutcome?: boolean;
+  body: ReactNode;
+}[] = [
   {
     date: "2026-12-08",
     title: "Putnam BOCC — San Mateo rezoning approved; PUD26-000006 continued",
@@ -110,7 +118,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
         <p className="mt-1 text-muted">
           Commission advanced the temporary potable-water capacity / connection pause on first
           reading. Staff recommended a second reading and public hearing on Jan 14, 2027; it is not
-          final unless adopted then. Dec 10 minutes were still unposted as of Dec 28, 2026.{" "}
+          final unless adopted then. Dec 10 minutes were still unposted as of {CALENDAR_CHECKED}.{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1488/files"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -121,6 +129,18 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
             <span className="sr-only"> (opens in a new tab)</span>
           </a>{" "}
           (agenda/packet 2530/2531; minutes not yet).
+        </p>
+        <p className="mt-2 text-muted">
+          Commissioners also told the city manager to pursue a forensic audit of the City’s housing
+          grant.{" "}
+          <Link
+            to="/palatka-new-construction"
+            hash="city-homes"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            What that means for the three City-built homes
+          </Link>
+          .
         </p>
       </>
     ),
@@ -193,7 +213,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
     body: (
       <>
         <p className="mt-1 text-muted">
-          No agenda posted as of Dec 28, 2026.{" "}
+          No agenda posted as of {CALENDAR_CHECKED}.{" "}
           <a
             href="https://www.putnam-fl.gov/event/port-authority-bocc-meeting/2027-01-12/"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -273,7 +293,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
         <p className="mt-1 text-muted">
           Staff recommended this date for the second reading and public hearing on the City water
           pause. If adopted, it takes effect immediately. CivicClerk event 1499 had no agenda files
-          as of Dec 28, 2026.{" "}
+          as of {CALENDAR_CHECKED}.{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1499"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -284,6 +304,40 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           .
+        </p>
+      </>
+    ),
+  },
+  {
+    date: "2027-01-14",
+    place: "Crescent City",
+    title: "6:00 p.m. · Crescent City Commission — downtown homes, next regular meeting",
+    body: (
+      <>
+        <p className="mt-1 text-muted">
+          Ordinance 2026-18 would allow homes on the ground floor or above in the downtown Central
+          Business district, with a conditional-use permit. It got first approval on Dec 10 and
+          needs a final vote. No agenda was posted as of {CALENDAR_CHECKED}, so that vote may come
+          later. The meeting is at 3 N Summit St.{" "}
+          <a
+            href="https://crescentcity-fl.com/2026/12/18/city-commission-regular-cra-meeting-january-14-2027-600-pm/"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Crescent City meeting notice
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>{" "}
+          ·{" "}
+          <a
+            href="https://crescentcity-fl.com/wp-content/uploads/2026/12/Revised-PACKET-December-10-2026-City-Commission.pdf"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dec 10 packet
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </p>
       </>
     ),
@@ -304,7 +358,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
           </Link>{" "}
           / draft Ordinance 2026-022 (BNR / Horton East River Estates) to this date after the first
           of two public hearings, according to news reports. An AI-generated record of the meeting
-          gives a 9 a.m. start. As of Dec 28, 2026 the county calendar lists no Jan 22 meeting, only
+          gives a 9 a.m. start. As of {CALENDAR_CHECKED} the county calendar lists no Jan 22 meeting, only
           regular meetings on Jan 12 and Jan 26. Confirm with the county before you go.{" "}
           <a
             href="https://citizenportal.ai/source/12882175/putnam-county-fl-board-of-county-commission-meeting-12-8-26"
@@ -346,7 +400,7 @@ const HEARINGS: { date: string; title: ReactNode; hasOutcome?: boolean; body: Re
     body: (
       <>
         <p className="mt-1 text-muted">
-          No agenda posted as of Dec 28, 2026. Check it for{" "}
+          No agenda posted as of {CALENDAR_CHECKED}. Check it for{" "}
           <Link
             to="/developments/$slug"
             params={{ slug: "b-and-r-east-palatka-pud" }}
@@ -387,7 +441,7 @@ function HearingList({ hearings, today }: { hearings: typeof HEARINGS; today: st
   return (
     <ul className="mt-4 space-y-4 text-base leading-relaxed">
       {hearings.map((h) => (
-        <li key={h.date} className="border-t border-border pt-4">
+        <li key={`${h.date} ${h.place ?? ""}`} className="border-t border-border pt-4">
           <p className="font-medium">
             <time dateTime={h.date}>{formatDateShort(h.date)}</time> · {h.title}
           </p>
@@ -473,8 +527,8 @@ function PutnamCountyTrackerPage() {
           Hearing calendar (next dates &amp; outcomes)
         </h2>
         <p className="mt-2 text-base text-muted">
-          Next dates first, then past outcomes. Agenda postings are not final votes. Rechecked Dec
-          28, 2026.
+          Next dates first, then past outcomes. Agenda postings are not final votes. Rechecked{" "}
+          {CALENDAR_CHECKED}.
         </p>
         <h3 className="mt-6 font-display text-xl font-semibold">Upcoming dates</h3>
         {upcoming.length ? (
