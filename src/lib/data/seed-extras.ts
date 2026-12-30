@@ -1,4 +1,5 @@
 import { COLLECTION_NOW } from "./collection-homes";
+import { APPRAISER, HOMESTEAD_SHORT } from "./homestead";
 import { CLAY, FPL } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
@@ -386,21 +387,27 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
     sortOrder: 10,
   },
   {
+    question: "How do I get the homestead exemption in Putnam County?",
+    answer:
+      `${HOMESTEAD_SHORT} For non-school taxes it covers up to $150,000 of assessed value in 2027 and up to $250,000 in 2028, if you were a permanent Florida resident by December 31, 2026. People who move here later start with up to $50,000. File online, or at ${APPRAISER.office}. Questions: ${APPRAISER.phone}. The homestead guide on this site has the details.`,
+    sortOrder: 11,
+  },
+  {
     question: "Which schools would we use?",
     answer:
       "Putnam County School District. Palatka Jr.-Sr. High is the main Palatka secondary campus. Elementary assignments depend on the address — use the district’s school locator, not a Facebook comment. St. Johns River State College has a Palatka campus for dual-enrollment and two-year programs.",
-    sortOrder: 11,
+    sortOrder: 12,
   },
   {
     question: "How does this site stay updated?",
     answer:
       "County pages, water-management notices, and news feeds are checked on a schedule. New items must show positive Putnam County, Florida identification plus a housing signal before they can become public project pages. Auto-detected candidates stay quarantined until reviewed. If a check fails, the last good file stays on the site. The footer “report refreshed” date is not the same as every project’s source verification date.",
-    sortOrder: 12,
+    sortOrder: 13,
   },
   {
     question: "Are you the county or a realtor?",
     answer:
       "No. This is an independent public report and moving guide. It is not Putnam County, not the City of Palatka, not D.R. Horton, and not a brokerage. Sources are linked. If a county PDF and this page disagree, the county PDF wins.",
-    sortOrder: 13,
+    sortOrder: 14,
   },
 ];

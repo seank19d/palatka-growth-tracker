@@ -4,8 +4,11 @@ import { GuideProse } from "@/components/guide/prose";
 import { ProductBlock } from "@/components/guide/product-block";
 import { JsonLd } from "@/components/json-ld";
 import { formatDateShort } from "@/lib/format";
+import { GuideAnswers, LINK } from "@/components/guide/answers";
+import { HomesteadFiling } from "@/components/guide/homestead-answers";
 import { UtilityContacts, UtilityFaq } from "@/components/guide/utility-answers";
 import { fetchGuidePage } from "@/lib/data/api";
+import { HOMESTEAD_FAQS, HOMESTEAD_SOURCES } from "@/lib/data/homestead";
 import { GUIDE_SEO } from "@/lib/data/page-seo";
 import { UTILITY_FAQS } from "@/lib/data/utility-contacts";
 import { breadcrumbJsonLd, faqJsonLd, seo } from "@/lib/seo";
@@ -90,6 +93,7 @@ function GuidePage() {
               },
             },
             ...(page.slug === "utilities" ? [faqJsonLd([...UTILITY_FAQS])] : []),
+            ...(page.slug === "homestead-exemption" ? [faqJsonLd([...HOMESTEAD_FAQS])] : []),
           ]}
         />
         <Link to="/guide" className="text-base text-muted hover:text-primary">
@@ -102,13 +106,19 @@ function GuidePage() {
         </div>
         <p className="mt-3 max-w-prose text-lg text-muted">{page.excerpt}</p>
         <p className="mt-2 text-xs text-subtle">
-          Last refreshed {formatDateShort(page.lastRefreshedAt)}
+          Last updated {formatDateShort(page.lastRefreshedAt)}
         </p>
         {page.slug === "utilities" ? <UtilityContacts /> : null}
         <div className="mt-10">
           <GuideProse sections={sections} />
         </div>
         {page.slug === "utilities" ? <UtilityFaq /> : null}
+        {page.slug === "homestead-exemption" ? (
+          <>
+            <HomesteadFiling />
+            <GuideAnswers id="homestead-faq" faqs={HOMESTEAD_FAQS} sources={HOMESTEAD_SOURCES} />
+          </>
+        ) : null}
         <div className="mt-12">
           <ProductBlock products={products} />
         </div>
@@ -138,7 +148,11 @@ function GuidePage() {
               </>
             ) : page.slug === "moving-checklist" ? (
               <>
-                Truck booked?{" "}
+                Bought your home?{" "}
+                <Link to="/guide/$slug" params={{ slug: "homestead-exemption" }} className={LINK}>
+                  File for homestead by March 1
+                </Link>
+                . Truck booked?{" "}
                 <Link to="/move" className="font-medium text-primary underline-offset-4 hover:underline">
                   What to pack and have waiting
                 </Link>
@@ -162,7 +176,11 @@ function GuidePage() {
               </>
             ) : page.slug === "cost-of-living" ? (
               <>
-                Street-level electric and water?{" "}
+                Buying a main home?{" "}
+                <Link to="/guide/$slug" params={{ slug: "homestead-exemption" }} className={LINK}>
+                  Homestead exemption guide
+                </Link>
+                . Street-level electric and water?{" "}
                 <Link
                   to="/guide/$slug"
                   params={{ slug: "utilities" }}

@@ -7,6 +7,7 @@ import {
   ShoppingBag,
   Trees,
   Truck,
+  ReceiptText,
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ const GLYPHS = {
   shopping: ShoppingBag,
   outdoors: Trees,
   "cost-of-living": CircleDollarSign,
+  "homestead-exemption": ReceiptText,
   "local-tips": Coffee,
 } as const;
 

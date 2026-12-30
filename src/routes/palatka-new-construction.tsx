@@ -170,7 +170,30 @@ function PalatkaNewConstructionPage() {
           </Link>
           : a 559-lot plan across the river in East Palatka.
         </li>
+        <li>
+          <Link
+            to="/developments/$slug"
+            params={{ slug: "stella-oaks" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Stella Oaks
+          </Link>
+          : about 13 homes planned in Crescent City, waiting on utility funding and a permit.
+        </li>
       </ul>
+      <h2 className="mt-8 font-display text-2xl font-semibold">Before you budget: property taxes</h2>
+      <p className="mt-3 text-lg leading-relaxed">
+        Florida’s homestead exemption gets bigger in 2027, and you have to apply for it. A home you move
+        into after January 1 starts the next year.{" "}
+        <Link
+          to="/guide/$slug"
+          params={{ slug: "homestead-exemption" }}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          See how much it covers and how to file
+        </Link>
+        .
+      </p>
       <p className="mt-3 text-sm text-subtle" role="status">
         {formatFreshnessLine(freshness)}
       </p>
