@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Droplets, GraduationCap, Search, Waves, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { JsonLd } from "@/components/json-ld";
 import { Kicker } from "@/components/brand/kicker";
+import { PageBody, PageHead } from "@/components/layout/page";
 import { ProductBlock } from "@/components/guide/product-block";
 import { MapEmbed } from "@/components/projects/map-embed";
 import { StatusBadge } from "@/components/projects/status-badge";
@@ -47,7 +48,7 @@ function AddressPage() {
   const kit = result && !result.error ? kitFor(result, products) : [];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+    <main>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -57,63 +58,67 @@ function AddressPage() {
           faqJsonLd(ADDRESS_FAQS),
         ]}
       />
-      <Kicker>Street file</Kicker>
-      <h1 className="mt-3 font-display text-4xl font-semibold md:text-5xl">
-        Check a Palatka address
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-        See whether it is inside city limits, who to call about water and power, its flood zone, and
-        new homes nearby.
-      </p>
-
-      <form
-        className="mt-8 flex flex-col gap-3 sm:flex-row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit(value);
-        }}
-      >
-        <Input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          name="q"
-          placeholder="2706 Cecille Ave, Palatka, FL"
-          aria-label="Street address"
-          className="h-12 shrink-0 rounded-sm text-base sm:flex-1"
-          autoComplete="street-address"
-        />
-        <Button type="submit" className="h-12 shrink-0">
-          <Search className="size-4" />
-          Check address
-        </Button>
-      </form>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {ADDRESS_EXAMPLES.map((ex) => (
-          <button
-            key={ex.query}
-            type="button"
-            onClick={() => {
-              setValue(ex.query);
-              submit(ex.query);
-            }}
-            className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-base hover:bg-secondary"
-          >
-            {ex.label}
-          </button>
-        ))}
-      </div>
-
-      {result?.error ? (
-        <p className="mt-8 border border-border bg-card px-4 py-4 text-base leading-relaxed">{result.error}</p>
-      ) : null}
-
-      {result && !result.error ? <Decoded result={result} kit={kit} /> : null}
-
-      {!result && (
-        <p className="mt-10 text-base leading-relaxed text-muted">
-          Works for any address in Putnam County, Florida, including Crescent City and Interlachen.
+      <PageHead>
+        <Kicker>Street file</Kicker>
+        <h1>Check a Palatka address</h1>
+        <p className="lede">
+          See whether it is inside city limits, who to call about water and power, its flood zone,
+          and new homes nearby.
         </p>
-      )}
+
+        <form
+          className="mt-7 flex max-w-2xl flex-col gap-3 sm:flex-row"
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit(value);
+          }}
+        >
+          <Input
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            name="q"
+            placeholder="2706 Cecille Ave, Palatka, FL"
+            aria-label="Street address"
+            className="h-12 shrink-0 text-base sm:flex-1"
+            autoComplete="street-address"
+          />
+          <Button type="submit" className="h-12 shrink-0">
+            <Search className="size-4" />
+            Check address
+          </Button>
+        </form>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {ADDRESS_EXAMPLES.map((ex) => (
+            <button
+              key={ex.query}
+              type="button"
+              onClick={() => {
+                setValue(ex.query);
+                submit(ex.query);
+              }}
+              className="chip"
+            >
+              {ex.label}
+            </button>
+          ))}
+        </div>
+      </PageHead>
+      <PageBody>
+        {result?.error ? (
+          <p className="border border-border bg-card px-4 py-4 text-base leading-relaxed rounded-lg">
+            {result.error}
+          </p>
+        ) : null}
+
+        {result && !result.error ? <Decoded result={result} kit={kit} /> : null}
+
+        {!result && (
+          <p className="text-lg text-muted">
+            Works for any address in Putnam County, Florida, including Crescent City and
+            Interlachen.
+          </p>
+        )}
+      </PageBody>
     </main>
   );
 }
@@ -138,19 +143,19 @@ function kitFor(result: DecodeResult, products: AffiliateProduct[]): AffiliatePr
   return products.filter((p) => want.has(p.title)).sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
+const FACT_ICONS = [Droplets, Zap, Waves, GraduationCap];
+
 function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[] }) {
   const facts: DecodeFact[] = [result.water, result.electric, result.flood, result.school];
   const factTitle = ["Water", "Electric", "Flood", "Schools"];
 
   return (
-    <section className="mt-10 space-y-8">
-      <article className="border border-border bg-card p-5 md:p-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-          {result.jurisdictionLabel}
-        </p>
+    <section className="space-y-8">
+      <article className="border border-border bg-card p-5 md:p-7 rounded-lg">
+        <p className="text-xs font-semibold text-muted">{result.jurisdictionLabel}</p>
         <h2 className="mt-2 font-display text-2xl font-semibold leading-tight">{result.matched}</h2>
         {result.caution ? null : (
-          <p className="mt-2 font-mono text-sm tabular-nums text-subtle">
+          <p className="mt-2 text-sm tabular-nums text-subtle">
             {result.lat.toFixed(5)}°N {Math.abs(result.lng).toFixed(5)}°W
           </p>
         )}
@@ -162,31 +167,37 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
         </p>
       </article>
 
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {facts.map((f, i) => {
+          const Icon = FACT_ICONS[i];
+          return (
+            <li key={factTitle[i]} className="panel p-5">
+              <p className="fact-kind">
+                <Icon aria-hidden />
+                {factTitle[i]}
+              </p>
+              <p className="mt-2 text-lg font-semibold leading-snug">{f.label}</p>
+              <p className="mt-1 text-base leading-relaxed text-muted">{f.detail}</p>
+              {f.href ? (
+                <a
+                  href={f.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-base font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  {f.hrefLabel || "Open source"}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </a>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+
       {result.caution ? null : (
         <MapEmbed lat={result.lat} lng={result.lng} label={result.matched} />
       )}
-
-      <ul className="grid gap-3">
-        {facts.map((f, i) => (
-          <li key={factTitle[i]} className="border border-border bg-card px-4 py-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">{factTitle[i]}</p>
-            <p className="mt-2 font-medium">{f.label}</p>
-            <p className="mt-1 text-base leading-relaxed text-muted">{f.detail}</p>
-            {f.href ? (
-              <a
-                href={f.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-base font-medium text-primary underline-offset-4 hover:underline"
-              >
-                {f.hrefLabel || "Open source"}
-                <span className="sr-only"> (opens in a new tab)</span>
-                <ArrowRight className="size-3.5" aria-hidden />
-              </a>
-            ) : null}
-          </li>
-        ))}
-      </ul>
 
       {result.nearby.length ? (
         <div>
@@ -198,14 +209,15 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
                   to="/developments/$slug"
                   params={{ slug: n.slug }}
                   className={cn(
-                    "flex items-center justify-between gap-4 border px-4 py-4 hover:bg-secondary/50",
-                    n.slug === "collection-at-palatka" ? "border-primary bg-accent" : "border-border bg-card",
+                    "file-link",
+                    n.slug === "collection-at-palatka" && "file-link-featured",
                   )}
                 >
                   <span>
                     <span className="block font-display text-xl font-semibold">{n.name}</span>
                     <span className="mt-1 block text-base text-muted">
-                      {n.miles < 0.5 ? "Less than half a mile" : `${n.miles.toFixed(1)} mi`} · {n.locationLabel}
+                      {n.miles < 0.5 ? "Less than half a mile" : `${n.miles.toFixed(1)} mi`} ·{" "}
+                      {n.locationLabel}
                     </span>
                   </span>
                   <span className="flex shrink-0 items-center gap-2">

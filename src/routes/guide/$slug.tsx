@@ -1,9 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 import { GuideGlyph } from "@/components/brand/guide-glyph";
+import { PageBody, PageHead } from "@/components/layout/page";
 import { GuideProse } from "@/components/guide/prose";
 import { ProductBlock } from "@/components/guide/product-block";
 import { JsonLd } from "@/components/json-ld";
-import { formatDateShort } from "@/lib/format";
+import { formatDateShort, slugId } from "@/lib/format";
 import { External, GuideAnswers, LINK } from "@/components/guide/answers";
 import { HomesteadFiling } from "@/components/guide/homestead-answers";
 import { UtilityContacts, UtilityFaq } from "@/components/guide/utility-answers";
@@ -54,64 +56,74 @@ function GuidePage() {
   const { page, nav, products } = Route.useLoaderData();
   const sections = withSchoolsCallout(page.slug, page.sections);
   const sources = GUIDE_SOURCES[page.slug];
+  const toc = [
+    ...(page.slug === "utilities"
+      ? [{ id: "utility-contacts", label: "Phone numbers and office hours" }]
+      : []),
+    ...sections.flatMap((s) => (s.heading ? [{ id: slugId(s.heading), label: s.heading }] : [])),
+    ...(page.slug === "utilities" ? [{ id: "utility-faq", label: "Common questions" }] : []),
+    ...(page.slug === "homestead-exemption"
+      ? [
+          { id: "homestead-filing", label: "Where to file" },
+          { id: "homestead-faq", label: "Common questions" },
+        ]
+      : []),
+  ];
   return (
-    <main className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-[13rem_1fr] md:px-6 md:py-14">
-      <aside className="hidden md:block">
-        <p className="text-xs uppercase tracking-[0.16em] text-muted">Guide</p>
-        <nav className="mt-3 space-y-1 text-sm">
-          {nav.map((g) => (
-            <Link
-              key={g.slug}
-              to="/guide/$slug"
-              params={{ slug: g.slug }}
-              className="block rounded-md px-2 py-2 text-muted transition-colors duration-150 hover:bg-secondary hover:text-fg data-[status=active]:bg-accent data-[status=active]:font-medium data-[status=active]:text-fg"
-              activeProps={{ className: "block rounded-md bg-accent px-2 py-2 font-medium text-fg" }}
-            >
-              <span className="flex items-center gap-2">
-                <GuideGlyph slug={g.slug} className="size-4 text-primary" />
-                {g.navLabel}
-              </span>
-            </Link>
-          ))}
-        </nav>
-      </aside>
-      <article>
-        <JsonLd
-          data={[
-            breadcrumbJsonLd([
-              { name: "Home", path: "/" },
-              { name: "Living guide", path: "/guide" },
-              { name: page.navLabel, path: `/guide/${page.slug}` },
-            ]),
-            {
-              "@context": "https://schema.org",
-              "@type": "WebPage",
-              name: page.title,
-              description: page.excerpt,
-              dateModified: page.lastRefreshedAt,
-              about: {
-                "@type": "Place",
-                name: "Palatka, East Palatka, and Putnam County, Florida",
-              },
+    <main>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Living guide", path: "/guide" },
+            { name: page.navLabel, path: `/guide/${page.slug}` },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: page.title,
+            description: page.excerpt,
+            dateModified: page.lastRefreshedAt,
+            about: {
+              "@type": "Place",
+              name: "Palatka, East Palatka, and Putnam County, Florida",
             },
-            ...(page.slug === "utilities" ? [faqJsonLd([...UTILITY_FAQS])] : []),
-            ...(page.slug === "homestead-exemption" ? [faqJsonLd([...HOMESTEAD_FAQS])] : []),
-          ]}
-        />
-        <Link to="/guide" className="text-base text-muted hover:text-primary">
-          ← Living guide
+          },
+          ...(page.slug === "utilities" ? [faqJsonLd([...UTILITY_FAQS])] : []),
+          ...(page.slug === "homestead-exemption" ? [faqJsonLd([...HOMESTEAD_FAQS])] : []),
+        ]}
+      />
+      <PageHead>
+        <Link to="/guide" className="file-back">
+          <ArrowLeft aria-hidden />
+          Living guide
         </Link>
-        <p className="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-muted">Living guide</p>
-        <div className="mt-3 flex items-start gap-3">
-          <GuideGlyph slug={page.slug} className="mt-1 size-10 shrink-0 rounded-sm bg-accent p-2" />
-          <h1 className="font-display text-4xl font-semibold md:text-5xl">{page.title}</h1>
+        <div className="guide-title">
+          <GuideGlyph slug={page.slug} className="guide-glyph" />
+          <h1>{page.title}</h1>
         </div>
-        <p className="mt-3 max-w-prose text-lg text-muted">{page.excerpt}</p>
-        <p className="mt-2 text-xs text-subtle">
+        <p className="lede">{page.excerpt}</p>
+        <p className="mt-3 text-sm text-subtle">
           Last updated {formatDateShort(page.lastRefreshedAt)}
         </p>
+      </PageHead>
+      <PageBody
+        toc={toc}
+        explore={false}
+        aside={
+          <nav aria-label="All guides" className="guide-switch">
+            <p className="aside-title">More guides</p>
+            {nav.map((g) => (
+              <Link key={g.slug} to="/guide/$slug" params={{ slug: g.slug }}>
+                <GuideGlyph slug={g.slug} />
+                {g.navLabel}
+              </Link>
+            ))}
+          </nav>
+        }
+      >
         {page.slug === "utilities" ? <UtilityContacts /> : null}
-        <div className="mt-10">
+        <div className={page.slug === "utilities" ? "mt-12" : undefined}>
           <GuideProse sections={sections} />
         </div>
         {sources ? (
@@ -149,15 +161,24 @@ function GuidePage() {
             {page.slug === "utilities" ? (
               <>
                 On a well?{" "}
-                <Link to="/well" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/well"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Well-lot list
                 </Link>
                 . Storm season?{" "}
-                <Link to="/storm" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/storm"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Storm list
                 </Link>
                 . Working from the house?{" "}
-                <Link to="/office" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/office"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Office list
                 </Link>
                 .
@@ -169,11 +190,17 @@ function GuidePage() {
                   File for homestead by March 1
                 </Link>
                 . Truck booked?{" "}
-                <Link to="/move" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/move"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   What to pack and have waiting
                 </Link>
                 . Closing week?{" "}
-                <Link to="/punch" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/punch"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Walkthrough kit
                 </Link>
                 .
@@ -181,11 +208,17 @@ function GuidePage() {
             ) : page.slug === "outdoors" ? (
               <>
                 Yard and porch gear?{" "}
-                <Link to="/yard" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/yard"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Yard list
                 </Link>
                 . First summer humidity?{" "}
-                <Link to="/summer" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/summer"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Summer list
                 </Link>
                 .
@@ -205,11 +238,17 @@ function GuidePage() {
                   Clay Electric vs FPL utilities guide
                 </Link>
                 . Figuring the truck and whether to buy now?{" "}
-                <Link to="/move" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/move"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Moving list
                 </Link>{" "}
                 and{" "}
-                <Link to="/decide" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/decide"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   buy now or wait
                 </Link>{" "}
                 are here. Alford Farms still a PUD file? Status is on the{" "}
@@ -225,7 +264,10 @@ function GuidePage() {
             ) : page.slug === "local-tips" ? (
               <>
                 Storm, summer, well, walkthrough — the house kits are in{" "}
-                <Link to="/house" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/house"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   one place
                 </Link>
                 .
@@ -233,7 +275,10 @@ function GuidePage() {
             ) : page.slug === "shopping" ? (
               <>
                 More house lists with starter picks?{" "}
-                <Link to="/house" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/house"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Lists for the house
                 </Link>
                 .
@@ -241,15 +286,24 @@ function GuidePage() {
             ) : (
               <>
                 First summer?{" "}
-                <Link to="/summer" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/summer"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Summer list
                 </Link>
                 . Storm season?{" "}
-                <Link to="/storm" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/storm"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Storm list
                 </Link>
                 . Working from home?{" "}
-                <Link to="/office" className="font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/office"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   Office list
                 </Link>
                 .
@@ -257,7 +311,7 @@ function GuidePage() {
             )}
           </p>
         ) : null}
-      </article>
+      </PageBody>
     </main>
   );
 }

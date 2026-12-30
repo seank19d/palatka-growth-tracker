@@ -10,7 +10,10 @@ const DialogClose = DialogPrimitive.Close;
 function DialogOverlay({ className, ...props }: DialogPrimitive.DialogOverlayProps) {
   return (
     <DialogPrimitive.Overlay
-      className={cn("fixed inset-0 z-50 bg-fg/40", className)}
+      className={cn(
+        "fixed inset-0 z-50 bg-[#04141a]/60 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0",
+        className,
+      )}
       {...props}
     />
   );
@@ -22,14 +25,14 @@ function DialogContent({ className, children, ...props }: DialogPrimitive.Dialog
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[min(100%-1.5rem,36rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-surface p-6 shadow-[var(--shadow-border)] focus:outline-none",
+          "fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[min(100%-1.5rem,40rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl bg-surface p-6 shadow-[var(--shadow-border)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 md:p-8",
           className,
         )}
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className="absolute right-3 top-3 rounded-sm p-2 text-muted hover:bg-secondary hover:text-fg">
-          <X className="size-4" />
+        <DialogPrimitive.Close className="absolute right-3 top-3 grid size-11 place-items-center rounded-md text-muted hover:bg-secondary hover:text-fg">
+          <X className="size-5" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

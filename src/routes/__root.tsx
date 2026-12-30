@@ -13,6 +13,7 @@ import {
 } from "@/lib/error-component";
 import { APP_NAME } from "@/lib/constants";
 import { ORG_JSON_LD, SITE_URL, websiteJsonLd } from "@/lib/seo";
+import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import { JsonLd } from "@/components/json-ld";
 import { SovrnCommerceScript } from "@/components/sovrn-commerce-script";
 import appCss from "../styles.css?url";
@@ -38,19 +39,29 @@ export const Route = createRootRoute({
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { name: "theme-color", content: "#123b36" },
+        {
+          name: "theme-color",
+          content: THEME_COLORS.light,
+          media: "(prefers-color-scheme: light)",
+        },
+        {
+          name: "theme-color",
+          content: THEME_COLORS.dark,
+          media: "(prefers-color-scheme: dark)",
+        },
         { name: "application-name", content: APP_NAME },
       ],
       links: [
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
-        },
+        ...["besley-latin", "public-sans-latin"].map((font) => ({
+          rel: "preload",
+          href: `/fonts/${font}.woff2`,
+          as: "font",
+          type: "font/woff2",
+          crossOrigin: "anonymous" as const,
+        })),
         { rel: "stylesheet", href: appCss },
         { rel: "manifest", href: "/site.webmanifest" },
         { rel: "alternate", type: "text/plain", href: `${SITE_URL}/llms.txt`, title: "LLM" },
@@ -70,6 +81,7 @@ function RootDocument() {
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Impact.com site verification — requires `value`, not `content`. */}
         <meta
           name="impact-site-verification"
@@ -85,7 +97,7 @@ function RootDocument() {
         <AuthProvider>
           <a
             href="#main"
-            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#7ba540]"
+            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:rounded-md"
           >
             Skip to content
           </a>
@@ -95,7 +107,7 @@ function RootDocument() {
           </div>
           <SiteFooter lastUpdated={lastUpdated} />
         </AuthProvider>
-        <Toaster position="bottom-right" richColors />
+        <Toaster position="bottom-right" theme="system" richColors />
         <SovrnCommerceScript />
         <Scripts />
       </body>

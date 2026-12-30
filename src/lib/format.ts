@@ -61,7 +61,9 @@ export function shortCardBlurb(text: string | null | undefined, max = 220): stri
     .trim();
   if (!t) return "";
   // Split on .!? + space, but not after an initial ("D.R.") or a short form ("St. Johns").
-  const parts = t.split(/(?<=[.!?])(?<!(?:[A-Z]|\b(?:St|Dr|Mr|Mrs|Ms|No|Ave|Rd|Blvd))\.)\s+/).filter(Boolean);
+  const parts = t
+    .split(/(?<=[.!?])(?<!(?:[A-Z]|\b(?:St|Dr|Mr|Mrs|Ms|No|Ave|Rd|Blvd))\.)\s+/)
+    .filter(Boolean);
   let out = parts.slice(0, 2).join(" ");
   if (!out) out = t;
   if (out.length <= max) return out;
@@ -86,4 +88,12 @@ export function parseJson<T>(raw: string | T, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+/** An anchor id from a heading or question. */
+export function slugId(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

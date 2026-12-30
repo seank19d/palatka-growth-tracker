@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Kicker } from "@/components/brand/kicker";
+import { PageBody, PageHead } from "@/components/layout/page";
 import { FileAlertForm } from "@/components/leads/file-alert-form";
 import { JsonLd } from "@/components/json-ld";
 import { fetchFaqs } from "@/lib/data/api";
+import { slugId } from "@/lib/format";
 import { seo } from "@/lib/seo";
 
 const PUD_FAQ = {
@@ -30,7 +32,7 @@ function FaqPage() {
   const faqs = Route.useLoaderData();
   const all = [PUD_FAQ, ...faqs.filter((f) => f.question !== PUD_FAQ.question)];
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+    <main>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -42,51 +44,55 @@ function FaqPage() {
           })),
         }}
       />
-      <Kicker>FAQ</Kicker>
-      <h1 className="mt-2 font-display text-4xl font-semibold">Palatka housing FAQ</h1>
-      <p className="mt-3 text-lg text-muted">Answers follow the public file, not builder talking points.</p>
-      <dl className="mt-8 space-y-8">
-        {all.map((f) => (
-          <div key={String(f.id)} className="border-t border-border pt-6">
-            <dt className="font-display text-xl font-semibold">{f.question}</dt>
-            <dd className="mt-2 text-base leading-relaxed text-muted">
-              {f.question === "Clay Electric or FPL?" ? (
-                <>
-                  {f.answer} See the{" "}
-                  <Link
-                    to="/guide/$slug"
-                    params={{ slug: "utilities" }}
-                    className="font-medium text-primary underline-offset-4 hover:underline"
-                  >
-                    Clay Electric vs FPL utilities guide
-                  </Link>
-                  .
-                </>
-              ) : (
-                f.answer
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-10 text-base text-muted">
-        Moving here this year?{" "}
-        <Link to="/pack" className="font-medium text-primary underline-offset-4 hover:underline">
-          Moving to Putnam pack
-        </Link>
-        . Need the street-level utility picture?{" "}
-        <Link
-          to="/guide/$slug"
-          params={{ slug: "utilities" }}
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Clay Electric vs FPL
-        </Link>
-        .
-      </p>
-      <div className="mt-8">
-        <FileAlertForm sourcePath="/faq" />
-      </div>
+      <PageHead>
+        <Kicker>FAQ</Kicker>
+        <h1>Palatka housing FAQ</h1>
+        <p className="lede">Answers follow the public file, not builder talking points.</p>
+      </PageHead>
+      <PageBody toc={all.map((f) => ({ id: slugId(f.question), label: f.question }))}>
+        <dl className="answers">
+          {all.map((f) => (
+            <div key={String(f.id)}>
+              <dt id={slugId(f.question)}>{f.question}</dt>
+              <dd>
+                {f.question === "Clay Electric or FPL?" ? (
+                  <>
+                    {f.answer} See the{" "}
+                    <Link
+                      to="/guide/$slug"
+                      params={{ slug: "utilities" }}
+                      className="font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      Clay Electric vs FPL utilities guide
+                    </Link>
+                    .
+                  </>
+                ) : (
+                  f.answer
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-10 text-base text-muted">
+          Moving here this year?{" "}
+          <Link to="/pack" className="font-medium text-primary underline-offset-4 hover:underline">
+            Moving to Putnam pack
+          </Link>
+          . Need the street-level utility picture?{" "}
+          <Link
+            to="/guide/$slug"
+            params={{ slug: "utilities" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Clay Electric vs FPL
+          </Link>
+          .
+        </p>
+        <div className="mt-8">
+          <FileAlertForm sourcePath="/faq" />
+        </div>
+      </PageBody>
     </main>
   );
 }

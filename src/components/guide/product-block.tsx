@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowUpRight,
   Bandage,
   BatteryCharging,
   BedDouble,
@@ -78,11 +79,8 @@ export function logClick(id: number) {
 function ProductThumb({ title }: { title: string }) {
   const Icon = THUMBS[title] ?? ShoppingBag;
   return (
-    <span
-      className="flex size-[72px] shrink-0 items-center justify-center rounded-sm border border-border bg-secondary text-primary"
-      aria-hidden
-    >
-      <Icon className="size-8" strokeWidth={1.5} />
+    <span className="product-thumb" aria-hidden>
+      <Icon className="size-7" strokeWidth={1.5} />
     </span>
   );
 }
@@ -100,41 +98,51 @@ export function ProductBlock({
 }) {
   if (!products.length) return null;
   return (
-    <aside className={cn(AMAZON_NOREWRITE_CLASS, "phr-commerce")}>
-      <h2 className="phr-commerce-heading"><ShoppingBag size={20} aria-hidden />{heading}</h2>
-      {note && <p className="phr-commerce-note">{note}</p>}
-      <p className="phr-commerce-disclosure">{SHORT_AFFILIATE_DISCLOSURE}</p>
-      <ul className={cn("phr-product-list", grid && "phr-product-grid")}>
+    <aside aria-label={heading} className={cn(AMAZON_NOREWRITE_CLASS, "commerce")}>
+      <h2 className="commerce-heading">
+        <ShoppingBag size={22} aria-hidden />
+        {heading}
+      </h2>
+      {note && <p className="commerce-note">{note}</p>}
+      <p className="commerce-disclosure">{SHORT_AFFILIATE_DISCLOSURE}</p>
+      <ul className={cn("commerce-list", grid && "commerce-grid")}>
         {products.map((p) => {
           // priceLabel is only set when queries.server gated a fresh Creators
           // API sync. Default: no dollar amount — check-price CTA only.
           const livePrice = p.priceLabel?.trim() || null;
-          const action = livePrice
-            ? `${livePrice} on Amazon`
-            : "Check price on Amazon";
+          const action = livePrice ? `${livePrice} on Amazon` : "Check price on Amazon";
           return (
-          <li key={p.id}>
-            <a href={p.url} target="_blank" rel="noopener noreferrer sponsored"
-              onClick={() => logClick(p.id)}
-              className={cn(AMAZON_NOREWRITE_CLASS, "phr-product-link")}
-              aria-label={`${p.title}: ${action} (opens in a new tab)`}>
-              <ProductThumb title={p.title} />
-              <span className="phr-product-copy">
-                <span className="phr-product-title">{p.title}</span>
-                <span className="phr-product-benefit">{p.blurb}</span>
-                <span className="phr-product-action">{action} <span aria-hidden>↗</span></span>
-                <span className="phr-product-detail">
-                  {livePrice
-                    ? "Live price from Amazon · availability may change"
-                    : "Prices and availability change on Amazon"}
+            <li key={p.id}>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                onClick={() => logClick(p.id)}
+                className={cn(AMAZON_NOREWRITE_CLASS, "product")}
+              >
+                <ProductThumb title={p.title} />
+                <span className="product-copy">
+                  <span className="product-title">{p.title}</span>
+                  <span className="product-benefit">{p.blurb}</span>
+                  <span className="product-action">
+                    {action} <ArrowUpRight aria-hidden />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                  <span className="product-detail">
+                    {livePrice
+                      ? "Live price from Amazon · availability may change"
+                      : "Prices and availability change on Amazon"}
+                  </span>
                 </span>
-              </span>
-            </a>
-          </li>
+              </a>
+            </li>
           );
         })}
       </ul>
-      <p className="phr-commerce-note">Links open Amazon in a new tab. Choose an option and complete your purchase there. Items are sold separately; prices and availability may change.</p>
+      <p className="commerce-note">
+        Links open Amazon in a new tab. Choose an option and complete your purchase there. Items are
+        sold separately; prices and availability may change.
+      </p>
     </aside>
   );
 }

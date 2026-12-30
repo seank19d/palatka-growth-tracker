@@ -6,7 +6,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
     <input
       type={type}
       className={cn(
-        "flex h-11 w-full rounded-md border border-input bg-surface px-3 text-sm text-fg shadow-none transition-colors placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-12 w-full rounded-md border border-input bg-surface px-3 text-base text-fg shadow-none transition-colors placeholder:text-subtle disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}

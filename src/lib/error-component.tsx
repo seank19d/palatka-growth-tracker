@@ -33,14 +33,14 @@ export function AppErrorComponent({ error }: ErrorComponentProps) {
       <span className="text-destructive" aria-hidden="true">
         <TriangleAlert className="size-10" strokeWidth={2} />
       </span>
-      <h1 className="font-display text-2xl font-semibold">Something went wrong</h1>
-      <p className="max-w-md text-sm break-words text-muted">
+      <h1 className="font-display text-3xl font-semibold">Something went wrong</h1>
+      <p className="max-w-md break-words text-muted">
         {isStaleChunkError(error)
           ? "A new version of the site just went live. Reload the page."
           : (error instanceof Error ? error.message : String(error ?? "")) ||
             "An unexpected error occurred. Try reloading the page."}
       </p>
-      <a href="/" className="mt-2 text-sm text-primary underline-offset-4 hover:underline">
+      <a href="/" className="mt-2 font-medium text-primary underline-offset-4 hover:underline">
         Back to the report
       </a>
     </main>
@@ -53,11 +53,11 @@ export function NotFoundComponent() {
     document.title = title;
   }, [title]);
   return (
-    <main className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-6 text-center">
+    <main className="wrap notice">
       <title>{title}</title>
-      <p className="text-xs uppercase tracking-[0.2em] text-muted">404</p>
-      <h1 className="mt-2 font-display text-3xl font-semibold">Page not found</h1>
-      <p className="mt-3 text-muted">
+      <p className="kicker">404</p>
+      <h1>Page not found</h1>
+      <p className="mt-3 text-lg text-muted">
         That URL is not a development, guide, or other page on this site.
       </p>
       <Link to="/" className="mt-6 text-primary underline-offset-4 hover:underline">

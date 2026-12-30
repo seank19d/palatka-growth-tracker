@@ -258,7 +258,7 @@ test("round-ten hearing calendar names River Villas / Pilothouse and drops empty
 test("round-eleven corrects Nobles selling copy and names East Palatka PUD26 cases", () => {
   const hub = readFileSync(join(root, "src/routes/developments/index.tsx"), "utf8");
   assert.doesNotMatch(hub, /Collection and Nobles are listed as selling/);
-  assert.match(hub, /re-check Nobles/);
+  assert.match(hub, /re-check\s+Nobles/);
 
   const pack = readFileSync(join(root, "src/routes/pack.tsx"), "utf8");
   assert.doesNotMatch(pack, /Nobles Crossing on Newcastle Road is too/);
@@ -416,7 +416,12 @@ test("round-eighteen recheck note, CivicClerk 1499 link, and What's New anchors"
 
   const whats = readFileSync(join(root, "src/routes/whats-new.tsx"), "utf8");
   assert.match(whats, /update-\$\{u\.id\}/);
-  assert.match(whats, /scroll-mt-24/);
+  assert.match(whats, /className="feed-item"/);
+  assert.match(
+    readFileSync(join(root, "src/editorial.css"), "utf8"),
+    /\.feed-item \{[^}]*scroll-margin-top/,
+    "linked updates must not land under the sticky header",
+  );
   assert.match(whats, /opens in a new tab/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
@@ -530,7 +535,7 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
   assert.match(slug, /startsWith\("watch-"\)/);
   assert.match(slug, /throw notFound\(\)/);
-  assert.match(slug, /continued first reading under draft Ordinance 2026-022 to Jan 22, 2027/);
+  assert.match(slug, /continued first reading under draft Ordinance 2026-022 to Jan\s+22, 2027/);
   assert.match(slug, /unanimously recommended denial — advisory only/);
   assert.doesNotMatch(slug, /Dec 8 BOCC agenda listed Meeting 1 of 2/);
 
