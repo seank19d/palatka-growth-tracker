@@ -1,4 +1,4 @@
-import { formatDateShort } from "@/lib/format";
+import { formatDateShort, isoDay } from "@/lib/format";
 import type { Milestone } from "@/lib/types";
 
 export function Timeline({ milestones }: { milestones: Milestone[] }) {
@@ -6,15 +6,12 @@ export function Timeline({ milestones }: { milestones: Milestone[] }) {
     return <p className="text-base text-muted">No dated milestones in the public file yet.</p>;
   }
   return (
-    <ol>
+    <ol className="timeline">
       {milestones.map((m) => (
-        <li
-          key={m.id}
-          className="grid gap-1 border-t border-border py-4 first:border-t-0 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
-        >
-          <time className="font-mono text-xs tabular-nums text-muted">{formatDateShort(m.occurredOn)}</time>
+        <li key={m.id}>
+          <time dateTime={isoDay(m.occurredOn)}>{formatDateShort(m.occurredOn)}</time>
           <div>
-            <h3 className="font-medium leading-snug">{m.title}</h3>
+            <h3 className="font-sans text-lg font-semibold leading-snug">{m.title}</h3>
             {m.body ? <p className="mt-1 text-base leading-relaxed text-muted">{m.body}</p> : null}
             {m.sourceLabel ? (
               <p className="mt-2 text-xs text-subtle">

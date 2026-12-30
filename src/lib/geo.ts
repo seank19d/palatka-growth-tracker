@@ -4,9 +4,7 @@ export function lngToTile(lng: number, zoom: number): number {
 
 export function latToTile(lat: number, zoom: number): number {
   const rad = (lat * Math.PI) / 180;
-  return (
-    ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** zoom
-  );
+  return ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** zoom;
 }
 
 /** Light gray basemap without a client API key (CARTO free tiles now watermark "API KEY REQUIRED"). */
@@ -100,8 +98,18 @@ export function padBounds(b: GeoBounds, fraction = 0.08): GeoBounds {
   };
 }
 
-export function fitMapView(bounds: GeoBounds, targetWidth = 720): MapView {
+export function fitMapView(
+  bounds: GeoBounds,
+  { targetWidth = 720, minHeightRatio = 0 }: { targetWidth?: number; minHeightRatio?: number } = {},
+): MapView {
   const padded = padBounds(bounds, 0.08);
+  const size = viewSize({ ...padded, zoom: 12 });
+  const short = (minHeightRatio * size.width) / size.height;
+  if (short > 1) {
+    const extra = ((padded.north - padded.south) * (short - 1)) / 2;
+    padded.north += extra;
+    padded.south -= extra;
+  }
   let zoom = 10;
   for (let z = 14; z >= 10; z -= 1) {
     const nw = mercatorPx(padded.west, padded.north, z);
@@ -130,7 +138,10 @@ export function lngLatToPercent(lng: number, lat: number, view: MapView): { x: n
   };
 }
 
-export function clampPercent(p: { x: number; y: number }, pad = 4): { x: number; y: number; off: boolean } {
+export function clampPercent(
+  p: { x: number; y: number },
+  pad = 4,
+): { x: number; y: number; off: boolean } {
   const off = p.x < pad || p.x > 100 - pad || p.y < pad || p.y > 100 - pad;
   return {
     x: Math.min(100 - pad, Math.max(pad, p.x)),
@@ -188,4 +199,23 @@ export function tilesForView(view: MapView): Array<{
     }
   }
   return tiles;
+}
+
+/**
+ * public/maps/*.svg are drawn in web-mercator pixels at zoom 12, measured from this corner
+ * (82.02° W, 29.86° N) and reaching 81.42° W, 29.36° N.
+ */
+const VECTOR_ZOOM = 12;
+const VECTOR_ORIGIN = mercatorPx(-82.02, 29.86, VECTOR_ZOOM);
+
+/** Where a point sits on the vector maps. */
+export function vectorPoint(lng: number, lat: number): { x: number; y: number } {
+  const p = mercatorPx(lng, lat, VECTOR_ZOOM);
+  return { x: round(p.x - VECTOR_ORIGIN.x, 1), y: round(p.y - VECTOR_ORIGIN.y, 1) };
+}
+
+export function vectorViewBox(view: GeoBounds): string {
+  const nw = vectorPoint(view.west, view.north);
+  const se = vectorPoint(view.east, view.south);
+  return `${nw.x} ${nw.y} ${round(se.x - nw.x, 1)} ${round(se.y - nw.y, 1)}`;
 }

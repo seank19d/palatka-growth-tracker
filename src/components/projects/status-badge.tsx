@@ -10,10 +10,9 @@ import {
   Map,
   Newspaper,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { STATUS_META } from "@/lib/constants";
 import type { Confidence, ProjectStatus } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { toneClass } from "@/lib/stage-tone";
 
 const STATUS_ICON = {
   concept: CircleDashed,
@@ -27,30 +26,26 @@ const STATUS_ICON = {
 } as const;
 
 export function StatusBadge({ status }: { status: ProjectStatus }) {
-  const meta = STATUS_META[status];
-  const built = status === "built_out";
-  const live = status === "under_construction" || status === "selling";
   const Icon = STATUS_ICON[status];
   return (
-    <Badge variant={live ? "default" : built ? "muted" : "river"} className="gap-1 capitalize">
-      <Icon className="size-3" strokeWidth={2} />
-      {meta.label}
-    </Badge>
+    <span className={`status-badge ${toneClass(status)}`}>
+      <Icon strokeWidth={2.25} aria-hidden />
+      {STATUS_META[status].label}
+    </span>
   );
 }
 
 export function ConfidenceBadge({ confidence }: { confidence: Confidence }) {
-  const Icon = confidence === "confirmed" ? BadgeCheck : confidence === "reported" ? Newspaper : Eye;
+  const Icon =
+    confidence === "confirmed" ? BadgeCheck : confidence === "reported" ? Newspaper : Eye;
   return (
-    <Badge
-      variant="outline"
-      className={cn(
-        "gap-1 uppercase tracking-[0.12em] text-xs",
-        confidence === "confirmed" && "border-primary/30 text-primary",
-      )}
-    >
-      <Icon className="size-3" strokeWidth={2} />
-      {confidence === "confirmed" ? "Public record" : confidence === "reported" ? "Reported" : "Watch"}
-    </Badge>
+    <span className="confidence-badge" data-confidence={confidence}>
+      <Icon strokeWidth={2.25} aria-hidden />
+      {confidence === "confirmed"
+        ? "Public record"
+        : confidence === "reported"
+          ? "Reported"
+          : "Watch"}
+    </span>
   );
 }

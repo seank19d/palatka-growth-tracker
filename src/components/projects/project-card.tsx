@@ -1,88 +1,90 @@
 import { Link } from "@tanstack/react-router";
-import { LandPlot, MapPin, Ruler } from "lucide-react";
+import { SiteLocator } from "@/components/maps/site-locator";
+import { EXISTING_MARKET_SLUGS, STATUS_META } from "@/lib/constants";
 import { formatDateShort, formatNumber, shortCardBlurb, isoDay } from "@/lib/format";
 import { useProjectFocus } from "@/lib/project-focus";
 import type { Project } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { StageTrack } from "./stage-track";
 import { ConfidenceBadge, StatusBadge } from "./status-badge";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  onOpen,
+}: {
+  project: Project;
+  /** Adds a "Project brief" button that opens the summary without leaving the page. */
+  onOpen?: (project: Project, trigger: HTMLButtonElement) => void;
+}) {
   const focus = useProjectFocus();
-  const active = focus?.slug === project.slug;
-  const selling = project.status === "selling";
-  const built = project.status === "built_out";
+  const lots = project.lotsCurrent;
   return (
-    <Link
-      to="/developments/$slug"
-      params={{ slug: project.slug }}
-      className="group block h-full"
+    <article
+      className="project-card"
+      data-active={focus?.slug === project.slug || undefined}
       onMouseEnter={() => focus?.setSlug(project.slug)}
       onMouseLeave={() => focus?.setSlug(null)}
       onFocus={() => focus?.setSlug(project.slug)}
       onBlur={() => focus?.setSlug(null)}
     >
-      <article
-        className={cn(
-          "relative flex h-full flex-col overflow-hidden border bg-card p-5 pl-6 transition-[border-color,background-color,transform] duration-150 ease-out",
-          active ? "border-primary bg-accent/50" : "border-border group-hover:border-primary/40",
-        )}
-      >
-        <span
-          className={cn(
-            "absolute inset-y-0 left-0 w-1.5",
-            selling ? "bg-sun" : built ? "bg-subtle" : "bg-primary",
-          )}
-          aria-hidden
-        />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-mono text-xs tabular-nums text-subtle">
-            {project.countyCase ?? project.area}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <StatusBadge status={project.status} />
-            <ConfidenceBadge confidence={project.confidence} />
-          </div>
-        </div>
-        <h3
-          className={cn(
-            "mt-3 font-display text-2xl font-semibold leading-tight transition-colors duration-150",
-            active ? "text-primary" : "group-hover:text-primary",
-          )}
-        >
-          {project.name}
+      <div className="project-card-map">
+        <SiteLocator project={project} />
+        <StatusBadge status={project.status} />
+      </div>
+      <div className="project-card-body">
+        <p className="project-card-area">{project.countyCase ?? project.area}</p>
+        <h3>
+          <Link to="/developments/$slug" params={{ slug: project.slug }}>
+            {project.name}
+          </Link>
         </h3>
-        <p className="mt-1 inline-flex items-center gap-1 text-base text-muted">
-          <MapPin className="size-3.5 shrink-0 text-primary" strokeWidth={1.75} />
-          {project.locationLabel}
+        <p className="project-card-place">{project.locationLabel}</p>
+        <StageTrack status={project.status} showName={false} />
+        <p className="project-card-blurb">
+          {shortCardBlurb(project.latestSummary, 200) || STATUS_META[project.status].hint}
         </p>
-        <p className="mt-3 line-clamp-3 flex-1 text-base leading-relaxed text-fg">
-          {shortCardBlurb(project.latestSummary, 200)}
-        </p>
-        {project.latestSummaryAt ? (
-          <p className="mt-2 text-xs text-subtle">
-            Source check{" "}
-            <time dateTime={isoDay(project.latestSummaryAt)}>
-              {formatDateShort(project.latestSummaryAt)}
-            </time>
-          </p>
+        {lots != null || project.acres != null ? (
+          <dl className="project-card-facts">
+            {lots != null ? (
+              <div>
+                <dt>Lots</dt>
+                <dd>{formatNumber(lots)}</dd>
+              </div>
+            ) : null}
+            {project.acres != null ? (
+              <div>
+                <dt>Acres</dt>
+                <dd>{formatNumber(project.acres)}</dd>
+              </div>
+            ) : null}
+          </dl>
         ) : null}
-        <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-3 text-sm">
-          <div>
-            <dt className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] text-subtle">
-              <LandPlot className="size-3" strokeWidth={1.75} />
-              Lots
-            </dt>
-            <dd className="mt-0.5 font-medium tabular-nums">{formatNumber(project.lotsCurrent)}</dd>
+        <div className="project-card-foot">
+          <ConfidenceBadge confidence={project.confidence} />
+          {project.latestSummaryAt ? (
+            <span>
+              Source check{" "}
+              <time dateTime={isoDay(project.latestSummaryAt)}>
+                {formatDateShort(project.latestSummaryAt)}
+              </time>
+            </span>
+          ) : null}
+        </div>
+        {onOpen ? (
+          <div className="project-card-actions">
+            <Link to="/developments/$slug" params={{ slug: project.slug }}>
+              {EXISTING_MARKET_SLUGS.has(project.slug) ? "Open area file" : "Open project file"}
+              <span className="sr-only">: {project.name}</span>
+            </Link>
+            <button
+              type="button"
+              onClick={(e) => onOpen(project, e.currentTarget)}
+              aria-label={`Project brief: ${project.name}`}
+            >
+              Project brief
+            </button>
           </div>
-          <div>
-            <dt className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] text-subtle">
-              <Ruler className="size-3" strokeWidth={1.75} />
-              Acres
-            </dt>
-            <dd className="mt-0.5 font-medium tabular-nums">{formatNumber(project.acres)}</dd>
-          </div>
-        </dl>
-      </article>
-    </Link>
+        ) : null}
+      </div>
+    </article>
   );
 }

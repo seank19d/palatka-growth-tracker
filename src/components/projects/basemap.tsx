@@ -16,15 +16,16 @@ export function Basemap({
 
   return (
     <div
-      className={cn("relative overflow-hidden bg-bg-sunken", className)}
+      className={cn("street-map", className)}
       style={{ aspectRatio: `${size.width} / ${size.height}` }}
     >
-      <div className="absolute inset-0">
+      <div className="street-map-tiles">
         {tiles.map((t) => (
           <img
             key={t.key}
             src={t.src}
             alt=""
+            loading="lazy"
             draggable={false}
             className="absolute max-w-none select-none"
             style={{
@@ -36,11 +37,6 @@ export function Basemap({
           />
         ))}
       </div>
-      <div
-        className="pointer-events-none absolute inset-0 mix-blend-multiply"
-        style={{ backgroundColor: "color-mix(in oklab, var(--color-bg) 16%, transparent)" }}
-        aria-hidden
-      />
       {children}
     </div>
   );
