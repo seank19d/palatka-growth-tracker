@@ -1,74 +1,240 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./editorial.css";
-@import "./commerce.css";
+@import "./editorial.css" layer(components);
 
+@font-face {
+  font-family: "Besley";
+  src: url("/fonts/besley-latin.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/public-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched stand-ins, so text does not jump when the web fonts arrive. */
+@font-face {
+  font-family: "Besley Fallback";
+  src: local("Georgia Bold"), local("Times New Roman Bold"), local("Liberation Serif Bold");
+  size-adjust: 114%;
+}
+@font-face {
+  font-family: "Public Sans Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 104.5%;
+}
+
+/*
+ * Colour comes from the place: the dark, tea-stained St. Johns for ink and primary,
+ * pale water for surfaces, and one azalea pink (Ravine Gardens) kept for emphasis.
+ */
 @theme {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", "Public Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Besley", "Besley Fallback", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
   --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.6;
+  --text-sm--line-height: 1.55;
   --text-base: 1.0625rem;
-  --text-base--line-height: 1.65;
+  --text-base--line-height: 1.6;
   --text-lg: 1.1875rem;
   --text-lg--line-height: 1.6;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.5625rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 1.9375rem;
+  --text-3xl--line-height: 1.2;
 
-  --color-bg: #ffffff;
-  --color-bg-sunken: #edf2e8;
-  --color-surface: #f5f7f3;
-  --color-fg: #173b36;
-  --color-muted: #56685d;
-  --color-subtle: #697b6d;
-  --color-primary: #123b36;
+  --color-bg: #f5f9f9;
+  --color-bg-sunken: #e8f0f0;
+  --color-surface: #ffffff;
+  --color-fg: #10262e;
+  --color-muted: #435a63;
+  --color-subtle: #566c75;
+  --color-primary: #0b5566;
   --color-primary-fg: #ffffff;
   --color-primary-foreground: #ffffff;
-  --color-river: #123b36;
-  --color-ink: #173b36;
-  --color-paper: #ffffff;
-  --color-sun: #dcef8b;
-  --color-sun-fg: #38521c;
-  --color-moss: #3f5d3c;
+  --color-river: #0b5566;
+  --color-ink: #10262e;
+  --color-paper: #f5f9f9;
+  --color-azalea: #b01f5c;
+  --color-azalea-fg: #ffffff;
 
-  --color-background: #ffffff;
-  --color-foreground: #173b36;
-  --color-card: #f5f7f3;
-  --color-card-foreground: #173b36;
-  --color-popover: #f5f7f3;
-  --color-popover-foreground: #173b36;
-  --color-secondary: #edf2e8;
-  --color-secondary-foreground: #173b36;
-  --color-muted-foreground: #56685d;
-  --color-accent: #e9f0e0;
-  --color-accent-foreground: #123b36;
-  --color-destructive: #8f2d2d;
-  --color-destructive-foreground: #f5f7f3;
-  --color-border: #dce2dc;
-  --color-input: #dce2dc;
-  --color-ring: #123b36;
+  --color-background: #f5f9f9;
+  --color-foreground: #10262e;
+  --color-card: #ffffff;
+  --color-card-foreground: #10262e;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #10262e;
+  --color-secondary: #e6eeef;
+  --color-secondary-foreground: #10262e;
+  --color-muted-foreground: #435a63;
+  --color-accent: #dcecef;
+  --color-accent-foreground: #0b5566;
+  --color-destructive: #a3261b;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #cfdcde;
+  --color-input: #75898f;
+  --color-ring: #0b5566;
+  --color-deep: #0a3441;
+  --color-deep-line: #245361;
 
-  --color-status-concept: #6a6358;
-  --color-status-active: #123b36;
-  --color-status-build: #345e4c;
-  --color-status-done: #7a7368;
-
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius: 0.75rem;
-
-  --shadow-border:
-    0px 0px 0px 1px rgba(28, 25, 21, 0.06), 0px 1px 2px -1px rgba(28, 25, 21, 0.06),
-    0px 2px 8px 0px rgba(28, 25, 21, 0.04);
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius: 0.5rem;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-quick: 150ms;
   --motion-fast: 250ms;
+}
+
+:root {
+  color-scheme: light;
+
+  --status-planning: #855300;
+  --status-permits: #2a56a5;
+  --status-building: #a2431a;
+  --status-selling: #1b6e41;
+  --status-built: #516770;
+  --status-on: #ffffff;
+
+  --map-land: #eaf1ef;
+  --map-land-far: #f5f9f9;
+  --map-water: #1a6c80;
+  --map-lake: #83b7c3;
+  --map-road: #b3c2c3;
+  --map-label: #435a63;
+  --map-water-label: #e6f6f9;
+
+  --shadow-card: 0 1px 2px rgb(16 38 46 / 0.05);
+  --shadow-lift: 0 10px 28px -14px rgb(16 38 46 / 0.35);
+  --shadow-border: 0 0 0 1px rgb(16 38 46 / 0.08), 0 18px 50px -20px rgb(16 38 46 / 0.4);
+}
+
+/*
+ * Dark values appear twice: once for visitors whose device is dark, once for
+ * visitors who chose dark here. scripts/theme.test.mjs keeps the two in step.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #0b181e;
+    --color-bg-sunken: #071116;
+    --color-surface: #122730;
+    --color-fg: #e6eff0;
+    --color-muted: #a9bdc3;
+    --color-subtle: #8fa6ad;
+    --color-primary: #86cddb;
+    --color-primary-fg: #06222b;
+    --color-primary-foreground: #06222b;
+    --color-river: #86cddb;
+    --color-ink: #e6eff0;
+    --color-paper: #0b181e;
+    --color-azalea: #f595b8;
+    --color-azalea-fg: #33091a;
+    --color-background: #0b181e;
+    --color-foreground: #e6eff0;
+    --color-card: #11242c;
+    --color-card-foreground: #e6eff0;
+    --color-popover: #152c36;
+    --color-popover-foreground: #e6eff0;
+    --color-secondary: #1a333d;
+    --color-secondary-foreground: #e6eff0;
+    --color-muted-foreground: #a9bdc3;
+    --color-accent: #16343f;
+    --color-accent-foreground: #cfeaf0;
+    --color-destructive: #ff9d94;
+    --color-destructive-foreground: #3a0a06;
+    --color-border: #27434e;
+    --color-input: #6a8791;
+    --color-ring: #86cddb;
+    --color-deep: #061f28;
+    --color-deep-line: #1f4350;
+
+    --status-planning: #f0bd62;
+    --status-permits: #9dbdf5;
+    --status-building: #f5a578;
+    --status-selling: #83d3a0;
+    --status-built: #a9bdc3;
+    --status-on: #0b181e;
+
+    --map-land: #10232b;
+    --map-land-far: #0b181e;
+    --map-water: #2b7488;
+    --map-lake: #235869;
+    --map-road: #456069;
+    --map-label: #b4c8cd;
+    --map-water-label: #dff3f7;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-lift: 0 10px 28px -12px rgb(0 0 0 / 0.65);
+    --shadow-border: 0 0 0 1px #27434e, 0 18px 50px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0b181e;
+  --color-bg-sunken: #071116;
+  --color-surface: #122730;
+  --color-fg: #e6eff0;
+  --color-muted: #a9bdc3;
+  --color-subtle: #8fa6ad;
+  --color-primary: #86cddb;
+  --color-primary-fg: #06222b;
+  --color-primary-foreground: #06222b;
+  --color-river: #86cddb;
+  --color-ink: #e6eff0;
+  --color-paper: #0b181e;
+  --color-azalea: #f595b8;
+  --color-azalea-fg: #33091a;
+  --color-background: #0b181e;
+  --color-foreground: #e6eff0;
+  --color-card: #11242c;
+  --color-card-foreground: #e6eff0;
+  --color-popover: #152c36;
+  --color-popover-foreground: #e6eff0;
+  --color-secondary: #1a333d;
+  --color-secondary-foreground: #e6eff0;
+  --color-muted-foreground: #a9bdc3;
+  --color-accent: #16343f;
+  --color-accent-foreground: #cfeaf0;
+  --color-destructive: #ff9d94;
+  --color-destructive-foreground: #3a0a06;
+  --color-border: #27434e;
+  --color-input: #6a8791;
+  --color-ring: #86cddb;
+  --color-deep: #061f28;
+  --color-deep-line: #1f4350;
+
+  --status-planning: #f0bd62;
+  --status-permits: #9dbdf5;
+  --status-building: #f5a578;
+  --status-selling: #83d3a0;
+  --status-built: #a9bdc3;
+  --status-on: #0b181e;
+
+  --map-land: #10232b;
+  --map-land-far: #0b181e;
+  --map-water: #2b7488;
+  --map-lake: #235869;
+  --map-road: #456069;
+  --map-label: #b4c8cd;
+  --map-water-label: #dff3f7;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 10px 28px -12px rgb(0 0 0 / 0.65);
+  --shadow-border: 0 0 0 1px #27434e, 0 18px 50px -20px rgb(0 0 0 / 0.7);
 }
 
 @layer base {
@@ -80,7 +246,7 @@
     background: var(--color-bg);
     color: var(--color-fg);
     font-size: 100%;
-    scroll-padding-top: 105px;
+    scroll-padding-top: 6rem;
     scroll-behavior: smooth;
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
@@ -93,14 +259,9 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-optical-sizing: auto;
     font-size: 1rem;
     font-weight: 400;
-    line-height: 1.65;
-  }
-
-  body::before {
-    content: none;
+    line-height: 1.6;
   }
 
   h1,
@@ -110,12 +271,15 @@
     text-wrap: balance;
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.012em;
     line-height: 1.2;
   }
 
-  p {
+  p,
+  dd,
+  li {
     text-wrap: pretty;
+    overflow-wrap: break-word;
   }
 
   /* Text links share the body colour, so they need a line before anyone hovers. */
@@ -125,6 +289,12 @@
 
   main a.text-primary.underline-offset-4:hover {
     text-decoration-color: currentColor;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-azalea);
+    outline-offset: 3px;
+    border-radius: 3px;
   }
 
   button:not(:disabled),
@@ -137,7 +307,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-sun) 38%, transparent);
+    background: color-mix(in oklab, var(--color-azalea) 28%, transparent);
   }
 }
 
@@ -145,29 +315,16 @@
   font-family: var(--font-display);
 }
 
-.river-stroke {
-  stroke-dasharray: 12 6;
-  animation: river-flow 18s linear infinite;
-}
-
-@keyframes river-flow {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -180;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .river-stroke {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
