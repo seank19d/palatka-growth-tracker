@@ -431,7 +431,7 @@ export const Route = createFileRoute("/putnam-county-development-tracker")({
     seo({
       title: "Putnam County FL subdivision approvals, rezoning & permits",
       description:
-        "Florida-only Putnam County housing tracker: case IDs, ERP permits, rezoning status, and verification dates — auto-news from other Putnam Counties is quarantined.",
+        "Follow Putnam County, FL housing plans from rezoning to permits to sales. See upcoming hearings, case numbers and the date each record was last checked.",
       path: "/putnam-county-development-tracker",
     }),
   component: PutnamCountyTrackerPage,
