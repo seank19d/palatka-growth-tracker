@@ -52,6 +52,7 @@ export interface Sql {
 
 const globalRef = globalThis as typeof globalThis & {
   __pgSqlPromise__?: Promise<Sql>;
+  __pgPool__?: import("pg").Pool;
   __pgliteInstance__?: Promise<import("@electric-sql/pglite").PGlite>;
   __pgliteMigrateChain__?: Promise<void>;
   __neonMigrateChain__?: Promise<void>;
@@ -129,6 +130,7 @@ function createNeonSql(): Promise<Sql> {
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
     const pool = new Pool({ connectionString: databaseUrl });
+    globalRef.__pgPool__ = pool;
 
     // Runtime migrate is a safety net when build-time migrate.mjs had no URL.
     globalRef.__neonMigrateChain__ ??= migrateNeon(pool).catch((err) => {
@@ -225,6 +227,52 @@ export function getSql(): Promise<Sql> {
     throw err;
   });
   return sqlPromise;
+}
+
+const LOCK_NOT_AVAILABLE = "55P03";
+
+/**
+ * Run `fn` in one transaction while holding a database-wide lock, so two server
+ * instances never run it at the same time. Returns false, without running `fn`,
+ * when another instance still holds the lock after `waitMs`.
+ */
+export async function withDbLock(
+  key: number,
+  fn: (sql: Sql) => Promise<void>,
+  waitMs = 3000,
+): Promise<boolean> {
+  const shared = await getSql();
+  const pool = globalRef.__pgPool__;
+  if (dbSource === "pglite" || !pool) {
+    // PGLite lives inside this process, so there is no other instance to wait for.
+    await fn(shared);
+    return true;
+  }
+  const client = await pool.connect();
+  let broken: Error | undefined;
+  try {
+    await client.query("BEGIN");
+    await client.query("select set_config('lock_timeout', $1, true)", [`${waitMs}ms`]);
+    // The transaction-level lock also works through a transaction-mode connection pooler.
+    await client.query("select pg_advisory_xact_lock($1)", [key]);
+    await client.query("select set_config('lock_timeout', '0', true)");
+    await fn(
+      toSql(async <T>(text: string, params: unknown[]) => {
+        const res = await client.query(text, params);
+        return res.rows as T[];
+      }),
+    );
+    await client.query("COMMIT");
+    return true;
+  } catch (err) {
+    await client.query("ROLLBACK").catch((e: Error) => {
+      broken = e;
+    });
+    if ((err as { code?: string }).code === LOCK_NOT_AVAILABLE) return false;
+    throw err;
+  } finally {
+    client.release(broken);
+  }
 }
 
 export async function getPglite(): Promise<import("@electric-sql/pglite").PGlite> {

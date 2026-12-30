@@ -57,7 +57,7 @@ test("places off the locator map say which way they are", () => {
   assert.equal(frameDirection(STELLA_OAKS.lat, STELLA_OAKS.lng), "south");
   const lakes = PROJECT_PINS["interlachen-lakes"];
   assert.equal(frameDirection(lakes.lat, lakes.lng), "west");
-  assert.doesNotMatch(read("src/components/projects/county-map.tsx"), /west of this frame/);
+  assert.doesNotMatch(read("src/components/projects/county-map.tsx"), /west\s+of\s+this\s+frame/);
 });
 
 test("text links are underlined before hover", () => {

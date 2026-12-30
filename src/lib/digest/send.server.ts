@@ -13,6 +13,7 @@ import {
   sendResendEmail,
 } from "@/lib/digest/resend.server";
 import { listConfirmedSubscribers } from "@/lib/digest/subscribers.server";
+import { withoutRepeats } from "@/lib/data/updates-public";
 import { digestWeekKey } from "@/lib/digest/tokens";
 import { SITE_URL } from "@/lib/seo";
 
@@ -48,7 +49,7 @@ export async function loadDigestItemsSince(days = 7): Promise<DigestItem[]> {
     order by u.created_at desc
     limit 40
   `;
-  return buildDigestItems(rows);
+  return buildDigestItems(withoutRepeats(rows));
 }
 
 export async function previewDigest(days = 7): Promise<{

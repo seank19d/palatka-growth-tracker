@@ -68,9 +68,9 @@ export const QUESTIONS: [
   {
     key: "budget",
     prompt: "What’s the purchase range?",
-    hint: "Collection has been advertised from the low $200,000s; Nobles Crossing listings have been mid-$300,000s. Alford has no public list prices.",
+    hint: "The Collection advertises floor plans from the low $200,000s. Nobles Crossing plans run from about $305,000 to $339,000. Alford Farms has no published prices.",
     options: [
-      { value: "under250", label: "Under $250,000", detail: "New construction in that band is the in-town product." },
+      { value: "under250", label: "Under $250,000", detail: "Only The Collection advertises plans in this range. Check what its finished homes cost." },
       { value: "mid", label: "$250,000–$350,000", detail: "Shop Collection; re-check Nobles inventory on the builder page. Alford prices are unknown." },
       { value: "open", label: "Flexible / not sure", detail: "Status matters more than a round number right now." },
     ],
@@ -78,9 +78,9 @@ export const QUESTIONS: [
   {
     key: "where",
     prompt: "Where do you actually want to live?",
-    hint: "East Palatka is unincorporated Putnam. Palatka city is a different utility and school story.",
+    hint: "East Palatka is outside the city limits. That can change your water, sewer and trash service.",
     options: [
-      { value: "city", label: "In Palatka city", detail: "Cecille Ave / Carr Street and Newcastle Road side — Collection and Nobles Crossing." },
+      { value: "city", label: "In or near Palatka", detail: "The Collection is inside the city. Nobles Crossing has a Palatka address but is outside the city limits." },
       { value: "east", label: "East Palatka / SR 207", detail: "Toward St. Augustine. Wells and PUDs live here." },
       { value: "either", label: "Either, if the house is right", detail: "You’ll still pick city vs unincorporated on the parcel." },
     ],
@@ -88,7 +88,7 @@ export const QUESTIONS: [
   {
     key: "kids",
     prompt: "School assignment matter?",
-    hint: "Use the Putnam County School District locator with a street, not a Facebook comment.",
+    hint: "The school district’s zoning maps show which schools serve an address.",
     options: [
       { value: "yes", label: "Yes — kids in the house", detail: "Palatka Jr.-Sr. High is the main secondary campus." },
       { value: "no", label: "No school-age kids", detail: "Still confirm the address if you might rent it later." },
@@ -107,7 +107,7 @@ export const QUESTIONS: [
   {
     key: "risk",
     prompt: "Can you wait on a county file?",
-    hint: "A PUD approval is an entitlement, not a for-sale sign.",
+    hint: "Zoning approval does not mean homes are for sale.",
     options: [
       { value: "now", label: "I need a house that exists", detail: "Shop what’s selling. Watch the pipeline on the side." },
       { value: "wait", label: "I can wait if the land is right", detail: "Fine — just don’t time a lease to Alford." },
@@ -136,7 +136,7 @@ export function scoreDecide(a: DecideAnswers): Verdict {
   const points: string[] = [];
   if (a.kids === "yes") {
     points.push(
-      "Run the Putnam County School District locator on the street address. Palatka Jr.-Sr. High is the main secondary campus; elementary follows the parcel, not the marketing name.",
+      "Check the school district’s zoning maps for the address. Two Palatka elementary schools close in 2027, so ask about next year too.",
     );
   }
   if (a.flood === "unsure" || a.flood === "high") {

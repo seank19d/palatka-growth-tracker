@@ -4,11 +4,12 @@ import { GuideProse } from "@/components/guide/prose";
 import { ProductBlock } from "@/components/guide/product-block";
 import { JsonLd } from "@/components/json-ld";
 import { formatDateShort } from "@/lib/format";
-import { GuideAnswers, LINK } from "@/components/guide/answers";
+import { External, GuideAnswers, LINK } from "@/components/guide/answers";
 import { HomesteadFiling } from "@/components/guide/homestead-answers";
 import { UtilityContacts, UtilityFaq } from "@/components/guide/utility-answers";
 import { fetchGuidePage } from "@/lib/data/api";
 import { HOMESTEAD_FAQS, HOMESTEAD_SOURCES } from "@/lib/data/homestead";
+import { GUIDE_SOURCES } from "@/lib/data/local-services";
 import { GUIDE_SEO } from "@/lib/data/page-seo";
 import { UTILITY_FAQS } from "@/lib/data/utility-contacts";
 import { breadcrumbJsonLd, faqJsonLd, seo } from "@/lib/seo";
@@ -52,6 +53,7 @@ export const Route = createFileRoute("/guide/$slug")({
 function GuidePage() {
   const { page, nav, products } = Route.useLoaderData();
   const sections = withSchoolsCallout(page.slug, page.sections);
+  const sources = GUIDE_SOURCES[page.slug];
   return (
     <main className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-[13rem_1fr] md:px-6 md:py-14">
       <aside className="hidden md:block">
@@ -112,6 +114,20 @@ function GuidePage() {
         <div className="mt-10">
           <GuideProse sections={sections} />
         </div>
+        {sources ? (
+          <section className="mt-8" aria-labelledby="guide-sources">
+            <h2 id="guide-sources" className="text-base font-medium">
+              Sources
+            </h2>
+            <ul className="mt-2 space-y-1 text-base">
+              {sources.map((s) => (
+                <li key={s.url}>
+                  <External href={s.url}>{s.label}</External>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {page.slug === "utilities" ? <UtilityFaq /> : null}
         {page.slug === "homestead-exemption" ? (
           <>

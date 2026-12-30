@@ -46,7 +46,7 @@ test("Jan 22 East River Road date always carries the county-calendar caveat", ()
   for (const rel of ["src/lib/data/seed-projects.ts", "src/lib/data/voice-card-summaries.ts"]) {
     assert.match(
       read(rel),
-      /continued the hearing to Jan 22, 2027[^.]*\. The county calendar lists no Jan 22 meeting/,
+      /continued the hearing to January 22, 2027[^.]*\. The county calendar lists no January 22 meeting/,
       rel,
     );
   }

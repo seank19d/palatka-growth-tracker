@@ -1,5 +1,11 @@
 import type { GuidePage } from "@/lib/types";
 import { HOMESTEAD_SHORT } from "./homestead";
+import {
+  CITY_TRASH,
+  COUNTY_TRASH,
+  PRIMARY_SCHOOL_SHORT,
+  SCHOOL_DISTRICT,
+} from "./local-services";
 import { CLAY, FPL } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
@@ -7,7 +13,7 @@ import { WATER_PAUSE_SHORT } from "./water-pause";
 export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: string })[] = [
   {
     slug: "moving-checklist",
-    updatedAt: "2026-12-30T12:00:00.000Z",
+    updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Moving to Palatka & East Palatka checklist",
     navLabel: "Moving checklist",
     excerpt:
@@ -30,7 +36,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
         list: [
           "Confirm the parcel’s city vs unincorporated status with the Putnam County Property Appraiser.",
           "Pull a FEMA flood map for the exact parcel, not the neighborhood name.",
-          "If you have kids, use Putnam County School District’s locator — not a Facebook group.",
+          `If you have kids, check the school district’s zoning maps or call ${SCHOOL_DISTRICT.phone} with the address.`,
           "Ask the title company about outstanding assessments or PUD bonds on new construction.",
         ],
       },
@@ -42,7 +48,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
         list: [
           "Electric: Clay Electric (Palatka district) or FPL — look up the address.",
           "Water/sewer: City of Palatka, a county system, or well/septic.",
-          "Trash: county franchise (often Gottago in Putnam) or city sanitation.",
+          `Trash: ${COUNTY_TRASH} ${CITY_TRASH}`,
           "Change of address with USPS, banks, and Florida DHSMV if you are coming from out of state.",
         ],
       },
@@ -50,7 +56,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
         heading: "The week you arrive",
         paragraphs: [
           "Florida summers are hot and wet. Unpack beds, window coverings, and the kitchen before decorative boxes. If the house has been vacant, run the A/C, check for moisture in closets, and flush every trap.",
-          "Register vehicles and update your driver license within the Florida window if you are becoming a resident. Putnam County Tax Collector handles plates.",
+          "New Florida residents have 30 days to get a Florida driver license and 10 days to register a vehicle. The Putnam County Tax Collector handles plates.",
         ],
         list: [
           "Photograph the meter, A/C model, well equipment, and any builder punch-list items the first morning.",
@@ -69,7 +75,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "utilities",
-    updatedAt: "2026-12-28T12:00:00.000Z",
+    updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Clay Electric and FPL in Palatka, FL",
     navLabel: "Utilities",
     excerpt:
@@ -108,8 +114,9 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "Gas, trash, internet",
         paragraphs: [
-          "Palatka Gas Authority serves parts of the city. Many homes, especially newer all-electric packages, have no gas. Do not assume a grill stub.",
-          "Trash in unincorporated Putnam is typically a franchise hauler (Gottago of Putnam County is commonly listed). City residents follow Palatka sanitation rules.",
+          "Palatka Gas Authority serves Palatka, East Palatka and nearby areas. Call (386) 328-1591 to ask about an address. Many newer homes are all-electric, so check before you buy a gas range or grill.",
+          `${COUNTY_TRASH} ${CITY_TRASH}`,
+          "The county ended curbside recycling on October 1, 2025. You can drop recycling off at the Central Landfill and at the Huntington and Interlachen collection centers.",
           "Internet: Spectrum is the default cable option in town. Rural addresses may see fixed wireless, DSL leftovers, or satellite. If your job needs upload, test the exact address — “Palatka has fiber” is not a coverage map.",
         ],
       },
@@ -160,7 +167,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "schools",
-    updatedAt: "2026-08-28T12:00:00.000Z",
+    updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Palatka FL schools and Putnam County assignment",
     navLabel: "Schools",
     excerpt:
@@ -171,7 +178,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         callout: {
           title: "Verify the assignment",
-          body: "Putnam County School District — putnamschools.org. Call the district with the parcel or street address. Do not use a builder map or a Facebook comment as the assignment.",
+          body: `The Putnam County School District posts zoning maps on its website. To be sure, call ${SCHOOL_DISTRICT.phone} with the street address. A builder’s map is not an assignment.`,
         },
       },
       {
@@ -180,11 +187,18 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
           "Public schools are Putnam County School District (putnamschools.org). Assignment is by address. East Palatka and Palatka are not always the same cluster; Interlachen and Crescent City are different high-school worlds entirely.",
         ],
         list: [
-          "Palatka Jr.-Sr. High — the combined secondary campus in Palatka. Start time listed by the district around 9:00 a.m. for 2026–27 planning.",
-          "Palatka Intermediate School",
-          "William D. Moseley Elementary and other Palatka-area elementaries — confirm on the locator.",
+          "James A. Long and William D. Moseley elementary schools, Palatka: kindergarten to 2nd grade, 7:30 a.m. to 2:15 p.m.",
+          "Palatka Intermediate School, 156 Horseman Club Road: 3rd to 6th grade, 7:50 a.m. to 2:35 p.m.",
+          "Palatka Jr.-Sr. High School: 7th to 12th grade, 9:00 a.m. to 3:45 p.m.",
+          "Browning-Pearce Elementary, San Mateo: kindergarten to 6th grade, 7:50 a.m. to 2:35 p.m.",
           "Crescent City Jr.-Sr. High and Middleton-Burney Elementary serve the south county / Crescent City area.",
           "Children’s Reading Center Charter School is a district-listed charter option with different hours.",
+        ],
+      },
+      {
+        heading: "Palatka’s youngest students move in 2027",
+        paragraphs: [
+          `${PRIMARY_SCHOOL_SHORT} If you are buying now with a young child, ask the district about 2027–28 as well as this year. School hours above are for 2026–27.`,
         ],
       },
       {
@@ -203,7 +217,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "healthcare",
-    updatedAt: "2026-08-28T12:00:00.000Z",
+    updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Healthcare in Palatka and Putnam County",
     navLabel: "Healthcare",
     excerpt:
@@ -226,7 +240,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "When people leave town",
         paragraphs: [
-          "St. Augustine (Flagler Hospital / nearby specialists), Jacksonville (multiple systems), and Gainesville (UF Health) are the usual next rungs. That is a fact of Putnam County life, not a knock on the local hospital. If you have an established specialist relationship in one of those cities, factor drive time into where you buy.",
+          "St. Augustine (UF Health Flagler Hospital and nearby specialists), Jacksonville (multiple systems), and Gainesville (UF Health) are the usual next rungs. That is a fact of Putnam County life, not a knock on the local hospital. If you have an established specialist relationship in one of those cities, factor drive time into where you buy.",
         ],
       },
       {
@@ -264,7 +278,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "outdoors",
-    updatedAt: "2026-08-19T12:00:00.000Z",
+    updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Outdoors & recreation",
     navLabel: "Outdoors",
     excerpt: "The St. Johns River, Ravine Gardens, and the reason a lot of people pick this county.",
@@ -274,7 +288,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "The river is the point",
         paragraphs: [
-          "Palatka sits on the St. Johns River, one of the few U.S. rivers that flows north. Downtown Palatka’s riverfront, boat ramps, and the Palatka Blueways are the local recreation backbone. East Palatka lots that back up to wetlands are pretty; they are also mosquitoes, drainage, and floodplain homework.",
+          "Palatka sits on the St. Johns River, which flows north toward Jacksonville. Downtown Palatka has a riverfront park with a kayak launch, and Putnam Blueways & Trails maps 13 paddle routes around the county. East Palatka lots that back up to wetlands are pretty; they are also mosquitoes, drainage, and floodplain homework.",
         ],
       },
       {
@@ -296,7 +310,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "cost-of-living",
-    updatedAt: "2026-12-30T12:00:00.000Z",
+    updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Moving to Palatka cost of living, utilities, and commute",
     navLabel: "Cost of living",
     excerpt:
@@ -307,8 +321,8 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "What homes cost in Putnam County",
         paragraphs: [
-          "As of mid-2026, public dashboards do not agree on a single Putnam County median, because they measure different mixes. Typical-value products print near $220,000. Some sale-median prints for Palatka listings sit closer to $300,000. Redfin’s short-window county median around June 2026 came in near $309,000. Local recaps have also cited county-wide sale medians in the mid-$200,000s. The honest statement: Putnam is still inexpensive by Florida coastal standards, Palatka proper is not a $150,000 town anymore, and waterfront or newer homes pull the average up.",
-          "East Palatka new construction, when it actually sells, will price like builder product in a cheaper county — not like a St. Augustine 32084 ZIP. That is the whole economic story of Alford Farms.",
+          "In November 2026 the median single-family home in Putnam County sold for $239,000, according to the Northeast Florida Association of Realtors. That was 13.5% less than in October, but only 33 homes sold, so one month can swing a lot. Redfin, which counts all home types over three months, put the median at $249,165.",
+          "There were 253 single-family homes for sale, about a 7.7-month supply, and homes took a median of 92 days to sell. No prices have been published for Alford Farms or the other East Palatka plans.",
         ],
       },
       {
@@ -338,7 +352,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "Commute: SR 207, US-17, and what “45 minutes” really means",
         paragraphs: [
-          "Palatka sits on the St. Johns River in Putnam County. Jacksonville is roughly 45–60 minutes north via US-17 depending on traffic; St. Augustine is about an hour east via SR 207; Gainesville is longer west. If your job is in St. Johns or Duval, budget fuel and leave time — SR 207 is also the corridor every East Palatka PUD (including Alford Farms) will dump onto.",
+          "St. Augustine is the closest city: about 30 miles on SR 207, or 45 to 55 minutes. Downtown Jacksonville is about 60 miles north on US-17, so plan on 75 minutes or more. Gainesville is a little over an hour west on SR 20. Those times are without heavy traffic.",
           "Drive the actual street at 7:30 a.m. and 5:30 p.m. before you write an offer. “Moving to Palatka” in a group chat often means “cheaper house in Putnam,” not downtown 2nd Street.",
         ],
       },
@@ -407,7 +421,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "local-tips",
-    updatedAt: "2026-08-21T12:00:00.000Z",
+    updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Local tips for new residents",
     navLabel: "Local tips",
     excerpt: "Small, practical things that do not show up on a builder brochure.",
@@ -423,7 +437,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "SR 207 is the commute — and the PUD road",
         paragraphs: [
-          "SR 207 is the reason East Palatka is in play for people who work toward St. Augustine. It is also the road every large PUD will dump onto. County hearings about Alford Farms were, in part, hearings about that road. Budget time, not just miles.",
+          "SR 207 is why people who work toward St. Augustine look at East Palatka. Alford Farms, the largest plan on that side of the river, would sit on the same road. Budget time, not just miles.",
         ],
       },
       {

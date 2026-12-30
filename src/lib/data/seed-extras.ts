@@ -1,5 +1,6 @@
 import { COLLECTION_NOW } from "./collection-homes";
 import { APPRAISER, HOMESTEAD_SHORT } from "./homestead";
+import { PRIMARY_SCHOOL_SHORT, SCHOOL_DISTRICT } from "./local-services";
 import { CLAY, FPL } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
@@ -329,13 +330,13 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "Is Alford Farms selling homes yet?",
     answer:
-      "Not according to the public record this site reviews. The PUD rezoning was approved in August 2024. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025, approved transfer 224892-3 on September 15, 2026, and issued amenity-center permit 224892-2 on September 23, 2026. No subdivision plat is recorded yet. The 2024 PUD is an entitlement, not a closing date. Check D.R. Horton and the county plat books before you plan around this community.",
+      "No. The county approved the zoning in August 2024, and the main stormwater permit was approved in November 2025. We found no recorded lot map (plat), prices or model home when we checked on December 15, 2026. Zoning alone does not mean homes are for sale.",
     sortOrder: 2,
   },
   {
     question: "Why do some pages say 700 homes and others say 559?",
     answer:
-      "The 700 figure is the entitlement envelope described at rezoning. The 559 figure appears in later engineering documents. Large Florida PUDs often shrink between the political approval and the construction set. Neither number is a promise of a closing calendar.",
+      "700 is the most homes the 2024 zoning allows. 559 is the number of lots in the September 2025 engineering plans. Plans often shrink once wetlands, ponds and roads are drawn in.",
     sortOrder: 6,
   },
   {
@@ -347,13 +348,13 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "When will Alford Farms homes be available?",
     answer:
-      "No public sales date is in the records this site reviews. Putnam County approved the PUD in August 2024. SJRWMD issued the main ERP in November 2025, transferred it in September 2026 (224892-3), and issued an amenity-center permit the same month — but no plat is recorded yet. Engineering and later permits can still move without a sales opening.",
+      "No sales date has been published. A lot map (plat) normally has to be recorded before finished lots change hands, and we had not found one as of December 15, 2026. After that, look for a builder page with prices.",
     sortOrder: 8,
   },
   {
     question: "What new subdivisions are being built in East Palatka?",
     answer:
-      "The clearest large planned subdivision in the East Palatka public file is Alford Farms on SR 207 (PUD24-000004). Separate cases: PUD26-000006 (BNR / Horton at Putnam County Blvd / East River Road; PC recommended 160 units; Dec 8 BOCC continued first reading to Jan 22, 2027) and PUD26-000003 (Fullwood Wright on East River Road / Fulwood Road; Dec 9 Planning unanimously recommended denial — BOCC decides later). Neither PUD26 case is selling. In-town Palatka already has Century Complete product at The Collection — that is Palatka city, not East Palatka.",
+      "Three large ones are planned, and none is selling. Alford Farms on SR 207 has zoning and a stormwater permit. A D.R. Horton request at Putnam County Boulevard and East River Road is still before county commissioners, with a limit of 160 homes recommended. The Planning Commission recommended denying a third, on about 175 acres along East River Road, and commissioners decide that one too. For a new home you can buy now, look at The Collection, across the river in Palatka.",
     sortOrder: 5,
   },
   {
@@ -383,7 +384,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "What about flood zones and insurance?",
     answer:
-      "You are on a major Florida river with tributaries, wetlands, and a hurricane coast two counties away. Pull the FEMA flood map for the exact parcel, budget for Florida property insurance (which has been volatile statewide), and ask about wind-mitigation credits. This site does not sell insurance and will not guess your premium.",
+      "Palatka is on a major Florida river with creeks and wetlands, and hurricanes can reach it from the coast one county away. Pull the FEMA flood map for the exact parcel, budget for Florida property insurance (which has been volatile statewide), and ask about wind-mitigation credits. This site does not sell insurance and will not guess your premium.",
     sortOrder: 10,
   },
   {
@@ -395,7 +396,7 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
   {
     question: "Which schools would we use?",
     answer:
-      "Putnam County School District. Palatka Jr.-Sr. High is the main Palatka secondary campus. Elementary assignments depend on the address — use the district’s school locator, not a Facebook comment. St. Johns River State College has a Palatka campus for dual-enrollment and two-year programs.",
+      `It depends on the address. The Putnam County School District posts zoning maps, or you can call ${SCHOOL_DISTRICT.phone}. In Palatka, James A. Long and William D. Moseley teach kindergarten to 2nd grade, Palatka Intermediate has 3rd to 6th, and Palatka Jr.-Sr. High has 7th to 12th. ${PRIMARY_SCHOOL_SHORT}`,
     sortOrder: 12,
   },
   {

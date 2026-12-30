@@ -7,8 +7,8 @@ const SHARED: OfficialLink[] = [
     url: "https://pa.putnam-fl.com/",
   },
   {
-    label: "Putnam County School District locator",
-    url: "https://www.putnamschools.org/",
+    label: "Putnam County School District zoning maps",
+    url: "https://www.putnamschools.org/page/zoning-maps/",
   },
 ];
 

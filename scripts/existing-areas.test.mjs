@@ -21,7 +21,7 @@ test("an old plat is not counted as pipeline, a new one is", () => {
 
 test("the downtown page does not claim one project status", () => {
   assert.match(statusHint({ slug: "palatka-riverfront-infill", status: "concept" }), /several small City filings/);
-  assert.match(statusHint({ slug: "alford-farms", status: "permitting" }), /under review/);
+  assert.match(statusHint({ slug: "alford-farms", status: "permitting" }), /No plat is recorded and no homes are for sale/);
 });
 
 test("each existing area has a dated card", () => {

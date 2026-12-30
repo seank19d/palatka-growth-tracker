@@ -1,5 +1,14 @@
 import { EXISTING_MARKET_SLUGS } from "@/lib/constants";
-import type { DecodeNearby, DecodeResult, Jurisdiction } from "@/lib/decode";
+import {
+  jurisdictionOf,
+  milesBetween,
+  placesDisagree,
+  townOf,
+  type DecodeFact,
+  type DecodeNearby,
+  type DecodeResult,
+} from "@/lib/decode";
+import { SCHOOL_DISTRICT } from "@/lib/data/local-services";
 import { CLAY, FPL } from "@/lib/data/utility-contacts";
 import { WATER_PAUSE_SHORT } from "@/lib/data/water-pause";
 import type { Project } from "@/lib/types";
@@ -11,18 +20,6 @@ function normalize(raw: string): string {
   if (!q) return q;
   if (!/\b(FL|Fla\.?|Florida)\b/i.test(q)) q += ", FL";
   return q;
-}
-
-function miles(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
-  const R = 3958.8;
-  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
-  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
-  const s1 = Math.sin(dLat / 2);
-  const s2 = Math.sin(dLng / 2);
-  const h =
-    s1 * s1 +
-    Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * s2 * s2;
-  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
 async function getJson(url: string, ms = 8000): Promise<unknown> {
@@ -114,11 +111,10 @@ async function censusReverse(lat: number, lng: number, matched: string): Promise
   return fromCensusGeos(geos, matched, lat, lng, "OpenStreetMap Nominatim + Census reverse");
 }
 
-async function nominatim(q: string): Promise<{ lat: number; lng: number; display: string; village?: string } | null> {
+async function nominatim(q: string): Promise<{ lat: number; lng: number; display: string } | null> {
   const params = new URLSearchParams({
     q,
     format: "json",
-    addressdetails: "1",
     limit: "1",
     countrycodes: "us",
   });
@@ -126,7 +122,6 @@ async function nominatim(q: string): Promise<{ lat: number; lng: number; display
     lat?: string;
     lon?: string;
     display_name?: string;
-    address?: { village?: string; hamlet?: string; town?: string; city?: string };
   }>;
   const m = data?.[0];
   if (!m?.lat || !m?.lon) return null;
@@ -134,7 +129,6 @@ async function nominatim(q: string): Promise<{ lat: number; lng: number; display
     lat: Number(m.lat),
     lng: Number(m.lon),
     display: m.display_name || q,
-    village: m.address?.village || m.address?.hamlet,
   };
 }
 
@@ -162,26 +156,6 @@ async function femaZone(lat: number, lng: number): Promise<string | null> {
   }
 }
 
-function jurisdictionOf(hit: GeoHit, village?: string): { id: Jurisdiction; label: string } {
-  const county = (hit.county || "").toLowerCase();
-  const place = (hit.place || "").toLowerCase();
-  const sub = (hit.subdivision || "").toLowerCase();
-  const vil = (village || "").toLowerCase();
-  if (county && !county.includes("putnam")) {
-    return { id: "outside", label: hit.county || "Outside Putnam County" };
-  }
-  if (place.includes("palatka")) {
-    return { id: "palatka-city", label: "City of Palatka" };
-  }
-  if (sub.includes("east palatka") || vil.includes("east palatka")) {
-    return { id: "east-palatka", label: "East Palatka — unincorporated Putnam" };
-  }
-  if (county.includes("putnam") || !county) {
-    return { id: "putnam-unincorporated", label: "Unincorporated Putnam County" };
-  }
-  return { id: "outside", label: hit.county || "Outside Putnam County" };
-}
-
 function nearbyOf(hit: GeoHit, projects: Project[]): DecodeNearby[] {
   return projects
     .filter((p) => p.lat != null && p.lng != null && !EXISTING_MARKET_SLUGS.has(p.slug))
@@ -189,7 +163,7 @@ function nearbyOf(hit: GeoHit, projects: Project[]): DecodeNearby[] {
       slug: p.slug,
       name: p.name,
       status: p.status,
-      miles: miles(hit, { lat: p.lat as number, lng: p.lng as number }),
+      miles: milesBetween(hit, { lat: p.lat as number, lng: p.lng as number }),
       locationLabel: p.locationLabel,
     }))
     .filter((p) => p.miles <= 20)
@@ -200,38 +174,17 @@ function nearbyOf(hit: GeoHit, projects: Project[]): DecodeNearby[] {
 export async function decodeStreet(raw: string, projects: Project[]): Promise<DecodeResult> {
   const input = raw.trim();
   const q = normalize(input);
-  let hit: GeoHit | null = null;
-  let village: string | undefined;
-  const sources: string[] = [];
 
-  try {
-    hit = await censusAddress(q);
-  } catch {
-    hit = null;
-  }
-
-  if (!hit) {
-    try {
-      const nom = await nominatim(q);
-      if (nom) {
-        village = nom.village;
-        hit = await censusReverse(nom.lat, nom.lng, nom.display);
-        if (!hit) {
-          hit = {
-            matched: nom.display,
-            lat: nom.lat,
-            lng: nom.lng,
-            county: "Putnam County",
-            place: null,
-            subdivision: village || null,
-            source: "OpenStreetMap Nominatim",
-          };
-        }
-      }
-    } catch {
-      /* fall through */
-    }
-  }
+  // Ask both at once: Census sometimes matches a same-named street in another part of the county.
+  const [census, osm] = await Promise.all([
+    censusAddress(q).catch(() => null),
+    nominatim(q).catch(() => null),
+  ]);
+  const osmHit =
+    osm && (!census || milesBetween(census, osm) > 1)
+      ? await censusReverse(osm.lat, osm.lng, osm.display).catch(() => null)
+      : null;
+  const hit = census ?? osmHit;
 
   if (!hit) {
     return {
@@ -251,69 +204,11 @@ export async function decodeStreet(raw: string, projects: Project[]): Promise<De
       nearby: [],
       sources: [],
       error:
-        "The Census geocoder could not match that. Use a house number and street, then Palatka or East Palatka, FL.",
+        "We could not find that address. Use a house number and street, then the town, such as Palatka, FL.",
     };
   }
 
-  sources.push(hit.source);
-  const jur = jurisdictionOf(hit, village);
-  const zone = await femaZone(hit.lat, hit.lng);
-  if (zone) sources.push("FEMA National Flood Hazard Layer");
-
-  const femaUrl = `https://msc.fema.gov/portal/search?AddressQuery=${encodeURIComponent(hit.matched)}`;
-  const city = jur.id === "palatka-city";
-
-  const water = city
-    ? {
-        label: "City water / sewer is the default",
-        detail:
-          `Inside Palatka city limits, expect municipal water and sewer. ${WATER_PAUSE_SHORT}`,
-        href: "https://www.palatka-fl.gov/",
-        hrefLabel: "City of Palatka",
-      }
-    : {
-        label: "Well and septic until proven otherwise",
-        detail:
-          "Unincorporated East Palatka and most of Putnam still run on private wells and septic, especially older lots. New PUDs may propose central systems — that is engineering, not a tap today.",
-        href: "https://www.putnam-fl.gov/",
-        hrefLabel: "Putnam County",
-      };
-
-  const electric = {
-    label: "Clay Electric or FPL — look up the street",
-    detail: city
-      ? `Both serve Putnam. Territory is by power line, not by the word Palatka. Call Clay ${CLAY.phone} or FPL ${FPL.phone} with the matched address.`
-      : `East Palatka lots go either way. Call Clay ${CLAY.phone} or FPL ${FPL.phone} with the matched address. Do not guess from the listing.`,
-    href: "https://www.clayelectric.com/",
-    hrefLabel: "Clay Electric",
-  };
-
-  const flood = zone
-    ? {
-        label: `FEMA layer: ${zone}`,
-        detail:
-          "That is a map layer, not a flood-insurance determination. Pull the Map Service Center for the exact parcel, then get a Florida quote.",
-        href: femaUrl,
-        hrefLabel: "FEMA Map Service Center",
-      }
-    : {
-        label: "Pull the FEMA map for this parcel",
-        detail:
-          "You are on a major Florida river. Neighborhood names and PUD boards are not a flood zone. Open FEMA’s Map Service Center with the matched address.",
-        href: femaUrl,
-        hrefLabel: "FEMA Map Service Center",
-      };
-
-  const school = {
-    label: "Putnam County School District locator",
-    detail: city
-      ? "Palatka Jr.-Sr. High is the main secondary campus. Elementary follows the street, not the marketing name. Run the district locator."
-      : "East Palatka is still Putnam Schools. Assignment is by street address. Do not trust a Facebook group or a builder map.",
-    href: "https://www.putnamschools.org/",
-    hrefLabel: "putnamschools.org",
-  };
-
-  return {
+  const base = {
     input,
     matched: hit.matched,
     lat: hit.lat,
@@ -321,6 +216,107 @@ export async function decodeStreet(raw: string, projects: Project[]): Promise<De
     county: hit.county,
     place: hit.place,
     subdivision: hit.subdivision,
+  };
+  const femaUrl = `https://msc.fema.gov/portal/search?AddressQuery=${encodeURIComponent(hit.matched)}`;
+  const electric: DecodeFact = {
+    label: "Clay Electric or FPL",
+    detail: `Both serve Putnam County, and the street decides which one you have. Call Clay Electric at ${CLAY.phone} or FPL at ${FPL.phone} with the address.`,
+    href: "https://www.clayelectric.com/",
+    hrefLabel: "Clay Electric",
+  };
+  const school: DecodeFact = {
+    label: "Check the school district’s zoning maps",
+    detail: `Putnam County schools are assigned by street address. To be sure, call the district at ${SCHOOL_DISTRICT.phone}.`,
+    href: SCHOOL_DISTRICT.zonesUrl,
+    hrefLabel: "School zoning maps",
+  };
+  const pullFloodMap: DecodeFact = {
+    label: "Check FEMA’s flood map",
+    detail: "Search the exact address on FEMA’s map. Neighborhood names are not flood zones.",
+    href: femaUrl,
+    hrefLabel: "FEMA Map Service Center",
+  };
+
+  if (census && osmHit && placesDisagree(census, osmHit)) {
+    const apart = Math.round(milesBetween(census, osmHit));
+    return {
+      ...base,
+      jurisdiction: "unclear",
+      jurisdictionLabel: "Location unclear",
+      caution: `Two map services put this address about ${apart} miles apart. The Census Bureau has it in “${jurisdictionOf(census).label}” and OpenStreetMap in “${jurisdictionOf(osmHit).label}.” Look the address up with the Putnam County Property Appraiser before you rely on either one.`,
+      water: {
+        label: "Depends on which location is right",
+        detail:
+          "City water and sewer usually stop near the city limits. Ask the seller for a water bill, or ask whether the home has a well and septic tank.",
+        href: "https://pa.putnam-fl.gov/",
+        hrefLabel: "Putnam County Property Appraiser",
+      },
+      electric,
+      flood: pullFloodMap,
+      school,
+      nearby: [],
+      sources: ["U.S. Census Bureau geocoder", "OpenStreetMap"],
+    };
+  }
+
+  const jur = jurisdictionOf(hit);
+  if (jur.id === "outside") {
+    return {
+      ...base,
+      jurisdiction: jur.id,
+      jurisdictionLabel: jur.label,
+      water: { label: "—", detail: "" },
+      electric: { label: "—", detail: "" },
+      flood: { label: "—", detail: "" },
+      school: { label: "—", detail: "" },
+      nearby: [],
+      sources: [hit.source],
+      error: `That address is in ${jur.label}. This tool covers Putnam County, Florida only.`,
+    };
+  }
+
+  const sources = [hit.source];
+  const zone = await femaZone(hit.lat, hit.lng);
+  if (zone) sources.push("FEMA National Flood Hazard Layer");
+
+  const town = townOf(hit.place);
+  let water: DecodeFact;
+  if (jur.id === "palatka-city") {
+    water = {
+      label: "Usually City water and sewer",
+      detail: `Homes inside Palatka city limits are usually on City water and sewer. ${WATER_PAUSE_SHORT}`,
+      href: "https://www.palatka-fl.gov/",
+      hrefLabel: "City of Palatka",
+    };
+  } else if (town) {
+    water = {
+      label: `Ask the ${town.label} about water and sewer`,
+      detail: `${town.contact} Some homes may still use a well or septic tank.`,
+      href: town.href,
+      hrefLabel: town.hrefLabel,
+    };
+  } else {
+    water = {
+      label: "Often a well and septic tank",
+      detail:
+        "Many homes outside city limits have a private well and septic tank, especially on older lots. Some areas have a public system, so ask the seller or the county.",
+      href: "https://www.putnam-fl.gov/",
+      hrefLabel: "Putnam County",
+    };
+  }
+
+  const flood: DecodeFact = zone
+    ? {
+        label: `FEMA flood zone: ${zone}`,
+        detail:
+          "This is the zone at one point on the map, not an official determination for the whole lot. Check FEMA’s map for the parcel, then get an insurance quote.",
+        href: femaUrl,
+        hrefLabel: "FEMA Map Service Center",
+      }
+    : pullFloodMap;
+
+  return {
+    ...base,
     jurisdiction: jur.id,
     jurisdictionLabel: jur.label,
     water,
