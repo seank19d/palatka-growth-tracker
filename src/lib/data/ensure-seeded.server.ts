@@ -1,4 +1,4 @@
-import { dbSource, getSql } from "@/lib/db";
+import { dbSource, getSql, withDbLock, type Sql } from "@/lib/db";
 import { SEED_GUIDES } from "./guides-catalog";
 import {
   SEED_FAQS,
@@ -16,22 +16,41 @@ const globalRef = globalThis as typeof globalThis & {
   __pgtSeedPromise__?: Promise<void>;
 };
 
+/** Any fixed number works, as long as nothing else in this database locks on it. */
+const CATALOG_LOCK = 32177;
+
 const SEED_COPY_WINS_SINCE = "2026-12-23T00:00:00.000Z";
 
 export function ensureSeeded(): Promise<void> {
-  globalRef.__pgtSeedPromise__ ??= seed().catch((err) => {
-    globalRef.__pgtSeedPromise__ = undefined;
-    throw err;
-  });
+  globalRef.__pgtSeedPromise__ ??= seed()
+    .then((done) => {
+      // Another server is syncing. Serve what is stored and check again on the next request.
+      if (!done) globalRef.__pgtSeedPromise__ = undefined;
+    })
+    .catch((err) => {
+      globalRef.__pgtSeedPromise__ = undefined;
+      throw err;
+    });
   return globalRef.__pgtSeedPromise__;
 }
 
-async function seed(): Promise<void> {
-  const sql = await getSql();
+/**
+ * Two servers often start together after a deploy. Without the lock, both saw the same
+ * missing rows and both inserted them.
+ */
+async function seed(): Promise<boolean> {
+  // Vercel previews share the production database, so syncing here would publish unmerged copy.
+  if (dbSource === "neon" && process.env.VERCEL_ENV === "preview") {
+    const sql = await getSql();
+    const rows = await sql<{ n: number }>`select count(*)::int as n from projects`;
+    if ((rows[0]?.n ?? 0) > 0) return true;
+  }
+  return withDbLock(CATALOG_LOCK, seedCatalog);
+}
+
+async function seedCatalog(sql: Sql): Promise<void> {
   const existing = await sql<{ n: number }>`select count(*)::int as n from projects`;
   if ((existing[0]?.n ?? 0) > 0) {
-    // Vercel previews share the production database, so syncing here would publish unmerged copy.
-    if (dbSource === "neon" && process.env.VERCEL_ENV === "preview") return;
     await syncMissingCatalog(sql);
     return;
   }
@@ -83,9 +102,6 @@ async function seed(): Promise<void> {
   for (const p of SEED_PROJECTS) {
     const projectId = idBySlug.get(p.slug);
     if (!projectId) continue;
-    p.milestones.forEach((m, i) => {
-      void i;
-    });
     for (let i = 0; i < p.milestones.length; i++) {
       const m = p.milestones[i];
       await sql.query(
@@ -131,23 +147,11 @@ async function seed(): Promise<void> {
     );
   }
 
-  await sql.query(
-    `insert into market_snapshots (
-      captured_on, median_sale_low, median_sale_high, median_note, days_on_market, source_note
-    ) values ($1,$2,$3,$4,$5,$6)`,
-    [
-      SEED_MARKET.capturedOn,
-      SEED_MARKET.medianSaleLow,
-      SEED_MARKET.medianSaleHigh,
-      SEED_MARKET.medianNote,
-      SEED_MARKET.daysOnMarket,
-      SEED_MARKET.sourceNote,
-    ],
-  );
+  await syncMarket(sql);
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-30T13:41:00.000Z",
+    "2026-12-30T16:02:00.000Z",
   ]);
 
   await sql.query(
@@ -165,7 +169,7 @@ async function seed(): Promise<void> {
 
 /** The page date comes from the catalog, so a server restart never makes an old guide look new. */
 async function upsertGuide(
-  sql: Awaited<ReturnType<typeof getSql>>,
+  sql: Sql,
   g: (typeof SEED_GUIDES)[number],
 ) {
   await sql.query(
@@ -190,7 +194,54 @@ async function upsertGuide(
   );
 }
 
-async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
+/** One snapshot per date, so older ones stay as history and the newest is shown. */
+async function syncMarket(sql: Sql) {
+  const row = [
+    SEED_MARKET.capturedOn,
+    SEED_MARKET.medianSaleLow,
+    SEED_MARKET.medianSaleHigh,
+    SEED_MARKET.medianNote,
+    SEED_MARKET.daysOnMarket,
+    SEED_MARKET.sourceNote,
+  ];
+  const updated = await sql.query(
+    `update market_snapshots
+     set median_sale_low = $2, median_sale_high = $3, median_note = $4,
+         days_on_market = $5, source_note = $6
+     where captured_on = $1
+     returning id`,
+    row,
+  );
+  if (updated.length) return;
+  await sql.query(
+    `insert into market_snapshots (
+      captured_on, median_sale_low, median_sale_high, median_note, days_on_market, source_note
+    ) values ($1,$2,$3,$4,$5,$6)`,
+    row,
+  );
+}
+
+/** Remove repeats left by servers that synced at the same time, and by title rewrites. */
+async function dropRepeatedRows(sql: Sql) {
+  await sql.query(
+    `delete from project_updates a
+     using project_updates b
+     where a.id < b.id
+       and a.title = b.title
+       and a.project_id is not distinct from b.project_id
+       and a.created_at = b.created_at`,
+  );
+  await sql.query(
+    `delete from project_milestones a
+     using project_milestones b
+     where a.id < b.id
+       and a.project_id = b.project_id
+       and a.occurred_on = b.occurred_on
+       and a.title = b.title`,
+  );
+}
+
+async function syncMissingCatalog(sql: Sql) {
   const have = await sql<{ slug: string }>`select slug from projects`;
   const slugs = new Set(have.map((r) => r.slug));
   for (const p of SEED_PROJECTS) {
@@ -412,6 +463,17 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     `delete from project_milestones
      where title = 'Construction commencement notice filed'
        and project_id = (select id from projects where slug = 'davis-park')`,
+  );
+  // Stored before the catalog had better entries: a vaguer copy of the November 4 vote, and
+  // a note that Alford Farms' permit was still open months after it was issued.
+  await sql.query(
+    `delete from project_milestones m
+     using projects p
+     where p.id = m.project_id
+       and (p.slug, m.title) in (
+         ('b-and-r-east-palatka-pud', 'Planning Commission recommends approval'),
+         ('alford-farms', 'Permit review still active')
+       )`,
   );
 
   // Quarantine every auto-generated watch page (WV Remington Place, TN Gradeview, etc.).
@@ -714,9 +776,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-30T13:41:00.000Z'
+     set value = '2026-12-30T16:02:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-30T13:41:00.000Z')`,
+       and (value is null or value < '2026-12-30T16:02:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already
@@ -725,7 +787,10 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
   await sql.query(
     `delete from project_updates
      where source_label = $1
-       and title ilike '%board seeks changes before 2nd hearing%'`,
+       and (
+         title ilike '%board seeks changes before 2nd hearing%'
+         or body ilike '%board seeks changes before 2nd hearing%'
+       )`,
     ["Automated digest"],
   );
   await sql.query(
@@ -742,11 +807,13 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     ["Automated digest"],
   );
 
+  await syncMarket(sql);
+  await dropRepeatedRows(sql);
   await syncSources(sql);
   await syncProducts(sql);
 }
 
-async function syncProducts(sql: Awaited<ReturnType<typeof getSql>>) {
+async function syncProducts(sql: Sql) {
   const have = await sql<{ title: string }>`select title from affiliate_products`;
   const titles = new Set(have.map((r) => r.title));
   for (const p of SEED_PRODUCTS) {
@@ -778,7 +845,7 @@ async function syncProducts(sql: Awaited<ReturnType<typeof getSql>>) {
   );
 }
 
-async function syncSources(sql: Awaited<ReturnType<typeof getSql>>) {
+async function syncSources(sql: Sql) {
   const have = await sql<{ id: number; name: string; url: string; kind: string; enabled: boolean }>`
     select id, name, url, kind, enabled from sources
   `;

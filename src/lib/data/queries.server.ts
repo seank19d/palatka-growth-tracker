@@ -191,11 +191,11 @@ export async function getUpdates(limit = 12, projectId?: number): Promise<Projec
         order by u.created_at desc
         limit ${fetchLimit}
       `;
-  const { publicUpdateProjectFields, shouldHideAutomatedUpdate } = await import(
+  const { publicUpdateProjectFields, shouldHideAutomatedUpdate, withoutRepeats } = await import(
     "./updates-public"
   );
   const out: ProjectUpdate[] = [];
-  for (const r of rows) {
+  for (const r of withoutRepeats(rows)) {
     if (
       shouldHideAutomatedUpdate({
         sourceLabel: r.source_label,

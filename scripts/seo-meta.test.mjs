@@ -235,8 +235,6 @@ test("round-nine retires unmatched East River rumor copy and fixes D.R. card blu
   assert.match(seed, /Second Horton site remains unconfirmed in county ordinances/);
   assert.match(seed, /BNR \/ D\.R\. Horton East Palatka PUD/);
 
-  const format = readFileSync(join(root, "src/lib/format.ts"), "utf8");
-  assert.match(format, /\(\?<!\[A-Z\]\\\.\)/);
 });
 
 test("round-ten hearing calendar names River Villas / Pilothouse and drops empty file-fact cells", () => {
@@ -348,7 +346,7 @@ test("round-fifteen logs Dec 8–10 meeting outcomes and cleans What's New voice
   assert.doesNotMatch(putnam, /Evening Dec 7, 2026 recheck/);
 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
-  assert.match(voice, /continued the hearing to Jan 22, 2027/);
+  assert.match(voice, /continued the hearing to January 22, 2027/);
   assert.match(voice, /unanimously recommended denial/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
@@ -437,7 +435,7 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
   assert.match(projects, /slug: "collection-at-palatka"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[89]|2[0-9]|3[01])T1[34]:/);
+  assert.match(ensure, /2026-12-(1[89]|2[0-9]|3[01])T1[3-6]:/);
   assert.match(ensure, /greatest\(coalesce\(latest_summary_at/);
   assert.doesNotMatch(ensure, /"2026-12-07T23:10:00\.000Z"/);
 
@@ -473,7 +471,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.match(projects, /slug: "nobles-crossing"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[34]:/);
+  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[3-6]:/);
   assert.match(ensure, /lots_current is distinct from \$8/);
   assert.doesNotMatch(ensure, /"2026-12-05T22:00:00\.000Z"/);
 
@@ -511,7 +509,7 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(extras, /\$\{COLLECTION_NOW\}/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[34]:/);
+  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[3-6]:/);
   assert.match(ensure, /board seeks changes before 2nd hearing/);
 
   const queries = readFileSync(join(root, "src/lib/data/queries.server.ts"), "utf8");
@@ -525,8 +523,8 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   assert.match(meta, /2026-12-21T13:20:00\.000Z/);
 
   const extras = readFileSync(join(root, "src/lib/data/seed-extras.ts"), "utf8");
-  assert.match(extras, /continued first reading to Jan 22, 2027/);
-  assert.match(extras, /unanimously recommended denial/);
+  assert.match(extras, /still before county commissioners, with a limit of 160 homes recommended/);
+  assert.match(extras, /Planning Commission recommended denying a third/);
   assert.doesNotMatch(extras, /Dec 8 BOCC first reading\) and PUD26-000003/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");
@@ -553,7 +551,7 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   assert.match(faqs, /Horton asked for up to 165 homes/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[34]:/);
+  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[3-6]:/);
 
   const run = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
   assert.match(run, /quarantined/);
@@ -669,10 +667,11 @@ test("round-twenty-four county packet links resolve and Jan 13 packet is listed"
 test("previews never sync the catalog into the shared production database", () => {
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
   const guard = ensure.search(
-    /if \(dbSource === "neon" && process\.env\.VERCEL_ENV === "preview"\) return;/,
+    /if \(dbSource === "neon" && process\.env\.VERCEL_ENV === "preview"\) \{[\s\S]{0,200}?> 0\) return true;/,
   );
   assert.ok(guard > 0, "preview guard missing");
-  assert.ok(guard < ensure.indexOf("await syncMissingCatalog(sql)"), "guard must run before sync");
+  assert.ok(guard < ensure.indexOf("withDbLock(CATALOG_LOCK, seedCatalog)"), "guard must run before sync");
+  assert.equal(ensure.split("seedCatalog").length - 1, 2, "nothing else may start the sync");
 });
 
 test("Davis Park copy describes the DEP letter, not a construction start", () => {

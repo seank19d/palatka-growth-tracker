@@ -38,6 +38,19 @@ export function shouldHideAutomatedUpdate(opts: {
   return false;
 }
 
+/** Drop later copies of the same dated note about the same project. */
+export function withoutRepeats<
+  T extends { title: string; project_slug: string | null; created_at: string | Date },
+>(rows: T[]): T[] {
+  const seen = new Set<string>();
+  return rows.filter((r) => {
+    const key = [r.title.trim(), r.project_slug ?? "", new Date(r.created_at).getTime()].join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 function normalizeHeadline(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
 }
