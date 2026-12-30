@@ -610,6 +610,24 @@ export const SEED_UPDATES: {
       "Century Complete lot page — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0017-256-mango-dr/",
     createdAt: "2026-12-29T13:42:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Florida’s homestead exemption gets bigger January 1",
+    body: "Voters approved Amendment 3 in November, and it first applies to 2027 property taxes. For non-school taxes, the exemption on a main home rises to as much as $150,000 of assessed value in 2027 and $250,000 in 2028. School taxes keep the $25,000 exemption. The larger amounts are for people who were permanent Florida residents as of December 31, 2026. People who move here later start with up to $50,000 for non-school taxes. In Putnam County, new homeowners file with the Property Appraiser by March 1.",
+    kind: "whats_new",
+    sourceLabel:
+      "Florida Department of Revenue bulletin, Nov 5, 2026 — https://floridarevenue.com/property/Documents/PTO_BUL_26-21.pdf",
+    createdAt: "2026-12-30T13:40:00.000Z",
+  },
+  {
+    projectSlug: "stella-oaks",
+    title: "Crescent City: 13 planned homes wait on utility money and a permit",
+    body: "Stella Oaks, a plan for about 13 homes on Cherry Street, now has a page here. The city planner said in November that the lot layout was mostly finished, but the utility lines had no funding. The city is asking the state for $400,000 to extend sewer along Cherry Street in 2027–28. A $575,000 request for the year before was not funded. The project also needs a stormwater permit, and we found none on file. No homes are for sale.",
+    kind: "whats_new",
+    sourceLabel:
+      "Crescent City planning minutes, Nov 19, 2026, in the Dec 17 packet — https://crescentcity-fl.com/wp-content/uploads/2026/12/Packet-PZ-December-17-2026.pdf",
+    createdAt: "2026-12-30T13:41:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

@@ -1,10 +1,13 @@
 import type { GuidePage } from "@/lib/types";
+import { HOMESTEAD_SHORT } from "./homestead";
 import { CLAY, FPL } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
-export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
+/** Change updatedAt only when that guide's own text changes. Readers and the sitemap see it as the page date. */
+export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: string })[] = [
   {
     slug: "moving-checklist",
+    updatedAt: "2026-12-30T12:00:00.000Z",
     title: "Moving to Palatka & East Palatka checklist",
     navLabel: "Moving checklist",
     excerpt:
@@ -51,6 +54,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
         ],
         list: [
           "Photograph the meter, A/C model, well equipment, and any builder punch-list items the first morning.",
+          HOMESTEAD_SHORT,
           "Find the nearest grocery (Publix and Walmart in Palatka) and the hospital (HCA Florida Putnam Hospital on Zeagler Drive).",
           "Put hurricane season on the calendar if you arrive between June and November.",
         ],
@@ -65,6 +69,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "utilities",
+    updatedAt: "2026-12-28T12:00:00.000Z",
     title: "Clay Electric and FPL in Palatka, FL",
     navLabel: "Utilities",
     excerpt:
@@ -112,6 +117,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "home-setup",
+    updatedAt: "2026-09-07T12:00:00.000Z",
     title: "Palatka home setup: humidity, storms, and bugs",
     navLabel: "Home setup",
     excerpt:
@@ -154,6 +160,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "schools",
+    updatedAt: "2026-08-28T12:00:00.000Z",
     title: "Palatka FL schools and Putnam County assignment",
     navLabel: "Schools",
     excerpt:
@@ -196,6 +203,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "healthcare",
+    updatedAt: "2026-08-28T12:00:00.000Z",
     title: "Healthcare in Palatka and Putnam County",
     navLabel: "Healthcare",
     excerpt:
@@ -231,6 +239,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "shopping",
+    updatedAt: "2026-09-14T12:00:00.000Z",
     title: "Palatka shopping: Publix, Walmart, and the St. Augustine run",
     navLabel: "Shopping",
     excerpt:
@@ -255,6 +264,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "outdoors",
+    updatedAt: "2026-08-19T12:00:00.000Z",
     title: "Outdoors & recreation",
     navLabel: "Outdoors",
     excerpt: "The St. Johns River, Ravine Gardens, and the reason a lot of people pick this county.",
@@ -286,6 +296,7 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
   },
   {
     slug: "cost-of-living",
+    updatedAt: "2026-12-30T12:00:00.000Z",
     title: "Moving to Palatka cost of living, utilities, and commute",
     navLabel: "Cost of living",
     excerpt:
@@ -294,10 +305,17 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
     sortOrder: 8,
     sections: [
       {
-        heading: "What the public medians actually print",
+        heading: "What homes cost in Putnam County",
         paragraphs: [
           "As of mid-2026, public dashboards do not agree on a single Putnam County median, because they measure different mixes. Typical-value products print near $220,000. Some sale-median prints for Palatka listings sit closer to $300,000. Redfin’s short-window county median around June 2026 came in near $309,000. Local recaps have also cited county-wide sale medians in the mid-$200,000s. The honest statement: Putnam is still inexpensive by Florida coastal standards, Palatka proper is not a $150,000 town anymore, and waterfront or newer homes pull the average up.",
           "East Palatka new construction, when it actually sells, will price like builder product in a cheaper county — not like a St. Augustine 32084 ZIP. That is the whole economic story of Alford Farms.",
+        ],
+      },
+      {
+        heading: "Property taxes drop for many homeowners in 2027",
+        paragraphs: [
+          `Florida voters approved a bigger homestead exemption in November 2026. For non-school taxes, it covers up to $150,000 of a main home’s assessed value in 2027 and up to $250,000 in 2028. People who move to Florida after December 31, 2026 start with a smaller one. ${HOMESTEAD_SHORT}`,
+          "Don’t budget from the seller’s old tax bill. A home is generally reassessed after it sells, and the seller’s exemption does not pass to you.",
         ],
       },
       {
@@ -333,12 +351,68 @@ export const SEED_GUIDES: Omit<GuidePage, "lastRefreshedAt">[] = [
     ],
   },
   {
+    slug: "homestead-exemption",
+    updatedAt: "2026-12-30T12:00:00.000Z",
+    title: "Putnam County homestead exemption: 2027 changes and how to file",
+    navLabel: "Homestead exemption",
+    excerpt:
+      "Buying a main home in Putnam County can cut your property tax, and the savings grow in 2027. You have to apply, and the deadline is March 1.",
+    affiliateCategory: null,
+    sortOrder: 9,
+    sections: [
+      {
+        heading: "What changes in 2027",
+        paragraphs: [
+          "Florida voters approved Amendment 3 on November 3, 2026. It takes effect January 1, 2027 and first applies to 2027 property taxes. These amounts come off your home’s assessed value before the tax is figured.",
+        ],
+        list: [
+          "Non-school taxes, 2027: up to $150,000.",
+          "Non-school taxes, 2028: up to $250,000, then adjusted for inflation.",
+          "School taxes: $25,000, the same as before.",
+        ],
+        callout: {
+          title: "New to Florida?",
+          body: "The larger amounts are for people whose permanent home was in Florida as of December 31, 2026. If you move here later, you start with up to $50,000 for non-school taxes.",
+        },
+      },
+      {
+        heading: "Who can file",
+        list: [
+          "Your name is on the property.",
+          "You are a permanent Florida resident.",
+          "The home was your main home on January 1 of the tax year.",
+        ],
+      },
+      {
+        heading: "What to bring",
+        paragraphs: [
+          "If you are married and both live in the home, bring these for both of you, even if only one name is on the deed.",
+        ],
+        list: [
+          "A Florida driver license or ID card with the new address.",
+          "A Florida vehicle registration with the new address.",
+          "A Putnam County voter card, if you are registered.",
+          "Social Security numbers, dates of birth, and the dates you bought and moved in.",
+          "For a mobile home, proof that you own both the home and the land.",
+        ],
+      },
+      {
+        heading: "New homes and homes on rented lots",
+        paragraphs: [
+          "With a new home, the move-in date matters more than the contract date. A home you move into in February 2027 was not your main home on January 1, so your first homestead year would be 2028.",
+          "If you own the home but rent the lot, as at Silver Bay, ask the Property Appraiser how the exemption works before you count on it.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "local-tips",
+    updatedAt: "2026-08-21T12:00:00.000Z",
     title: "Local tips for new residents",
     navLabel: "Local tips",
     excerpt: "Small, practical things that do not show up on a builder brochure.",
     affiliateCategory: "outdoor",
-    sortOrder: 9,
+    sortOrder: 10,
     sections: [
       {
         heading: "Names on a map are not the same place",

@@ -5,6 +5,7 @@ import {
   boundsFromPoints,
   clampPercent,
   fitMapView,
+  frameDirection,
   lngLatToPercent,
   scaleBarMiles,
   viewSize,
@@ -265,7 +266,9 @@ export function CountyMap({ projects }: { projects: Project[] }) {
                         ? `${proj.lat.toFixed(4)}°N  ${Math.abs(proj.lng).toFixed(4)}°W`
                         : null}{" "}
                       · {STATUS_META[proj.status].label}
-                      {off ? " · west of this frame" : ""}
+                      {off && proj.lat != null && proj.lng != null
+                        ? ` · ${frameDirection(proj.lat, proj.lng)} of this map`
+                        : ""}
                     </span>
                   </span>
                 </Link>

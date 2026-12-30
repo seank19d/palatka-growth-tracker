@@ -33,6 +33,11 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     description:
       "Clay Electric’s Palatka office is at 300 N. State Road 19. Get its hours, phone and outage line, FPL’s numbers, and how to tell which serves your street.",
   },
+  "homestead-exemption": {
+    title: "Putnam County, FL homestead exemption: 2027 changes",
+    description:
+      "File for homestead in Putnam County, FL by March 1. See the bigger 2027 exemption, what changes for people new to Florida, and where to apply in Palatka.",
+  },
 };
 
 export const PROJECT_SEO: Record<string, PageSeo> = {

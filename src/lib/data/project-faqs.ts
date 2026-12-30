@@ -189,6 +189,24 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     },
   ],
 
+  "stella-oaks": [
+    {
+      question: "Are homes for sale at Stella Oaks?",
+      answer:
+        "No. The city’s records name no builder, prices or opening date as of December 30, 2026. It still needs utility funding and a stormwater permit.",
+    },
+    {
+      question: "How many homes are planned on Cherry Street in Crescent City?",
+      answer:
+        "About 13. A March 2025 letter from the water district describes 13 lots, and the city manager’s reports say 13 new homes. The final count will be on the recorded plat, the official map of the lots.",
+    },
+    {
+      question: "What is holding up Stella Oaks?",
+      answer:
+        "Money for utility lines. The city planner called the unfunded utility extension the main obstacle in November 2026. The city is asking the state for $400,000 for a Cherry Street sewer line in 2027–28. Its $575,000 request for the year before was not funded. The water district also said in March 2025 that the project needs a permit, and we found none on file as of December 30, 2026.",
+    },
+  ],
+
   "cypress-landing": [
     {
       question: "Is Cypress Landing approved?",

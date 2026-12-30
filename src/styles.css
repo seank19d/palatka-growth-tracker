@@ -118,6 +118,15 @@
     text-wrap: pretty;
   }
 
+  /* Text links share the body colour, so they need a line before anyone hovers. */
+  main a.text-primary.underline-offset-4 {
+    text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  main a.text-primary.underline-offset-4:hover {
+    text-decoration-color: currentColor;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;

@@ -51,13 +51,13 @@ function GuideHub() {
         </ul>
       </section>
 
-      <section className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mt-12 grid gap-px overflow-hidden border border-border bg-card sm:grid-cols-2 lg:grid-cols-3">
         {guides.map((g, i) => (
           <Link
             key={g.slug}
             to="/guide/$slug"
             params={{ slug: g.slug }}
-            className="bg-card p-5 hover:bg-secondary/50"
+            className="bg-card p-5 outline outline-1 outline-border hover:bg-secondary/50"
           >
             <div className="flex items-center justify-between gap-3">
               <GuideGlyph

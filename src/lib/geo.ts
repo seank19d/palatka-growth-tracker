@@ -61,6 +61,18 @@ export function inPalatkaFrame(lat: number, lng: number, slack = 0.05): boolean 
   );
 }
 
+/** Which way a point lies from the locator map, for places too far out to draw. */
+export function frameDirection(lat: number, lng: number): "north" | "south" | "east" | "west" {
+  const { west, east, north, south } = PALATKA_FRAME;
+  const gaps = [
+    ["north", lat - north],
+    ["south", south - lat],
+    ["east", lng - east],
+    ["west", west - lng],
+  ] as const;
+  return gaps.reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+}
+
 export function boundsFromPoints(
   points: Array<{ lat: number; lng: number }>,
   min: GeoBounds = PALATKA_FRAME,

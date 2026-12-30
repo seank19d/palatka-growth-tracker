@@ -114,23 +114,7 @@ async function seed(): Promise<void> {
     ]);
   }
 
-  for (const g of SEED_GUIDES) {
-    await sql.query(
-      `insert into guide_pages (
-        slug, title, nav_label, excerpt, body, sort_order, last_refreshed_at, affiliate_category
-      ) values ($1,$2,$3,$4,$5,$6,$7,$8)`,
-      [
-        g.slug,
-        g.title,
-        g.navLabel,
-        g.excerpt,
-        JSON.stringify(g.sections),
-        g.sortOrder,
-        "2026-08-01T12:00:00.000Z",
-        g.affiliateCategory,
-      ],
-    );
-  }
+  for (const g of SEED_GUIDES) await upsertGuide(sql, g);
 
   for (const f of SEED_FAQS) {
     await sql.query(
@@ -163,7 +147,7 @@ async function seed(): Promise<void> {
 
   await sql.query(`insert into site_settings (key, value) values ($1,$2)`, [
     "last_public_update",
-    "2026-12-29T13:42:00.000Z",
+    "2026-12-30T13:41:00.000Z",
   ]);
 
   await sql.query(
@@ -175,6 +159,33 @@ async function seed(): Promise<void> {
       "2026-08-01T12:00:00.000Z",
       "ok",
       "Initial public-record seed: Alford Farms, The Collection at Palatka, the resident guide, and a market snapshot.",
+    ],
+  );
+}
+
+/** The page date comes from the catalog, so a server restart never makes an old guide look new. */
+async function upsertGuide(
+  sql: Awaited<ReturnType<typeof getSql>>,
+  g: (typeof SEED_GUIDES)[number],
+) {
+  await sql.query(
+    `insert into guide_pages (
+      slug, title, nav_label, excerpt, body, sort_order, last_refreshed_at, affiliate_category
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8)
+    on conflict (slug) do update
+    set title = excluded.title, nav_label = excluded.nav_label, excerpt = excluded.excerpt,
+        body = excluded.body, sort_order = excluded.sort_order,
+        last_refreshed_at = excluded.last_refreshed_at,
+        affiliate_category = excluded.affiliate_category`,
+    [
+      g.slug,
+      g.title,
+      g.navLabel,
+      g.excerpt,
+      JSON.stringify(g.sections),
+      g.sortOrder,
+      g.updatedAt,
+      g.affiliateCategory,
     ],
   );
 }
@@ -278,25 +289,8 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     );
   }
 
-  // Keep guide copy current (callouts, plain-language fixes).
-  for (const g of SEED_GUIDES) {
-    await sql.query(
-      `update guide_pages
-       set title = $2, nav_label = $3, excerpt = $4, body = $5, sort_order = $6,
-           affiliate_category = $7, last_refreshed_at = $8
-       where slug = $1`,
-      [
-        g.slug,
-        g.title,
-        g.navLabel,
-        g.excerpt,
-        JSON.stringify(g.sections),
-        g.sortOrder,
-        g.affiliateCategory,
-        new Date().toISOString(),
-      ],
-    );
-  }
+  // Keep guide copy current, and add guides that are new to the catalog.
+  for (const g of SEED_GUIDES) await upsertGuide(sql, g);
 
   await sql.query(
     `update projects
@@ -390,11 +384,12 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
     const projectId = idRows[0]?.id;
     if (!projectId) continue;
     // Refresh official links so dead Planning URLs and agenda deep links stay current.
+    // The column is text: a jsonb cast would re-space it, so every restart would look like a change.
     await sql.query(
       `update projects
-       set official_links = $2::jsonb, updated_at = now()
+       set official_links = $2::text, updated_at = now()
        where id = $1
-         and coalesce(official_links::text, '') is distinct from $2::text`,
+         and official_links is distinct from $2::text`,
       [projectId, JSON.stringify(p.officialLinks)],
     );
     const have = await sql<{ title: string }>`
@@ -699,8 +694,8 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
   );
   await sql.query(
     `update projects
-     set official_links = replace(official_links::text, $1, $2)::jsonb, updated_at = now()
-     where position($1 in official_links::text) > 0`,
+     set official_links = replace(official_links, $1, $2), updated_at = now()
+     where position($1 in official_links) > 0`,
     planningUrls,
   );
 
@@ -719,9 +714,9 @@ async function syncMissingCatalog(sql: Awaited<ReturnType<typeof getSql>>) {
 
   await sql.query(
     `update site_settings
-     set value = '2026-12-29T13:42:00.000Z'
+     set value = '2026-12-30T13:41:00.000Z'
      where key = 'last_public_update'
-       and (value is null or value < '2026-12-29T13:42:00.000Z')`,
+       and (value is null or value < '2026-12-30T13:41:00.000Z')`,
   );
 
   // Retire automated digests that rehash the Dec 11 Daily News story already
