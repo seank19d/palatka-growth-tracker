@@ -33,9 +33,9 @@ const HUB_FAQS = [
       `${COLLECTION_NOW} Nobles Crossing still publishes plans but showed a sold-out / new-releases banner on that check — confirm inventory live. Beverly's Crossing is custom new construction listed separately. Silver Bay is a 55+ community selling manufactured homes on rented lots. Fairway Estates has a recorded plat only — not listed as selling here.`,
   },
   {
-    question: "What East Palatka PUD cases are live besides Alford Farms?",
+    question: "What else is planned in East Palatka besides Alford Farms?",
     answer:
-      "PUD26-000006 (BNR Palatka LLC / D.R. Horton): Dec 8 BOCC continued first reading to Jan 22, 2027; Planning Commission recommended a 160-unit cap. PUD26-000003 (Fullwood Wright): Dec 9 Planning Commission unanimously recommended denial on about 175 acres along East River Road / Fulwood Road — BOCC decides later. Neither is selling; recommendations and continuances are not final ordinances.",
+      "Two rezoning requests, and neither has homes for sale. D.R. Horton’s plan near Putnam County Boulevard and East River Road (PUD26-000006) has a Planning Commission recommendation for up to 160 homes. County commissioners continued their hearing to January 22, 2027. The Fullwood Wright plan covers about 175 acres on East River Road (PUD26-000003). The Planning Commission recommended denial on December 9, and county commissioners make the final decision.",
   },
 ] as const;
 

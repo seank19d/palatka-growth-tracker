@@ -75,6 +75,8 @@ export const MATCHERS: Rule[] = [
   { slug: "silver-bay", keys: ["silver bay"], requirePlace: true },
   { slug: "st-johns-cottages", keys: ["st. johns cottages", "st johns cottages", "cottages at st johns", "176541-2"] },
   { slug: "sherwood-landing", keys: ["sherwood landing"], requirePlace: true },
+  { slug: "stella-oaks", keys: ["stella oaks"], requirePlace: true },
+  { slug: "stella-oaks", keys: ["230699-1"] },
   {
     slug: "b-and-r-east-palatka-pud",
     keys: ["putnam county blvd", "putnam county boulevard", "w. louis broer", "louis broer"],

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/accordion";
 import { statusHint } from "@/lib/constants";
 import { CITY_PROJECT_SEO } from "@/lib/data/city-projects";
+import { STELLA_OAKS_SEO } from "@/lib/data/stella-oaks";
 import { COLLECTION_CHECKED, COLLECTION_HOMES, COLLECTION_SEO } from "@/lib/data/collection-homes";
 import { NOBLES_CHECKED } from "@/lib/data/nobles-crossing";
 import { PROJECT_SEO } from "@/lib/data/page-seo";
@@ -56,7 +57,9 @@ export const Route = createFileRoute("/developments/$slug")({
     const custom =
       PROJECT_SEO[p.slug] ??
       CITY_PROJECT_SEO[p.slug] ??
-      (p.slug === "collection-at-palatka"
+      (p.slug === "stella-oaks"
+        ? STELLA_OAKS_SEO
+        : p.slug === "collection-at-palatka"
         ? COLLECTION_SEO
         : p.slug === "nobles-crossing"
             ? {
@@ -65,21 +68,21 @@ export const Route = createFileRoute("/developments/$slug")({
               }
             : p.slug === "b-and-r-east-palatka-pud"
               ? {
-                  title: "PUD26-000006 East Palatka: BNR / Horton file",
+                  title: "D.R. Horton plan on East River Road, East Palatka",
                   description:
-                    "BNR Palatka LLC / D.R. Horton PUD26-000006 at Putnam County Blvd / East River Road — PC recommended 160 units; Dec 8 BOCC continued to Jan 22, 2027. Not selling.",
+                    "A D.R. Horton plan for up to 160 homes at Putnam County Blvd and East River Road (PUD26-000006). County hearing continued to Jan 22, 2027. Not for sale.",
                 }
               : p.slug === "fulwood-wright-east-river"
                 ? {
-                    title: "PUD26-000003 East River Road: Fullwood Wright file",
+                    title: "Fullwood Wright plan on East River Road",
                     description:
-                      "Fullwood Wright Properties PUD26-000003 — ~175 acres on East River Road / Fulwood Road; Dec 9 Planning recommended denial (BOCC decides). Not selling.",
+                      "A housing plan for about 175 acres on East River Road (PUD26-000003). Planners recommended denial on Dec 9, 2026. County commissioners decide. Not for sale.",
                   }
                 : p.slug === "east-river-road"
                   ? {
-                      title: "East River Road corridor — Putnam FL watch index",
+                      title: "East River Road, East Palatka: two housing plans",
                       description:
-                        "East River Road index pointing to PUD26-000006 (BNR/Horton) and PUD26-000003 (Fullwood Wright). Not selling.",
+                        "Two rezoning requests are pending on East River Road in East Palatka, FL: a D.R. Horton plan and Fullwood Wright. See where each stands. No homes for sale.",
                     }
                   : p.slug === "fairway-estates"
                     ? {
@@ -181,7 +184,7 @@ function ProjectPage() {
           ...(faqs.length ? [faqJsonLd(faqs)] : []),
         ]}
       />
-      <Link to="/developments" className="text-base text-muted hover:text-primary">
+      <Link to="/developments" className="block w-fit text-base text-muted hover:text-primary">
         ← All developments
       </Link>
       <Kicker className="mt-5">Project file</Kicker>

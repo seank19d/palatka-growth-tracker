@@ -1,5 +1,6 @@
 /** Inviteful card summaries pinned so automation digests cannot re-bot them. */
 import { CITY_PROJECTS } from "./city-projects";
+import { STELLA_OAKS } from "./stella-oaks";
 import { CALENDAR_CHECKED } from "./county-calendar";
 import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
 import { NOBLES_SUMMARY, NOBLES_UNITS_NOTE } from "./nobles-crossing";
@@ -180,7 +181,7 @@ export const VOICE_CARD_SUMMARIES: {
     sjrwmdFile: "239494-2",
     confidence: "confirmed",
   },
-  ...CITY_PROJECTS.map((p) => ({
+  ...[...CITY_PROJECTS, STELLA_OAKS].map((p) => ({
     slug: p.slug,
     latestSummary: p.latestSummary,
     unitsNote: p.unitsNote,

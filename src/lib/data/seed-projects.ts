@@ -1,4 +1,5 @@
 import { CITY_PROJECTS } from "./city-projects";
+import { STELLA_OAKS } from "./stella-oaks";
 import { COLLECTION_SUMMARY, COLLECTION_UNITS_NOTE } from "./collection-homes";
 import { NOBLES_SUMMARY, NOBLES_UNITS_NOTE } from "./nobles-crossing";
 import { PROJECT_PINS } from "./project-pins";
@@ -183,7 +184,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary: COLLECTION_SUMMARY,
-    latestSummaryAt: "2026-12-29T13:40:00.000Z",
+    latestSummaryAt: "2026-12-30T13:40:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -296,7 +297,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary: NOBLES_SUMMARY,
-    latestSummaryAt: "2026-12-29T13:40:00.000Z",
+    latestSummaryAt: "2026-12-30T13:40:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -771,7 +772,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       },
     ],
   },
-  ...CITY_PROJECTS.map((p) => ({
+  ...[...CITY_PROJECTS, STELLA_OAKS].map((p) => ({
     ...p,
     officialLinks: [...p.officialLinks],
     milestones: [...p.milestones],
