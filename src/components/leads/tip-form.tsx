@@ -52,17 +52,21 @@ export function TipForm({
 
   if (status === "ok") {
     return (
-      <div className="border border-primary/20 bg-accent/40 p-5">
+      <div className="rounded-lg border border-primary/20 bg-accent p-5">
         <p className="font-display text-xl font-semibold">Got it.</p>
         <p className="mt-2 text-base text-muted">
-          If it belongs in a county file, we will check the file. If it is a rumor, it stays a rumor.
+          If it belongs in a county file, we will check the file. If it is a rumor, it stays a
+          rumor.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={(e) => void onSubmit(e)} className="border border-border bg-card p-5 md:p-6">
+    <form
+      onSubmit={(e) => void onSubmit(e)}
+      className="border border-border bg-card p-5 md:p-6 rounded-lg"
+    >
       <p className="font-display text-xl font-semibold">{heading}</p>
       <p className="mt-2 text-base leading-relaxed text-muted">{lede}</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">

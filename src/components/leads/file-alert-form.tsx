@@ -35,7 +35,8 @@ export function FileAlertForm({
         body: JSON.stringify({
           email,
           projectSlug,
-          sourcePath: sourcePath ?? (typeof window !== "undefined" ? window.location.pathname : "/"),
+          sourcePath:
+            sourcePath ?? (typeof window !== "undefined" ? window.location.pathname : "/"),
           website: honeypot,
         }),
       });
@@ -63,7 +64,7 @@ export function FileAlertForm({
 
   if (status === "ok" || status === "dup") {
     return (
-      <div className={cn("border border-primary/20 bg-accent/40 p-5 md:p-6", className)}>
+      <div className={cn("rounded-lg border border-primary/20 bg-accent p-5 md:p-6", className)}>
         <p className="font-display text-xl font-semibold">
           {status === "dup" ? "Already on this list." : "You’re on the list."}
         </p>
@@ -79,7 +80,9 @@ export function FileAlertForm({
     <form
       onSubmit={(e) => void onSubmit(e)}
       className={cn(
-        compact ? "border border-border bg-card p-4 md:p-5" : "border border-border bg-card p-5 md:p-6",
+        compact
+          ? "border border-border bg-card p-4 md:p-5 rounded-lg"
+          : "border border-border bg-card p-5 md:p-6 rounded-lg",
         className,
       )}
     >

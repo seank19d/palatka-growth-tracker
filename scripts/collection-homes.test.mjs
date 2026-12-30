@@ -45,6 +45,6 @@ test("Jan 4 and Jan 22 calendar rows carry sourced times", () => {
   assert.match(row("2027-01-04"), /7:30 p\.m\./);
   assert.match(row("2027-01-04"), /event\/1488\/files/);
   assert.match(row("2027-01-22"), /gives a\s+9 a\.m\. start/);
-  assert.match(row("2027-01-22"), /lists\s+no Jan 22 meeting/);
+  assert.match(row("2027-01-22"), /lists\s+no Jan\s+22\s+meeting/);
   assert.match(row("2027-01-22"), /citizenportal\.ai\/source\/12882175/);
 });

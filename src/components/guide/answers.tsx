@@ -40,15 +40,15 @@ export function GuideAnswers({
   sources: ReadonlyArray<{ label: string; url: string }>;
 }) {
   return (
-    <section className="mt-12 border-t border-border pt-8" aria-labelledby={id}>
-      <h2 id={id} className="font-display text-2xl font-semibold md:text-3xl">
+    <section className="mt-12" aria-labelledby={id}>
+      <h2 id={id} className="section-title">
         Common questions
       </h2>
-      <dl className="mt-4 max-w-prose space-y-6">
+      <dl className="answers mt-4">
         {faqs.map((f) => (
           <div key={f.question}>
-            <dt className="text-lg font-medium">{f.question}</dt>
-            <dd className="mt-1 text-lg leading-relaxed text-muted">{f.answer}</dd>
+            <dt>{f.question}</dt>
+            <dd>{f.answer}</dd>
           </div>
         ))}
       </dl>

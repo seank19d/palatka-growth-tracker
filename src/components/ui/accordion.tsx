@@ -8,30 +8,38 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.AccordionItem
   return <AccordionPrimitive.Item className={cn("border-b border-border", className)} {...props} />;
 }
 
-function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.AccordionTriggerProps) {
+function AccordionTrigger({
+  className,
+  children,
+  ...props
+}: AccordionPrimitive.AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 py-4 text-left text-lg font-medium leading-snug transition-colors duration-150 hover:text-primary [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 items-center justify-between gap-4 py-5 text-left text-lg font-semibold leading-snug transition-colors duration-150 hover:text-primary [&[data-state=open]>svg]:rotate-180",
           className,
         )}
         {...props}
       >
         {children}
-        <ChevronDown className="size-5 shrink-0 text-muted transition-transform duration-200 ease-out" />
+        <ChevronDown className="size-5 shrink-0 text-primary transition-transform duration-200 ease-out" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
 }
 
-function AccordionContent({ className, children, ...props }: AccordionPrimitive.AccordionContentProps) {
+function AccordionContent({
+  className,
+  children,
+  ...props
+}: AccordionPrimitive.AccordionContentProps) {
   return (
     <AccordionPrimitive.Content
-      className="overflow-hidden text-base leading-relaxed text-fg data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+      className="overflow-hidden text-base leading-relaxed text-muted data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("pb-4 pt-0", className)}>{children}</div>
+      <div className={cn("max-w-prose pb-6 pt-0", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }
