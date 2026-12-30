@@ -79,7 +79,7 @@ function AddressPage() {
           name="q"
           placeholder="2706 Cecille Ave, Palatka, FL"
           aria-label="Street address"
-          className="h-12 flex-1 rounded-sm text-base"
+          className="h-12 shrink-0 rounded-sm text-base sm:flex-1"
           autoComplete="street-address"
         />
         <Button type="submit" className="h-12 shrink-0">
@@ -156,7 +156,9 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
         )}
         <p className="mt-4 text-base leading-relaxed text-muted">
           {result.caution ??
-            "A mailing address can say Palatka even when the home is outside the city limits."}
+            (result.jurisdiction === "palatka-city" || result.jurisdiction === "town"
+              ? "Census Bureau maps put this address inside the limits."
+              : "This address is outside any city or town limits, even if the mailing address names one.")}
         </p>
       </article>
 

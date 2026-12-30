@@ -290,8 +290,8 @@ export async function decodeStreet(raw: string, projects: Project[]): Promise<De
     };
   } else if (town) {
     water = {
-      label: "Ask the town about water and sewer",
-      detail: `This address is inside ${town.label} limits. ${town.contact} Some homes may still use a well or septic tank.`,
+      label: `Ask the ${town.label} about water and sewer`,
+      detail: `${town.contact} Some homes may still use a well or septic tank.`,
       href: town.href,
       hrefLabel: town.hrefLabel,
     };
