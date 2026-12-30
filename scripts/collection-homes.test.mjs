@@ -36,7 +36,7 @@ test("Collection seed row and voice card share one summary", () => {
 test("catalog sync repairs the retired county planning URL in stored rows", () => {
   const src = read("src/lib/data/ensure-seeded.server.ts");
   assert.match(src, /update project_milestones set source_url = \$2 where source_url = \$1/);
-  assert.match(src, /replace\(official_links::text, \$1, \$2\)::jsonb/);
+  assert.match(src, /replace\(official_links, \$1, \$2\)/);
 });
 
 test("Jan 4 and Jan 22 calendar rows carry sourced times", () => {

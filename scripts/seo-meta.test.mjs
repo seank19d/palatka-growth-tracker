@@ -300,7 +300,7 @@ test("round-twelve links agenda packets and retires dead Planning URL", () => {
   assert.match(seed, /year=2026&DocumentType=1&MeetingType=25&page=1/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /official_links = \$2::jsonb/);
+  assert.match(ensure, /official_links = \$2::text/);
 
   const meta = readFileSync(join(root, "src/lib/data/seed-meta.ts"), "utf8");
   assert.match(meta, /Agenda packet deep links; Planning & Zoning URL fixed/);
@@ -437,7 +437,7 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
   assert.match(projects, /slug: "collection-at-palatka"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[89]|2[0-9])T1[34]:/);
+  assert.match(ensure, /2026-12-(1[89]|2[0-9]|3[01])T1[34]:/);
   assert.match(ensure, /greatest\(coalesce\(latest_summary_at/);
   assert.doesNotMatch(ensure, /"2026-12-07T23:10:00\.000Z"/);
 
@@ -462,8 +462,8 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.match(meta, /hub PUD FAQs corrected/);
 
   const hub = readFileSync(join(root, "src/routes/developments/index.tsx"), "utf8");
-  assert.match(hub, /continued first reading to Jan 22, 2027/);
-  assert.match(hub, /unanimously recommended denial/);
+  assert.match(hub, /continued their hearing to January 22, 2027/);
+  assert.match(hub, /recommended denial on December 9/);
   assert.doesNotMatch(hub, /is on the Dec 8 BOCC agenda as Meeting 1 of 2/);
 
   const decide = readFileSync(join(root, "src/lib/decide.ts"), "utf8");
@@ -473,7 +473,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.match(projects, /slug: "nobles-crossing"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[0-9]T1[34]:/);
+  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[34]:/);
   assert.match(ensure, /lots_current is distinct from \$8/);
   assert.doesNotMatch(ensure, /"2026-12-05T22:00:00\.000Z"/);
 
@@ -511,7 +511,7 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(extras, /\$\{COLLECTION_NOW\}/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[0-9]T1[34]:/);
+  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[34]:/);
   assert.match(ensure, /board seeks changes before 2nd hearing/);
 
   const queries = readFileSync(join(root, "src/lib/data/queries.server.ts"), "utf8");
@@ -553,7 +553,7 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   assert.match(faqs, /Horton asked for up to 165 homes/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-2[0-9]T1[34]:/);
+  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[34]:/);
 
   const run = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
   assert.match(run, /quarantined/);

@@ -32,8 +32,8 @@ test("City project search copy fits and covers every page", () => {
 
 test("every project on the City list has a page", () => {
   const seed = read("src/lib/data/seed-projects.ts");
-  assert.match(seed, /\.\.\.CITY_PROJECTS\.map/);
-  assert.match(read("src/lib/data/voice-card-summaries.ts"), /\.\.\.CITY_PROJECTS\.map/);
+  assert.match(seed, /\.\.\.CITY_PROJECTS, STELLA_OAKS\]\.map/);
+  assert.match(read("src/lib/data/voice-card-summaries.ts"), /\.\.\.CITY_PROJECTS, STELLA_OAKS\]\.map/);
   for (const row of CITY_LIST) {
     assert.ok(bySlug[row.slug] || seed.includes(`slug: "${row.slug}"`), row.slug);
   }
