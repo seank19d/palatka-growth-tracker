@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Kicker } from "@/components/brand/kicker";
-import { StatusBadge, ConfidenceBadge } from "@/components/projects/status-badge";
+import { PageBody, PageHead } from "@/components/layout/page";
+import { ProjectRecord } from "@/components/projects/project-record";
 import { JsonLd } from "@/components/json-ld";
 import { EXISTING_MARKET_SLUGS, isPipelineProject } from "@/lib/constants";
 import { fetchProjects } from "@/lib/data/api";
@@ -358,8 +359,9 @@ const HEARINGS: {
           </Link>{" "}
           / draft Ordinance 2026-022 (BNR / Horton East River Estates) to this date after the first
           of two public hearings, according to news reports. An AI-generated record of the meeting
-          gives a 9 a.m. start. As of {CALENDAR_CHECKED} the county calendar lists no Jan 22 meeting, only
-          regular meetings on Jan 12 and Jan 26. Confirm with the county before you go.{" "}
+          gives a 9 a.m. start. As of {CALENDAR_CHECKED} the county calendar lists no Jan 22
+          meeting, only regular meetings on Jan 12 and Jan 26. Confirm with the county before you
+          go.{" "}
           <a
             href="https://citizenportal.ai/source/12882175/putnam-county-fl-board-of-county-commission-meeting-12-8-26"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -425,6 +427,14 @@ const HEARINGS: {
   },
 ];
 
+const TOC = [
+  { id: "hearing-calendar", label: "Hearing calendar" },
+  { id: "past-outcomes", label: "Past outcomes" },
+  { id: "pipeline-heading", label: "Pipeline & watch files" },
+  { id: "selling-heading", label: "Selling communities" },
+  { id: "putnam-faq", label: "Quick answers" },
+];
+
 export const Route = createFileRoute("/putnam-county-development-tracker")({
   loader: async () => ({ projects: await fetchProjects(), today: isoDay(new Date()) ?? "" }),
   head: () =>
@@ -439,20 +449,30 @@ export const Route = createFileRoute("/putnam-county-development-tracker")({
 
 function HearingList({ hearings, today }: { hearings: typeof HEARINGS; today: string }) {
   return (
-    <ul className="mt-4 space-y-4 text-base leading-relaxed">
-      {hearings.map((h) => (
-        <li key={`${h.date} ${h.place ?? ""}`} className="border-t border-border pt-4">
-          <p className="font-medium">
-            <time dateTime={h.date}>{formatDateShort(h.date)}</time> · {h.title}
-          </p>
-          {h.date < today && !h.hasOutcome ? (
-            <p className="mt-1 font-medium">
-              This date has passed. The outcome has not been added here yet.
-            </p>
-          ) : null}
-          {h.body}
-        </li>
-      ))}
+    <ul className="hearings">
+      {hearings.map((h) => {
+        const [monthDay, year] = formatDateShort(h.date).split(", ");
+        const [month, day] = monthDay.split(" ");
+        return (
+          <li key={`${h.date} ${h.place ?? ""}`}>
+            <time dateTime={h.date} className="date-block">
+              <span>{month} </span>
+              <strong>{day}</strong>
+              <span className="sr-only">, </span>
+              <span>{year}</span>
+            </time>
+            <div>
+              <p className="hearing-title">{h.title}</p>
+              {h.date < today && !h.hasOutcome ? (
+                <p className="mt-1 font-medium">
+                  This date has passed. The outcome has not been added here yet.
+                </p>
+              ) : null}
+              {h.body}
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -460,15 +480,13 @@ function HearingList({ hearings, today }: { hearings: typeof HEARINGS; today: st
 function PutnamCountyTrackerPage() {
   const { projects, today } = Route.useLoaderData();
   const { upcoming, past } = splitHearings(HEARINGS, today);
-  const pipeline = projects.filter(
-    (p) => isPipelineProject(p) || p.confidence === "watch",
-  );
+  const pipeline = projects.filter((p) => isPipelineProject(p) || p.confidence === "watch");
   const selling = projects.filter(
     (p) => p.status === "selling" && !EXISTING_MARKET_SLUGS.has(p.slug),
   );
   const freshness = summarizeFreshness(buildFreshnessReport(projects));
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+    <main>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -489,187 +507,153 @@ function PutnamCountyTrackerPage() {
           faqJsonLd([...PAGE_FAQS]),
         ]}
       />
-      <Kicker>Putnam County, Florida</Kicker>
-      <h1 className="mt-2 font-display text-4xl font-semibold">
-        Putnam County FL subdivision approvals, rezoning &amp; permits
-      </h1>
-      <p className="mt-3 text-lg leading-relaxed text-muted">
-        Only projects confirmed as Putnam County, <em>Florida</em> housing appear publicly. Bare
-        “Putnam County” headlines from Tennessee or West Virginia are quarantined. Case numbers and
-        district permit IDs beat marketing names.
-      </p>
-      <p className="mt-3 text-sm text-subtle" role="status">
-        {formatFreshnessLine(freshness)}
-      </p>
-      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-        <Link
-          to="/palatka-new-construction"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Selling now
-        </Link>
-        <Link
-          to="/east-palatka-developments"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          East Palatka pipeline
-        </Link>
-        <Link
-          to="/whats-new"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          News &amp; corrections
-        </Link>
-      </p>
-
-      <section className="mt-10" aria-labelledby="hearing-calendar">
-        <h2 id="hearing-calendar" className="font-display text-2xl font-semibold">
-          Hearing calendar (next dates &amp; outcomes)
-        </h2>
-        <p className="mt-2 text-base text-muted">
-          Next dates first, then past outcomes. Agenda postings are not final votes. Rechecked{" "}
-          {CALENDAR_CHECKED}.
+      <PageHead>
+        <Kicker>Putnam County, Florida</Kicker>
+        <h1>Putnam County FL subdivision approvals, rezoning &amp; permits</h1>
+        <p className="lede">
+          Only projects confirmed as Putnam County, <em>Florida</em> housing appear publicly. Bare
+          “Putnam County” headlines from Tennessee or West Virginia are quarantined. Case numbers
+          and district permit IDs beat marketing names.
         </p>
-        <h3 className="mt-6 font-display text-xl font-semibold">Upcoming dates</h3>
-        {upcoming.length ? (
-          <HearingList hearings={upcoming} today={today} />
-        ) : (
+        <p className="mt-3 text-sm text-subtle" role="status">
+          {formatFreshnessLine(freshness)}
+        </p>
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <Link
+            to="/palatka-new-construction"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Selling now
+          </Link>
+          <Link
+            to="/east-palatka-developments"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            East Palatka pipeline
+          </Link>
+          <Link
+            to="/whats-new"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            News &amp; corrections
+          </Link>
+        </p>
+      </PageHead>
+      <PageBody toc={TOC}>
+        <section className="mt-10" aria-labelledby="hearing-calendar">
+          <h2 id="hearing-calendar" className="font-display text-2xl font-semibold">
+            Hearing calendar (next dates &amp; outcomes)
+          </h2>
           <p className="mt-2 text-base text-muted">
-            No upcoming housing dates are listed right now.
+            Next dates first, then past outcomes. Agenda postings are not final votes. Rechecked{" "}
+            {CALENDAR_CHECKED}.
           </p>
-        )}
-        <h3 className="mt-8 font-display text-xl font-semibold">Past outcomes</h3>
-        <HearingList hearings={past} today={today} />
-      </section>
+          <h3 className="mt-6 font-display text-xl font-semibold">Upcoming dates</h3>
+          {upcoming.length ? (
+            <HearingList hearings={upcoming} today={today} />
+          ) : (
+            <p className="mt-2 text-base text-muted">
+              No upcoming housing dates are listed right now.
+            </p>
+          )}
+          <h3 id="past-outcomes" className="mt-10 font-display text-xl font-semibold">
+            Past outcomes
+          </h3>
+          <HearingList hearings={past} today={today} />
+        </section>
 
-      <section className="mt-10" aria-labelledby="pipeline-heading">
-        <h2 id="pipeline-heading" className="font-display text-2xl font-semibold">
-          Pipeline &amp; watch files
-        </h2>
-        <ul className="mt-4 space-y-5">
-          {pipeline.map((p) => (
-            <li key={p.slug} className="border-t border-border pt-5">
-              <div className="flex flex-wrap gap-2">
-                <StatusBadge status={p.status} />
-                <ConfidenceBadge confidence={p.confidence} />
+        <section className="mt-10" aria-labelledby="pipeline-heading">
+          <h2 id="pipeline-heading" className="font-display text-2xl font-semibold">
+            Pipeline &amp; watch files
+          </h2>
+          <ul className="records">
+            {pipeline.map((p) => (
+              <ProjectRecord
+                key={p.slug}
+                project={p}
+                meta={
+                  [p.countyCase, p.sjrwmdFile, p.ordinance].filter(Boolean).join(" · ") || p.area
+                }
+                blurbLength={240}
+                dateLabel="Verified"
+              />
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12" aria-labelledby="selling-heading">
+          <h2 id="selling-heading" className="font-display text-2xl font-semibold">
+            Builder-listed selling communities
+          </h2>
+          <ul className="records">
+            {selling.map((p) => (
+              <ProjectRecord key={p.slug} project={p} blurbLength={240} />
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12 border-t border-border pt-8" aria-labelledby="putnam-faq">
+          <h2 id="putnam-faq" className="font-display text-2xl font-semibold">
+            Quick answers
+          </h2>
+          <dl className="answers mt-4">
+            {PAGE_FAQS.map((f) => (
+              <div key={f.question}>
+                <dt>{f.question}</dt>
+                <dd>{f.answer}</dd>
               </div>
-              <h3 className="mt-2 font-display text-xl font-semibold">
-                <Link
-                  to="/developments/$slug"
-                  params={{ slug: p.slug }}
-                  className="text-primary underline-offset-4 hover:underline"
-                >
-                  {p.name}
-                </Link>
-              </h3>
-              <p className="mt-1 text-sm text-muted">
-                {[p.countyCase, p.sjrwmdFile, p.ordinance].filter(Boolean).join(" · ") || p.area}
-              </p>
-              <p className="mt-2 text-base leading-relaxed text-muted">
-                {shortCardBlurb(p.latestSummary, 240)}
-              </p>
-              {p.latestSummaryAt ? (
-                <p className="mt-1 text-sm text-subtle">
-                  Verified{" "}
-                  <time dateTime={isoDay(p.latestSummaryAt)}>
-                    {formatDateShort(p.latestSummaryAt)}
-                  </time>
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </section>
+            ))}
+          </dl>
+        </section>
 
-      <section className="mt-12" aria-labelledby="selling-heading">
-        <h2 id="selling-heading" className="font-display text-2xl font-semibold">
-          Builder-listed selling communities
-        </h2>
-        <ul className="mt-4 space-y-5">
-          {selling.map((p) => (
-            <li key={p.slug} className="border-t border-border pt-5">
-              <div className="flex flex-wrap gap-2">
-                <StatusBadge status={p.status} />
-                <ConfidenceBadge confidence={p.confidence} />
-              </div>
-              <h3 className="mt-2 font-display text-xl font-semibold">
-                <Link
-                  to="/developments/$slug"
-                  params={{ slug: p.slug }}
-                  className="text-primary underline-offset-4 hover:underline"
-                >
-                  {p.name}
-                </Link>
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-muted">
-                {shortCardBlurb(p.latestSummary, 240)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-12 border-t border-border pt-8" aria-labelledby="putnam-faq">
-        <h2 id="putnam-faq" className="font-display text-2xl font-semibold">
-          Quick answers
-        </h2>
-        <dl className="mt-4 space-y-5">
-          {PAGE_FAQS.map((f) => (
-            <div key={f.question}>
-              <dt className="font-medium">{f.question}</dt>
-              <dd className="mt-1 text-base leading-relaxed text-muted">{f.answer}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <p className="mt-10 text-base text-muted">
-        Primary sources:{" "}
-        <a
-          href="https://www.putnam-fl.gov/departments/development-services/planning-and-zoning/boards-commissions-and-committees/"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Putnam Planning
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        ,{" "}
-        <a
-          href="https://permitting.sjrwmd.com/ep/"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          SJRWMD ePermitting
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        ,{" "}
-        <a
-          href="https://palatkafl.portal.civicclerk.com/"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          City of Palatka agendas
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        ,{" "}
-        <a
-          href="https://palatkafl.portal.civicclerk.com/event/1488/files"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Dec 10 CivicClerk packet (incl. Nov 12 minutes)
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        . Corrections:{" "}
-        <Link to="/about" className="font-medium text-primary underline-offset-4 hover:underline">
-          about page
-        </Link>
-        .
-      </p>
+        <p className="mt-10 text-base text-muted">
+          Primary sources:{" "}
+          <a
+            href="https://www.putnam-fl.gov/departments/development-services/planning-and-zoning/boards-commissions-and-committees/"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Putnam Planning
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          ,{" "}
+          <a
+            href="https://permitting.sjrwmd.com/ep/"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            SJRWMD ePermitting
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          ,{" "}
+          <a
+            href="https://palatkafl.portal.civicclerk.com/"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            City of Palatka agendas
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          ,{" "}
+          <a
+            href="https://palatkafl.portal.civicclerk.com/event/1488/files"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dec 10 CivicClerk packet (incl. Nov 12 minutes)
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          . Corrections:{" "}
+          <Link to="/about" className="font-medium text-primary underline-offset-4 hover:underline">
+            about page
+          </Link>
+          .
+        </p>
+      </PageBody>
     </main>
   );
 }

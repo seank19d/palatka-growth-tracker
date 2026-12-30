@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { Kicker } from "@/components/brand/kicker";
+import { PageBody, PageHead } from "@/components/layout/page";
+import { QuizResult, QuizStep } from "@/components/quiz";
 import { ProductBlock } from "@/components/guide/product-block";
 import { StatusBadge } from "@/components/projects/status-badge";
 import { fetchDecide } from "@/lib/data/api";
@@ -60,7 +62,7 @@ function DecidePage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+    <main>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -70,84 +72,39 @@ function DecidePage() {
           faqJsonLd(DECIDE_FAQS),
         ]}
       />
-      <Kicker>Decision file</Kicker>
-      <h1 className="mt-3 font-display text-4xl font-semibold md:text-5xl">
-        Buy now, or wait on the big PUD?
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-        Six questions. A plain-language read of what’s selling versus what’s still a Putnam file.
-        Then a first-week kit for the house you actually land.
-      </p>
-
-      {!complete ? (
-        <section className="mt-10">
-          <div className="flex items-center justify-between gap-4">
-            <p className="font-mono text-xs tabular-nums text-subtle">
-              {String(step + 1).padStart(2, "0")} / {String(QUESTIONS.length).padStart(2, "0")}
-            </p>
-            {step > 0 ? (
-              <button
-                type="button"
-                className="inline-flex min-h-11 items-center gap-1 text-base text-muted hover:text-fg"
-                onClick={() => setStep((s) => Math.max(0, s - 1))}
-              >
-                <ArrowLeft className="size-4" />
-                Back
-              </button>
-            ) : null}
-          </div>
-          <div className="mt-3 h-1 bg-border">
-            <div
-              className="h-1 bg-primary transition-[width] duration-200 ease-out"
-              style={{ width: `${((step + 1) / QUESTIONS.length) * 100}%` }}
+      <PageHead>
+        <Kicker>Decision file</Kicker>
+        <h1>Buy now, or wait on the big PUD?</h1>
+        <p className="lede">
+          Six questions. A plain-language read of what’s selling versus what’s still a Putnam file.
+          Then a first-week kit for the house you actually land.
+        </p>
+      </PageHead>
+      <PageBody>
+        {!complete ? (
+          <section>
+            <QuizStep
+              step={step}
+              total={QUESTIONS.length}
+              prompt={current.prompt}
+              hint={current.hint}
+              options={current.options}
+              value={answers[current.key]}
+              onPick={(value) => pick(current.key, value as never)}
+              onBack={() => setStep((s) => Math.max(0, s - 1))}
             />
-          </div>
-          <h2 className="mt-8 font-display text-2xl font-semibold md:text-3xl">{current.prompt}</h2>
-          <p className="mt-2 text-base leading-relaxed text-muted">{current.hint}</p>
-          <ul className="mt-6 space-y-3">
-            {current.options.map((opt) => {
-              const selected = answers[current.key] === opt.value;
-              return (
-                <li key={opt.value}>
-                  <button
-                    type="button"
-                    onClick={() => pick(current.key, opt.value)}
-                    className={cn(
-                      "flex w-full min-h-14 items-start gap-3 border px-4 py-3 text-left transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.99]",
-                      selected
-                        ? "border-primary bg-accent"
-                        : "border-border bg-card hover:bg-secondary/60",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "mt-0.5 grid size-5 shrink-0 place-items-center border",
-                        selected ? "border-primary bg-primary text-primary-fg" : "border-border bg-surface",
-                      )}
-                      aria-hidden
-                    >
-                      {selected ? <Check className="size-3" strokeWidth={3} /> : null}
-                    </span>
-                    <span>
-                      <span className="block font-medium">{opt.label}</span>
-                      <span className="mt-1 block text-base leading-relaxed text-muted">{opt.detail}</span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : verdict ? (
-        <Result
-          verdict={verdict}
-          projects={projects}
-          kit={kit}
-          setKit={setKit}
-          kitItems={kitItems}
-          onReset={reset}
-        />
-      ) : null}
+          </section>
+        ) : verdict ? (
+          <Result
+            verdict={verdict}
+            projects={projects}
+            kit={kit}
+            setKit={setKit}
+            kitItems={kitItems}
+            onReset={reset}
+          />
+        ) : null}
+      </PageBody>
     </main>
   );
 }
@@ -172,20 +129,13 @@ function Result({
   }
 
   return (
-    <section className="mt-10 space-y-10">
-      <article className="border border-border bg-card p-5 md:p-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{verdict.kicker}</p>
-        <h2 className="mt-3 font-display text-3xl font-semibold leading-tight">{verdict.headline}</h2>
-        <p className="mt-4 text-lg leading-relaxed">{verdict.body}</p>
-        <ul className="mt-6 space-y-3 border-t border-border pt-5">
-          {verdict.points.map((p) => (
-            <li key={p} className="flex gap-3 text-base leading-relaxed text-muted">
-              <span className="mt-2 size-1.5 shrink-0 bg-primary" aria-hidden />
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
-      </article>
+    <section className="space-y-10">
+      <QuizResult
+        kicker={verdict.kicker}
+        headline={verdict.headline}
+        body={verdict.body}
+        points={verdict.points}
+      />
 
       <div className="grid gap-3">
         <FileLink slot={verdict.primary} project={project(verdict.primary.slug)} featured />
@@ -271,10 +221,7 @@ function FileLink({
     <Link
       to="/developments/$slug"
       params={{ slug: slot.slug }}
-      className={cn(
-        "flex items-center justify-between gap-4 border px-4 py-4 transition-colors duration-150 hover:bg-secondary/50",
-        featured ? "border-primary bg-accent" : "border-border bg-card",
-      )}
+      className={cn("file-link", featured && "file-link-featured")}
     >
       <span>
         <span className="block font-display text-xl font-semibold">{slot.label}</span>
@@ -301,8 +248,10 @@ function ChipRow<T extends string>({
 }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">{label}</p>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <p className="font-medium" aria-hidden="true">
+        {label}
+      </p>
+      <div className="chips mt-2" role="group" aria-label={label}>
         {options.map((o) => {
           const on = o.value === value;
           return (
@@ -310,10 +259,8 @@ function ChipRow<T extends string>({
               key={o.value}
               type="button"
               onClick={() => onChange(o.value)}
-              className={cn(
-                "inline-flex min-h-11 items-center rounded-full border px-4 text-base transition-[background-color,border-color,transform] duration-150 active:scale-[0.97]",
-                on ? "border-primary bg-primary text-primary-fg" : "border-border bg-card hover:bg-secondary",
-              )}
+              className="chip"
+              aria-pressed={on}
             >
               {o.label}
             </button>

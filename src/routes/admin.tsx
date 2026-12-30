@@ -3,7 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import { forceTrackerUpdate, loadAdmin, logAffiliateOrder, refreshAmazonCatalog, saveProjectEdits } from "@/lib/data/admin-api";
+import {
+  forceTrackerUpdate,
+  loadAdmin,
+  logAffiliateOrder,
+  refreshAmazonCatalog,
+  saveProjectEdits,
+} from "@/lib/data/admin-api";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -70,7 +76,7 @@ function AdminPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 md:px-6">
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">Console</p>
+      <p className="text-xs font-medium text-primary">Console</p>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-display text-3xl font-semibold">Operations</h1>
         <Button type="button" onClick={() => void runJob()} disabled={busy}>
@@ -84,17 +90,21 @@ function AdminPage() {
         <div className="mt-8 space-y-10">
           <section className="grid gap-3 sm:grid-cols-3">
             <Card className="p-4">
-              <p className="text-xs uppercase tracking-[0.14em] text-subtle">AI summaries</p>
-              <p className="mt-1 font-medium">{data.aiAvailable ? "Configured" : "Not configured"}</p>
+              <p className="text-xs text-subtle">AI summaries</p>
+              <p className="mt-1 font-medium">
+                {data.aiAvailable ? "Configured" : "Not configured"}
+              </p>
             </Card>
             <Card className="p-4">
-              <p className="text-xs uppercase tracking-[0.14em] text-subtle">Amazon tag</p>
+              <p className="text-xs text-subtle">Amazon tag</p>
               <p className="mt-1 font-medium">{data.amazonTag || "Missing"}</p>
             </Card>
             <Card className="p-4">
-              <p className="text-xs uppercase tracking-[0.14em] text-subtle">Last job</p>
+              <p className="text-xs text-subtle">Last job</p>
               <p className="mt-1 font-medium">
-                {data.jobs[0] ? `${data.jobs[0].status} · ${formatDateShort(data.jobs[0].startedAt)}` : "—"}
+                {data.jobs[0]
+                  ? `${data.jobs[0].status} · ${formatDateShort(data.jobs[0].startedAt)}`
+                  : "—"}
               </p>
             </Card>
           </section>
@@ -113,7 +123,7 @@ function AdminPage() {
             <h2 className="font-display text-2xl font-semibold">Sources</h2>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[40rem] text-left text-sm">
-                <thead className="text-xs uppercase tracking-[0.12em] text-subtle">
+                <thead className="text-xs text-subtle">
                   <tr>
                     <th className="py-2 pr-4">Name</th>
                     <th className="py-2 pr-4">Last success</th>
@@ -140,7 +150,7 @@ function AdminPage() {
             <h2 className="font-display text-2xl font-semibold">Job runs</h2>
             <ul className="mt-4 space-y-3 text-sm">
               {data.jobs.map((j) => (
-                <li key={j.id} className="rounded-lg border border-border bg-card p-3">
+                <li key={j.id} className="rounded-lg border border-border bg-card p-3 rounded-lg">
                   <p className="font-medium">
                     {j.jobName} · {j.status} · {formatDateShort(j.startedAt)}
                   </p>
@@ -161,7 +171,9 @@ function AdminPage() {
                   <li key={i.id} className="border-b border-border pb-3">
                     <p className="font-medium">{i.title}</p>
                     <p className="text-xs text-subtle">
-                      {i.sourceName} · {i.matchedProjectName ?? (i.isNewProjectCandidate ? "candidate" : "unmatched")}
+                      {i.sourceName} ·{" "}
+                      {i.matchedProjectName ??
+                        (i.isNewProjectCandidate ? "candidate" : "unmatched")}
                     </p>
                   </li>
                 ))
@@ -179,13 +191,7 @@ function dollars(cents: number | null | undefined) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
 }
 
-function AmazonDesk({
-  data,
-  onSaved,
-}: {
-  data: AdminData;
-  onSaved: () => void;
-}) {
+function AmazonDesk({ data, onSaved }: { data: AdminData; onSaved: () => void }) {
   const aff = data.affiliate;
   const [busy, setBusy] = useState(false);
   const [orderedOn, setOrderedOn] = useState(() => new Date().toISOString().slice(0, 10));
@@ -236,7 +242,13 @@ function AmazonDesk({
     <section>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-display text-2xl font-semibold">Amazon Associates</h2>
-        <Button type="button" variant="outline" size="sm" onClick={() => void refreshCatalog()} disabled={busy}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => void refreshCatalog()}
+          disabled={busy}
+        >
           {data.amazonApi ? "Refresh from Amazon" : "API not connected"}
         </Button>
       </div>
@@ -248,22 +260,27 @@ function AmazonDesk({
       </p>
       {aff.keepSummary ? (
         <p className="mt-2 text-sm text-muted">
-          Last keep{aff.lastKeepAt ? ` · ${formatDateShort(aff.lastKeepAt)}` : ""}: {aff.keepSummary}
+          Last keep{aff.lastKeepAt ? ` · ${formatDateShort(aff.lastKeepAt)}` : ""}:{" "}
+          {aff.keepSummary}
         </p>
       ) : (
-        <p className="mt-2 text-sm text-muted">No keep has run yet. Use Keep catalog now, or wait for the 12:00 UTC job.</p>
+        <p className="mt-2 text-sm text-muted">
+          No keep has run yet. Use Keep catalog now, or wait for the 12:00 UTC job.
+        </p>
       )}
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <Card className="p-4">
-          <p className="text-xs uppercase tracking-[0.14em] text-subtle">Clicks · 30 days</p>
+          <p className="text-xs text-subtle">Clicks · 30 days</p>
           <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{aff.clicks30}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs uppercase tracking-[0.14em] text-subtle">Orders logged</p>
-          <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{aff.orders.length}</p>
+          <p className="text-xs text-subtle">Orders logged</p>
+          <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
+            {aff.orders.length}
+          </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs uppercase tracking-[0.14em] text-subtle">Commission logged</p>
+          <p className="text-xs text-subtle">Commission logged</p>
           <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
             {dollars(aff.commissionCents)}
           </p>
@@ -271,7 +288,7 @@ function AmazonDesk({
       </div>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[36rem] text-left text-sm">
-          <thead className="text-xs uppercase tracking-[0.12em] text-subtle">
+          <thead className="text-xs text-subtle">
             <tr>
               <th className="py-2 pr-4">Product</th>
               <th className="py-2 pr-4">Status</th>
@@ -285,13 +302,17 @@ function AmazonDesk({
               <tr key={p.id} className="border-t border-border">
                 <td className="py-2 pr-4 font-medium">
                   {p.title}
-                  <span className="mt-0.5 block font-mono text-xs font-normal text-subtle">{p.asin ?? "—"}</span>
+                  <span className="mt-0.5 block text-xs font-normal text-subtle">
+                    {p.asin ?? "—"}
+                  </span>
                 </td>
                 <td className="py-2 pr-4">
                   <span className={p.status === "ok" ? "text-primary" : "text-destructive"}>
                     {p.status === "ok" ? "In order" : "Watch"}
                   </span>
-                  {p.checkNote ? <span className="mt-0.5 block text-xs text-muted">{p.checkNote}</span> : null}
+                  {p.checkNote ? (
+                    <span className="mt-0.5 block text-xs text-muted">{p.checkNote}</span>
+                  ) : null}
                 </td>
                 <td className="py-2 pr-4 text-xs text-muted">{p.searchQuery}</td>
                 <td className="py-2 pr-4 tabular-nums">{p.clicks30}</td>
@@ -304,13 +325,18 @@ function AmazonDesk({
       <Card className="mt-6 p-4 md:p-5">
         <h3 className="font-display text-xl font-semibold">Log an Associates order</h3>
         <p className="mt-1 text-sm text-muted">
-          Copy the date and commission from Amazon’s earnings report. This does not talk to Amazon
-          — it keeps a local ledger until API access unlocks.
+          Copy the date and commission from Amazon’s earnings report. This does not talk to Amazon —
+          it keeps a local ledger until API access unlocks.
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="aff-date">Order date</Label>
-            <Input id="aff-date" type="date" value={orderedOn} onChange={(e) => setOrderedOn(e.target.value)} />
+            <Input
+              id="aff-date"
+              type="date"
+              value={orderedOn}
+              onChange={(e) => setOrderedOn(e.target.value)}
+            />
           </div>
           <div className="space-y-2">
             <Label>Product (if known)</Label>
@@ -330,7 +356,12 @@ function AmazonDesk({
           </div>
           <div className="space-y-2">
             <Label htmlFor="aff-items">Items</Label>
-            <Input id="aff-items" inputMode="numeric" value={items} onChange={(e) => setItems(e.target.value)} />
+            <Input
+              id="aff-items"
+              inputMode="numeric"
+              value={items}
+              onChange={(e) => setItems(e.target.value)}
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="aff-comm">Commission (USD)</Label>
@@ -352,7 +383,13 @@ function AmazonDesk({
             onChange={(e) => setNote(e.target.value)}
           />
         </div>
-        <Button type="button" className="mt-4" size="sm" onClick={() => void saveOrder()} disabled={busy}>
+        <Button
+          type="button"
+          className="mt-4"
+          size="sm"
+          onClick={() => void saveOrder()}
+          disabled={busy}
+        >
           {busy ? "Saving…" : "Save order"}
         </Button>
       </Card>
@@ -362,7 +399,8 @@ function AmazonDesk({
             <li key={o.id} className="border-b border-border pb-2">
               <span className="font-medium tabular-nums">{o.orderedOn}</span>
               {" · "}
-              {o.title ?? "Unassigned"} · {o.items} item{o.items === 1 ? "" : "s"} · {dollars(o.commissionCents)}
+              {o.title ?? "Unassigned"} · {o.items} item{o.items === 1 ? "" : "s"} ·{" "}
+              {dollars(o.commissionCents)}
               {o.note ? <span className="block text-muted">{o.note}</span> : null}
             </li>
           ))}
@@ -405,7 +443,7 @@ function ProjectEditor({ project, onSaved }: { project: Project; onSaved: () => 
     <Card className="p-4 md:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-xl font-semibold">{project.name}</h3>
-        <p className="text-xs uppercase tracking-[0.12em] text-subtle">{project.confidence}</p>
+        <p className="text-xs text-subtle">{project.confidence}</p>
       </div>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         <div className="space-y-2">

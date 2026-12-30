@@ -1,23 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Kicker } from "@/components/brand/kicker";
+import { PageBody, PageHead } from "@/components/layout/page";
 import { JsonLd } from "@/components/json-ld";
 import { DigestSignupForm } from "@/components/leads/digest-signup-form";
-import { formatDateShort, splitSourceLabel } from "@/lib/format";
+import { formatDateShort, isoDay, splitSourceLabel } from "@/lib/format";
 import { fetchUpdates } from "@/lib/data/api";
 import { PAGE_SEO } from "@/lib/data/page-seo";
 import { absoluteUrl, breadcrumbJsonLd, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/whats-new")({
   loader: () => fetchUpdates(),
-  head: () =>
-    seo({ ...PAGE_SEO.whatsNew, path: "/whats-new", siteName: false }),
+  head: () => seo({ ...PAGE_SEO.whatsNew, path: "/whats-new", siteName: false }),
   component: WhatsNew,
 });
 
 function WhatsNew() {
   const updates = Route.useLoaderData();
+  const days = groupByDay(updates);
+  const toc = days
+    .slice(0, 20)
+    .map(({ day, items }) => ({ id: `date-${day}`, label: formatDateShort(items[0].createdAt) }));
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+    <main>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -37,58 +41,70 @@ function WhatsNew() {
           },
         ]}
       />
-      <Kicker>Updates</Kicker>
-      <h1 className="mt-3 font-display text-4xl font-semibold">
-        Palatka and Putnam County development news
-      </h1>
-      <p className="mt-3 text-lg text-muted">
-        Short, dated notes when a project moves, a permit is issued, a price changes or a hearing is
-        set. Looking for a home now? See{" "}
-        <Link
-          to="/palatka-new-construction"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          new homes for sale in Palatka
-        </Link>
-        .
-      </p>
-      <div className="mt-8">
-        <DigestSignupForm source="whats-new" />
-      </div>
-      <ol className="mt-10">
-        {updates.map((u) => (
-          <li
-            key={u.id}
-            id={`update-${u.id}`}
-            className="scroll-mt-24 grid gap-2 border-t border-border py-8 first:border-t-0 sm:grid-cols-[8.5rem_1fr] sm:gap-8"
-          >
-            <p className="font-mono text-xs tabular-nums text-subtle">
-              {formatDateShort(u.createdAt)}
-              {u.projectName ? (
-                <span className="mt-1 block normal-case tracking-normal">{u.projectName}</span>
-              ) : null}
+      <PageHead>
+        <div className="file-head">
+          <div>
+            <Kicker>Updates</Kicker>
+            <h1>Palatka and Putnam County development news</h1>
+            <p className="lede">
+              Short, dated notes when a project moves, a permit is issued, a price changes or a
+              hearing is set. Looking for a home now? See{" "}
+              <Link
+                to="/palatka-new-construction"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                new homes for sale in Palatka
+              </Link>
+              .
             </p>
-            <div>
-              <h2 className="font-display text-2xl font-semibold">{u.title}</h2>
-              <p className="mt-2 text-lg leading-relaxed text-fg">{u.body}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                {u.sourceLabel ? <SourceCite label={u.sourceLabel} /> : null}
-                {u.projectSlug ? (
-                  <Link
-                    to="/developments/$slug"
-                    params={{ slug: u.projectSlug }}
-                    className="text-primary underline-offset-4 hover:underline"
-                  >
-                    Open project record
-                  </Link>
-                ) : null}
-              </div>
-            </div>
-          </li>
+          </div>
+          <DigestSignupForm source="whats-new" compact />
+        </div>
+      </PageHead>
+      <PageBody toc={toc}>
+        {days.map(({ day, items }) => (
+          <section key={day} className="feed-day" aria-labelledby={`date-${day}`}>
+            <h2 id={`date-${day}`}>
+              <time dateTime={day}>{formatDateShort(items[0].createdAt)}</time>
+            </h2>
+            {items.map((u) => (
+              <article key={u.id} id={`update-${u.id}`} className="feed-item">
+                {u.projectName ? <p className="feed-tag">{u.projectName}</p> : null}
+                <h3>{u.title}</h3>
+                <p className="text-lg leading-relaxed">{u.body}</p>
+                <div className="feed-foot">
+                  {u.sourceLabel ? <SourceCite label={u.sourceLabel} /> : null}
+                  {u.projectSlug ? (
+                    <Link
+                      to="/developments/$slug"
+                      params={{ slug: u.projectSlug }}
+                      className="font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      Open project record
+                    </Link>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </section>
         ))}
-      </ol>
+      </PageBody>
     </main>
   );
+}
+
+type Update = Awaited<ReturnType<typeof fetchUpdates>>[number];
+type Day = { day: string; items: Update[] };
+
+function groupByDay(updates: Update[]): Day[] {
+  const days: Day[] = [];
+  for (const u of updates) {
+    const day = isoDay(u.createdAt) ?? "";
+    const last = days.at(-1);
+    if (last?.day === day) last.items.push(u);
+    else days.push({ day, items: [u] });
+  }
+  return days;
 }
 
 function SourceCite({ label }: { label: string }) {
