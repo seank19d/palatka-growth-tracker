@@ -24,9 +24,9 @@ export const Route = createFileRoute("/address")({
   loader: ({ deps }) => decodeAddress({ data: deps.q }),
   head: () =>
     seo({
-      title: "Decode a Palatka or East Palatka address",
+      title: "Check a Palatka or East Palatka address",
       description:
-        "Paste a Putnam County street. City vs unincorporated, water, electric, flood map, school locator, and nearby new construction — Collection vs Alford.",
+        "Enter a Putnam County, FL address to see if it is inside city limits, who to call about water and power, its flood zone, school zones and new homes nearby.",
       path: "/address",
     }),
   component: AddressPage,
@@ -59,11 +59,11 @@ function AddressPage() {
       />
       <Kicker>Street file</Kicker>
       <h1 className="mt-3 font-display text-4xl font-semibold md:text-5xl">
-        Decode a Palatka address
+        Check a Palatka address
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-        City vs East Palatka, water, electric, flood map, and what’s actually selling nearby. Census
-        geocode, not a listing photo.
+        See whether it is inside city limits, who to call about water and power, its flood zone, and
+        new homes nearby.
       </p>
 
       <form
@@ -84,7 +84,7 @@ function AddressPage() {
         />
         <Button type="submit" className="h-12 shrink-0">
           <Search className="size-4" />
-          Decode
+          Check address
         </Button>
       </form>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -111,8 +111,7 @@ function AddressPage() {
 
       {!result && (
         <p className="mt-10 text-base leading-relaxed text-muted">
-          Try The Collection’s street if you want an in-town example, or Alford Road for the East
-          Palatka PUD side of the river.
+          Works for any address in Putnam County, Florida, including Crescent City and Interlachen.
         </p>
       )}
     </main>
@@ -121,7 +120,9 @@ function AddressPage() {
 
 function kitFor(result: DecodeResult, products: AffiliateProduct[]): AffiliateProduct[] {
   const want =
-    result.jurisdiction === "palatka-city"
+    result.jurisdiction === "palatka-city" ||
+    result.jurisdiction === "town" ||
+    result.jurisdiction === "unclear"
       ? new Set([
           "Mattress protector (waterproof)",
           "Dehumidifier",
@@ -148,17 +149,20 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
           {result.jurisdictionLabel}
         </p>
         <h2 className="mt-2 font-display text-2xl font-semibold leading-tight">{result.matched}</h2>
-        <p className="mt-2 font-mono text-sm tabular-nums text-subtle">
-          {result.lat.toFixed(5)}°N {Math.abs(result.lng).toFixed(5)}°W
-        </p>
+        {result.caution ? null : (
+          <p className="mt-2 font-mono text-sm tabular-nums text-subtle">
+            {result.lat.toFixed(5)}°N {Math.abs(result.lng).toFixed(5)}°W
+          </p>
+        )}
         <p className="mt-4 text-base leading-relaxed text-muted">
-          {result.place ? `${result.place}. ` : null}
-          {result.subdivision ? `${result.subdivision}. ` : null}
-          {result.county ? `${result.county}.` : null} Listing language is not a city limit.
+          {result.caution ??
+            "A mailing address can say Palatka even when the home is outside the city limits."}
         </p>
       </article>
 
-      <MapEmbed lat={result.lat} lng={result.lng} label={result.matched} />
+      {result.caution ? null : (
+        <MapEmbed lat={result.lat} lng={result.lng} label={result.matched} />
+      )}
 
       <ul className="grid gap-3">
         {facts.map((f, i) => (
@@ -184,7 +188,7 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
 
       {result.nearby.length ? (
         <div>
-          <h2 className="font-display text-2xl font-semibold">New construction nearby</h2>
+          <h2 className="font-display text-2xl font-semibold">New homes and plans nearby</h2>
           <ul className="mt-4 grid gap-3">
             {result.nearby.map((n) => (
               <li key={n.slug}>
@@ -199,7 +203,7 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
                   <span>
                     <span className="block font-display text-xl font-semibold">{n.name}</span>
                     <span className="mt-1 block text-base text-muted">
-                      {n.miles < 0.5 ? "On this street" : `${n.miles.toFixed(1)} mi`} · {n.locationLabel}
+                      {n.miles < 0.5 ? "Less than half a mile" : `${n.miles.toFixed(1)} mi`} · {n.locationLabel}
                     </span>
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
@@ -219,14 +223,16 @@ function Decoded({ result, kit }: { result: DecodeResult; kit: AffiliateProduct[
           heading={
             result.jurisdiction === "palatka-city"
               ? "If you’re moving into town"
-              : "If you’re moving onto a well lot"
+              : result.jurisdiction === "town" || result.jurisdiction === "unclear"
+                ? "For your first week in the house"
+                : "If you’re moving onto a well lot"
           }
         />
       ) : null}
 
       <p className="text-sm leading-relaxed text-subtle">
-        Sources: {result.sources.join("; ") || "Census geocoder"}. Not a flood determination, not a
-        school assignment, not a brokerage. Putnam PDFs win.
+        Sources: {result.sources.join("; ") || "Census geocoder"}. This is a starting point, not an
+        official flood or school-zone decision.
       </p>
 
       <div className="flex flex-wrap gap-3">
