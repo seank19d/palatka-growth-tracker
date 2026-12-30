@@ -33,6 +33,26 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     description:
       "Clay Electric’s Palatka office is at 300 N. State Road 19. Get its hours, phone and outage line, FPL’s numbers, and how to tell which serves your street.",
   },
+  schools: {
+    title: "Palatka, FL schools: grades, hours and 2027 changes",
+    description:
+      "Which grades each Palatka school serves, 2026–27 hours, how to check the zone for an address, and what changes when Palatka Primary opens in August 2027.",
+  },
+  "cost-of-living": {
+    title: "Cost of living in Palatka, FL: home prices and bills",
+    description:
+      "Putnam County’s median home sold for $239,000 in November 2026. See property tax changes, power, water and insurance costs, and real drive times to work.",
+  },
+  "local-tips": {
+    title: "Living in Palatka, FL: local tips for new residents",
+    description:
+      "What to know before you move to Palatka, FL: how the towns differ, the SR 207 drive to St. Augustine, river weather, mosquitoes and how to use this site.",
+  },
+  outdoors: {
+    title: "Things to do outdoors in Palatka, FL: river and parks",
+    description:
+      "Walk Ravine Gardens State Park, launch a kayak at Palatka’s riverfront park, and find paddle routes and quieter river towns across Putnam County, Florida.",
+  },
   "homestead-exemption": {
     title: "Putnam County, FL homestead exemption: 2027 changes",
     description:

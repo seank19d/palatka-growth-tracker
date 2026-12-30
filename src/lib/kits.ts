@@ -826,9 +826,9 @@ export const MOVE: KitDef = {
     }
     if (a.land === "collection") {
       return {
-        kicker: "In-town new construction",
+        kicker: "New construction in Palatka",
         headline: "Get the truck right, then walk the house with a real kit in your hand.",
-        body: "In-town new construction here usually means The Collection (Cecille Ave / Carr Street footprint) or Nobles Crossing (Newcastle Road) — both Century Complete. Collection is listed as selling; Nobles recently showed a sold-out / new-releases banner, so confirm inventory live. Heat still eats cheap boxes on the way in. Protectors on the beds the first night. The builder walkthrough is its own list — tester, caulk, a stool — and it’s worth doing before the sofa comes off the truck.",
+        body: "New construction here usually means The Collection, inside the city, or Nobles Crossing, outside the city limits on Newcastle Road. Century Complete builds both. Collection is listed as selling; Nobles recently showed a sold-out / new-releases banner, so confirm inventory live. Heat still eats cheap boxes on the way in. Protectors on the beds the first night. The builder walkthrough is its own list — tester, caulk, a stool — and it’s worth doing before the sofa comes off the truck.",
         points: [
           "Take photos on walkthrough day, one room at a time.",
           "West glass in these houses works the A/C. That’s the summer list.",

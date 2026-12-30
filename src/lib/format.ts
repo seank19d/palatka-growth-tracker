@@ -60,8 +60,8 @@ export function shortCardBlurb(text: string | null | undefined, max = 220): stri
     .replace(/\s+/g, " ")
     .trim();
   if (!t) return "";
-  // Split on .!? + space only when the period is not an initial like "D." / "R." / "T.".
-  const parts = t.split(/(?<=[.!?])(?<![A-Z]\.)\s+/).filter(Boolean);
+  // Split on .!? + space, but not after an initial ("D.R.") or a short form ("St. Johns").
+  const parts = t.split(/(?<=[.!?])(?<!(?:[A-Z]|\b(?:St|Dr|Mr|Mrs|Ms|No|Ave|Rd|Blvd))\.)\s+/).filter(Boolean);
   let out = parts.slice(0, 2).join(" ");
   if (!out) out = t;
   if (out.length <= max) return out;

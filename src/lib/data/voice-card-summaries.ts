@@ -32,9 +32,9 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "alford-farms",
     latestSummary:
-      "Alford Farms is not selling. SJRWMD issued ERP IND-107-224892-1 on November 25, 2025 (that closed the February 2025 RAI). On September 15, 2026 the District approved transfer permit 224892-3 to CRE_JDG Alford Farms Owners, LLC. On September 23, 2026 it issued amenity-center permit 224892-2 (2.25 acres; Dog Branch). No plat is recorded and no model home is open — rechecked Dec 15, 2026; no newer District decision found. County PUD24-000004 / Ordinance 2024-017 (Aug 13, 2024) entitled roughly 165 acres on SR 207 / Alford Road (up to 700 homes at rezoning; later 559-lot engineering Sept 2025; ~60,000 sq ft commercial). ERP stormwater scope is 167.51 acres. D.R. Horton, Inc. is named as an agent in county filings. Flood-map note: FIRM 12107C0212C.",
+      "Alford Farms is not selling homes. Putnam County approved the zoning in August 2024 (Ordinance 2024-017, case PUD24-000004) for about 165 acres on SR 207 at Alford Road, with up to 700 homes. Plans from September 2025 show 559 lots. The St. Johns River Water Management District approved the main stormwater permit on November 25, 2025. In September 2026 it moved that permit to CRE_JDG Alford Farms Owners, LLC and approved a separate permit for the amenity center. No lot map (plat) was recorded and no model home was open when we checked on December 15, 2026. County filings name D.R. Horton, Inc. as an agent. The county has also posted notice of a flood map change for the area (map panel 12107C0212C).",
     unitsNote:
-      "Rezoning materials described up to 700 single-family homes. September 2025 engineering documents describe a 559-lot layout. The lower number is typical as plans move from entitlement to construction documents — it is not a cancellation. District ERP acreage is 167.51.",
+      "The 2024 zoning allows up to 700 single-family homes. September 2025 engineering plans show 559 lots. Fewer lots is common once wetlands, ponds and roads are drawn in, and it does not mean the project was canceled.",
     status: "permitting",
     sjrwmdFile: "IND-107-224892-1 / 224892-3",
     confidence: "confirmed",
@@ -100,9 +100,9 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "b-and-r-east-palatka-pud",
     latestSummary:
-      "PUD26-000006 (BNR Palatka LLC; agent Crain T. Rogers / D.R. Horton, Inc.) — about 55.5 acres at Putnam County Blvd / East River Road / W. Louis Broer Rd — went to Putnam BOCC on Dec 8, 2026 as Meeting 1 of 2 under draft Ordinance 2026-022. Commissioners continued the hearing to Jan 22, 2027. The county calendar lists no Jan 22 meeting, only regular meetings on Jan 12 and Jan 26, so confirm the date with the county. Horton asked for up to 165 homes and 4,500 sq ft lots; Planning Commission (Nov 4, 2026) recommended a 160-unit / 5,000 sq ft / 50-foot-lot cap with Phase 1 turn lanes. No ordinance adopted, no recorded plat, not selling. SJRWMD issued permit 232741-1 (East River Estates) to BNR Palatka on Jan 15, 2026 for an earlier plan of 160 residential rental lots on 40.5 acres; the District file shows no later permit for the current single-family request. Separate from Alford Farms and from Fullwood Wright PUD26-000003.",
+      "This is a request to rezone about 55.5 acres at Putnam County Boulevard and East River Road for new homes. The owner is BNR Palatka LLC, and D.R. Horton is its agent (case PUD26-000006). No homes are for sale, and the county has not approved it. In November the Planning Commission recommended a limit of 160 homes. On December 8, 2026 Horton asked county commissioners for up to 165, and they continued the hearing to January 22, 2027. The county calendar lists no January 22 meeting, only regular meetings on January 12 and 26, so confirm the date with the county. A stormwater permit from January 2026 (232741-1) covers an earlier plan for 160 rental lots, not this request.",
     unitsNote:
-      "Planning Commission recommended a 160-unit maximum (Nov 4, 2026) — that is the figure shown in the lot fields. At the Dec 8 BOCC hearing Horton asked for up to 165 homes / 4,500 sq ft lots; earlier staff materials also discuss an applicant desire for up to 189. Do not treat 165 or 189 as adopted entitlements.",
+      "160 is the limit the Planning Commission recommended on November 4, 2026. Horton asked for up to 165 on December 8, and earlier staff papers mention up to 189. None of these numbers is approved.",
     status: "rezoning",
     countyCase: "PUD26-000006",
     sjrwmdFile: "232741-1",
@@ -117,7 +117,7 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "fulwood-wright-east-river",
     latestSummary:
-      "PUD26-000003 (Fullwood Wright Properties, LLC; agent Douglas Law Firm) — about 175 acres along East River Road / Fulwood Road in East Palatka (old River Bend Estates area) — went to Putnam Planning Commission on Dec 9, 2026. The commission unanimously recommended denial. Staff draft maxima around 512–540 units were filing figures only. Related CPA26-000006 / CPA26-000007 were deferred to Jan 13. BOCC makes the final call. Not selling. Separate from PUD26-000006 (BNR / Horton).",
+      "This is a request to rezone about 175 acres along East River Road and Fulwood Road for new homes. The owner is Fullwood Wright Properties, LLC (case PUD26-000003). No homes are for sale. On December 9, 2026 the Planning Commission voted unanimously to recommend denial. County commissioners make the final decision. Two related land-use requests, CPA26-000006 and CPA26-000007, were moved to the January 13 planning meeting.",
     unitsNote:
       "Dec 9, 2026 Planning Commission recommended denial. Staff materials had discussed up to 540 units over ~175 acres (phasing nearer 512). Lot fields stay blank until a final BOCC ordinance confirms a number — draft maxima are not entitlements.",
     status: "rezoning",

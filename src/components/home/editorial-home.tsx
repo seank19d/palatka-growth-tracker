@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import * as Tabs from "@radix-ui/react-tabs";
 import { FileText, MapPin, Search, ShieldCheck } from "lucide-react";
@@ -19,6 +19,7 @@ import {
   STATUS_META,
   STATUS_ORDER,
 } from "@/lib/constants";
+import { MARKET_SOURCES } from "@/lib/data/local-services";
 import { formatDateShort, formatMoney, formatNumber, shortCardBlurb, isoDay } from "@/lib/format";
 import type { fetchHome } from "@/lib/data/api";
 import type { Project, ProjectUpdate } from "@/lib/types";
@@ -34,7 +35,8 @@ const FILTERS: { key: Filter; label: string }[] = [
 function matchesFilter(p: Project, filter: Filter) {
   if (filter === "selling") return p.status === "selling" && !EXISTING_MARKET_SLUGS.has(p.slug);
   if (filter === "pipeline") return isPipelineProject(p);
-  if (filter === "context") return EXISTING_MARKET_SLUGS.has(p.slug) || p.status === "built_out";
+  if (filter === "context")
+    return !isPipelineProject(p) && (EXISTING_MARKET_SLUGS.has(p.slug) || p.status === "built_out");
   return true;
 }
 function confidenceLabel(project: Project) {
@@ -771,18 +773,30 @@ export function EditorialHome({ data }: { data: HomeData }) {
             </div>
             <div className="phr-market-grid">
               <div>
-                <span>Published market-report range</span>
+                <span>Median sale price, Putnam County</span>
                 <strong>
                   {formatMoney(market.medianSaleLow)}–{formatMoney(market.medianSaleHigh)}
                 </strong>
               </div>
               <div>
-                <span>Reported days on market</span>
+                <span>Median days on market</span>
                 <strong>{formatNumber(market.daysOnMarket)}</strong>
               </div>
             </div>
             <p className="phr-market-note">{market.medianNote}</p>
-            <p className="phr-data-note">{market.sourceNote}</p>
+            <p className="phr-data-note">
+              {market.sourceNote} Sources:{" "}
+              {MARKET_SOURCES.map((s, i) => (
+                <Fragment key={s.url}>
+                  {i > 0 && "; "}
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </Fragment>
+              ))}
+              .
+            </p>
           </div>
         </section>
       )}

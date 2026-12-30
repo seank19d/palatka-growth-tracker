@@ -104,6 +104,8 @@ export function statusHint(p: { slug: string; status: ProjectStatus }): string {
   if (p.slug === "silver-bay") return "Homes are for sale. Buyers rent the lot.";
   if (p.slug === "st-johns-cottages")
     return "Leasing now. The City’s October 2026 list still shows it under construction.";
+  if (p.slug === "alford-farms" && p.status === "permitting")
+    return "Zoning and a stormwater permit are in place. No plat is recorded and no homes are for sale.";
   if (p.slug === "stella-oaks")
     return "The lot layout is nearly finished. Utility lines are not funded, and a stormwater permit is still needed.";
   return STATUS_META[p.status].hint;

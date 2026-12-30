@@ -628,6 +628,33 @@ export const SEED_UPDATES: {
       "Crescent City planning minutes, Nov 19, 2026, in the Dec 17 packet — https://crescentcity-fl.com/wp-content/uploads/2026/12/Packet-PZ-December-17-2026.pdf",
     createdAt: "2026-12-30T13:41:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "Putnam County’s median home price was $239,000 in November",
+    body: "That is the Northeast Florida Association of Realtors figure for single-family homes. It was 13.5% lower than in October, but only 33 homes sold, so one month can swing a lot. Homes took a median of 92 days to sell, and 253 were on the market. Redfin, which counts all home types over three months, put the median at $249,165.",
+    kind: "whats_new",
+    sourceLabel:
+      "Northeast Florida Association of Realtors, Dec 14, 2026 — https://nefar.realtor/news/2026/12/14/media-releases/northeast-florida-housing-market-shows-shifting-trends-heading-into-year-end/",
+    createdAt: "2026-12-30T16:00:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Buying with young kids? Two Palatka schools close in 2027",
+    body: "Palatka Primary School is due to open in August 2027. Kindergarten to 2nd grade students at James A. Long and William D. Moseley will move there, and those two schools will close. If you are choosing a home by school, ask the district about 2027–28 as well as this year. Our schools guide now lists grades and hours for Palatka’s schools.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County School District — https://www.putnamschools.org/article/2717991",
+    createdAt: "2026-12-30T16:01:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Corrections: trash pickup, drive times and the address checker",
+    body: "Our guides named the wrong trash company. Waste Pro collects for the county, and the City collects inside Palatka. We also said Jacksonville was 45 to 60 minutes away. Downtown is about 60 miles, so plan on 75 minutes or more. The address checker described Crescent City and Interlachen addresses as outside any town, and it could place a downtown Palatka address miles away. If you used it before, check your address again.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County sanitation services — https://www.putnam-fl.gov/departments/sanitation-services/",
+    createdAt: "2026-12-30T16:02:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
@@ -663,12 +690,12 @@ export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [
 ];
 
 export const SEED_MARKET = {
-  capturedOn: "2026-06-30",
-  medianSaleLow: 220000,
-  medianSaleHigh: 310000,
+  capturedOn: "2026-11-30",
+  medianSaleLow: 239000,
+  medianSaleHigh: 249165,
   medianNote:
-    "Public dashboards for mid-2026 do not agree on a single Putnam median. Typical-value products print near $220,000. Some Palatka listing medians sit closer to $300,000. Redfin’s short-window county median around June 2026 came in near $309,000. Waterfront and newer homes pull the number up; inland stock pulls it down. Read it as a range, not an asking price.",
-  daysOnMarket: 60,
+    "The lower figure is the median for the 33 single-family homes that sold in November, from the Northeast Florida Association of Realtors. The higher one is Redfin’s median for all home types over the three months ending in November. Half of homes sold for more and half for less.",
+  daysOnMarket: 92,
   sourceNote:
-    "Compiled from public market dashboards (Zillow, Redfin, Realtor.com, and local MLS recaps) as of June–July 2026. Not an appraisal.",
+    "Days on market is the Realtors’ November median for single-family homes. Checked December 30, 2026.",
 };

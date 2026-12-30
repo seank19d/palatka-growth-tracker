@@ -129,8 +129,8 @@ export function CountyMap({ projects }: { projects: Project[] }) {
               Palatka & East Palatka locator
             </p>
             <p className="mt-0.5 max-w-xl text-base text-muted">
-              Numbered sites on a light basemap, zoomed to the Palatka bend. Sites west of
-              this frame are listed, not pinned.
+              Numbered sites around Palatka and East Palatka. Sites too far out to show here
+              are in the list, with the direction.
             </p>
           </div>
         </div>
