@@ -102,7 +102,7 @@ export async function subscribeDigest(input: {
     ].join("\n"),
     html: `<p>Confirm your weekly <strong>Palatka Homes Report</strong> digest.</p>
 <p><a href="${confirmUrl}">Confirm my email</a></p>
-<p style="color:#56685d;font-size:13px">If you did not request this, ignore this email.</p>`,
+<p style="color:#435a63;font-size:13px">If you did not request this, ignore this email.</p>`,
     tags: [{ name: "kind", value: "digest-confirm" }],
     // Confirm mail may use onboarding@ until the custom domain verifies.
     allowOnboardingFallback: true,
