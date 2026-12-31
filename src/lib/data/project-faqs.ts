@@ -323,7 +323,7 @@ export const PROJECT_FAQS: Record<string, Array<{ question: string; answer: stri
     {
       question: "Are homes planned on Gilbert Road?",
       answer:
-        "No housing request turned up in the county files. The pending county request, CPA26-000004 and REZ26-000013, covers 220.97 acres for expanding the county wastewater plant.",
+        "No housing request turned up in the county files. The pending county request, CPA26-000004 and REZ26-000013, covers 220.97 acres for expanding the county wastewater plant. The public hearing on the rezoning is January 12, 2027 at 9 a.m., at 2509 Crill Avenue, Suite 100, in Palatka.",
     },
   ],
 

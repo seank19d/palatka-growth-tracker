@@ -60,7 +60,7 @@ test("water-pause copy is shared, conditional, and names the already-connected e
     assert.match(copy, /January 14, 2027/);
     assert.match(copy, /already connected to City water are exempt/);
   }
-  assert.match(WATER_PAUSE_ANSWER, /takes effect only if adopted/);
+  assert.match(WATER_PAUSE_ANSWER, /takes effect only if commissioners adopt it/);
   for (const rel of [
     "src/lib/decode.server.ts",
     "src/lib/data/seed-extras.ts",

@@ -2,7 +2,7 @@
  * Florida homestead exemption facts for Putnam County buyers, shared by every page that prints them.
  * Checked against HOMESTEAD_SOURCES on HOMESTEAD_CHECKED.
  */
-export const HOMESTEAD_CHECKED = "December 30, 2026";
+export const HOMESTEAD_CHECKED = "December 31, 2026";
 
 export const HOMESTEAD_BULLETIN_URL =
   "https://floridarevenue.com/property/Documents/PTO_BUL_26-21.pdf";

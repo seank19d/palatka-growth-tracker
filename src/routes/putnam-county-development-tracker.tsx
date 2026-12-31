@@ -13,7 +13,7 @@ import {
   summarizeFreshness,
 } from "@/lib/data/freshness";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
-import { CALENDAR_CHECKED } from "@/lib/data/county-calendar";
+import { CALENDAR_CHECKED, LEGAL_NOTICES_URL } from "@/lib/data/county-calendar";
 import { splitHearings } from "@/lib/hearings";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
@@ -118,8 +118,8 @@ const HEARINGS: {
       <>
         <p className="mt-1 text-muted">
           Commission advanced the temporary potable-water capacity / connection pause on first
-          reading. Staff recommended a second reading and public hearing on Jan 14, 2027; it is not
-          final unless adopted then. Dec 10 minutes were still unposted as of {CALENDAR_CHECKED}.{" "}
+          reading. The public hearing on adopting it is Jan 14, 2027. Dec 10 minutes were still
+          unposted as of {CALENDAR_CHECKED}.{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1488/files"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -209,12 +209,66 @@ const HEARINGS: {
     ),
   },
   {
-    date: "2027-01-12",
-    title: "9:00 a.m. · Putnam BOCC — regular meeting",
+    date: "2027-01-11",
+    title: "5:00 p.m. · City of Palatka redevelopment agency — special meeting",
     body: (
       <>
         <p className="mt-1 text-muted">
-          No agenda posted as of {CALENDAR_CHECKED}.{" "}
+          The board will discuss the City’s application for a state Small Cities community
+          development grant. It meets again on Jan 14 at 5:00 p.m., an hour before the City
+          Commission. Both are at City Hall, 201 N. 2nd St. The notice does not say what the money
+          would pay for.{" "}
+          <a
+            href={LEGAL_NOTICES_URL}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dec 31 hearing notices
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+      </>
+    ),
+  },
+  {
+    date: "2027-01-12",
+    title: "9:00 a.m. · Putnam BOCC — wastewater plant and Melrose rezonings",
+    body: (
+      <>
+        <p className="mt-1 text-muted">
+          Public hearings are set on two rezonings, at 2509 Crill Ave, Suite 100, Palatka:
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+          <li>
+            <Link
+              to="/developments/$slug"
+              params={{ slug: "gilbert-road-tract" }}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              REZ26-000013
+            </Link>
+            , 135 Gilbert Road, East Palatka: 220.97 acres from Agriculture to Public Use, Heavy,
+            for a bigger county wastewater plant. Not housing.
+          </li>
+          <li>
+            REZ26-000001, 1551 SR 100, Melrose: 3 acres from neighborhood commercial to residential
+            (R-1HA).
+          </li>
+        </ul>
+        <p className="mt-2 text-muted">
+          The notice does not list PUD26-000006. No agenda was posted as of {CALENDAR_CHECKED}.{" "}
+          <a
+            href={LEGAL_NOTICES_URL}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dec 31 hearing notices
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>{" "}
+          ·{" "}
           <a
             href="https://www.putnam-fl.gov/event/port-authority-bocc-meeting/2027-01-12/"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -224,7 +278,6 @@ const HEARINGS: {
             County calendar entry
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          .
         </p>
       </>
     ),
@@ -236,7 +289,8 @@ const HEARINGS: {
       <>
         <p className="mt-1 text-muted">
           Staff recommends approval of every case below. The commission has not voted, and its vote
-          is a recommendation to BOCC. PUD26-000003 is not in this packet.
+          is a recommendation to BOCC. If it acts on them, BOCC is due to hear River Villas and
+          Pilothouse on Jan 26 and the other cases on Feb 23. PUD26-000003 is not in this packet.
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>
@@ -288,13 +342,23 @@ const HEARINGS: {
   },
   {
     date: "2027-01-14",
-    title: "City Commission — Ord. 2026-47 second-reading watch",
+    title: "6:00 p.m. · City Commission — public hearing on the water pause (Ord. 2026-47)",
     body: (
       <>
         <p className="mt-1 text-muted">
-          Staff recommended this date for the second reading and public hearing on the City water
-          pause. If adopted, it takes effect immediately. CivicClerk event 1499 had no agenda files
-          as of {CALENDAR_CHECKED}.{" "}
+          The City has given notice of a public hearing on adopting the pause on new City water
+          connections. If commissioners adopt it, it takes effect immediately. The meeting is at
+          City Hall, 201 N. 2nd St. No agenda files were posted as of {CALENDAR_CHECKED}.{" "}
+          <a
+            href={LEGAL_NOTICES_URL}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dec 31 hearing notices
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>{" "}
+          ·{" "}
           <a
             href="https://palatkafl.portal.civicclerk.com/event/1499"
             className="font-medium text-primary underline-offset-4 hover:underline"
@@ -398,10 +462,24 @@ const HEARINGS: {
   },
   {
     date: "2027-01-26",
-    title: "9:00 a.m. · Putnam BOCC — regular meeting",
+    title: "9:00 a.m. · Putnam BOCC — River Villas and Pilothouse map changes",
     body: (
       <>
         <p className="mt-1 text-muted">
+          Commissioners are due to hear CPA26-000006 and CPA26-000007 if the Planning Commission
+          acts on them on Jan 13.{" "}
+          <a
+            href={LEGAL_NOTICES_URL}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dec 31 hearing notices
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+        <p className="mt-2 text-muted">
           No agenda posted as of {CALENDAR_CHECKED}. Check it for{" "}
           <Link
             to="/developments/$slug"
@@ -418,6 +496,28 @@ const HEARINGS: {
             rel="noopener noreferrer"
           >
             County calendar entry
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+      </>
+    ),
+  },
+  {
+    date: "2027-02-23",
+    title: "9:00 a.m. · Putnam BOCC — West Oaks, Welaka RV park and waste site",
+    body: (
+      <>
+        <p className="mt-1 text-muted">
+          Commissioners are due to hear CPA26-000008 / REZ26-000016, CPA26-000009 / REZ26-000017 and
+          PUD26-000008 if the Planning Commission acts on them on Jan 13.{" "}
+          <a
+            href={LEGAL_NOTICES_URL}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dec 31 hearing notices
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           .

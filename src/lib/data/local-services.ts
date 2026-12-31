@@ -88,6 +88,12 @@ export const GUIDE_SOURCES: Record<string, readonly Source[]> = {
       url: "https://www.visitflorida.com/places-to-go/northeast/palatka/",
     },
   ],
+  shopping: [
+    {
+      label: "Palatka Daily News, December 31, 2026: top stories of 2026",
+      url: "https://www.palatkadailynews.com/articles/local-news-b/putnams-top-stories-of-2026/",
+    },
+  ],
   outdoors: [
     {
       label: "Putnam Blueways & Trails: paddle routes",

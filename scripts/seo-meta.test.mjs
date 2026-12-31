@@ -392,7 +392,7 @@ test("round-seventeen notes Collection 1408 Carr pending and chronological heari
   );
   assert.match(putnam, /Next dates first, then past outcomes/);
   assert.match(putnam, /planning-commission\/2027-01-13/);
-  assert.match(putnam, /Ord\. 2026-47 second-reading watch/);
+  assert.match(putnam, /public hearing on the water pause \(Ord\. 2026-47\)/);
   assert.match(putnam, /reported date, not on county calendar/);
 
   const slug = readFileSync(join(root, "src/routes/developments/$slug.tsx"), "utf8");

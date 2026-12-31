@@ -57,7 +57,7 @@ test("a repeated note is listed once, and different notes are kept", () => {
   ];
   assert.deepEqual(withoutRepeats(rows).map((r) => r.id), [4, 2, 1]);
   assert.match(read("src/lib/data/queries.server.ts"), /of withoutRepeats\(rows\)/);
-  assert.match(read("src/lib/digest/send.server.ts"), /buildDigestItems\(withoutRepeats\(rows\)\)/);
+  assert.match(read("src/lib/digest/send.server.ts"), /withoutRepeats\(rows\)\.filter/);
 });
 
 test("the catalog sync holds the database lock and clears old repeats", () => {
