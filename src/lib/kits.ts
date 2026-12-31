@@ -648,7 +648,7 @@ export const MOVE: KitDef = {
   path: "/move",
   kicker: "The truck",
   title: "Moving to Palatka",
-  lede: "People come from Jacksonville, St. Augustine, Ohio, a lease that’s up. The truck still sits in Florida heat, and the first night is humid whether the house is new or not. Still picking a community? The Collection (Century Complete; Cecille Ave sales address) is listed as selling. Nobles Crossing on Newcastle Road still publishes plans but recently showed a sold-out / new-releases banner — confirm inventory live. Alford Farms in East Palatka is a Putnam PUD with an issued SJRWMD ERP and no recorded plat — not a closing date. Clay Electric and FPL both serve Putnam; the line on the parcel decides which, not the word “Palatka” on the listing. Tell me where you’re coming from and what’s waiting. I’ll put together what goes on the truck and what should already be at the house.",
+  lede: "Tell us where you’re coming from and what’s waiting. We’ll list what goes on the truck and what should already be at the house. Pack for heat: the first night is humid whether the house is new or old.",
   seoTitle: "Moving to Palatka, Florida: what to pack and what to have waiting",
   seoDescription:
     "Moving to Palatka or East Palatka: what to pack, first-night humidity, city vs well, Collection vs Nobles Crossing vs Alford Farms timing, and Clay Electric vs FPL. Amazon links; we may earn a commission.",

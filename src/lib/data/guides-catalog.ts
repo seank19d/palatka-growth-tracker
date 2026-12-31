@@ -253,7 +253,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "shopping",
-    updatedAt: "2026-09-14T12:00:00.000Z",
+    updatedAt: "2026-12-31T14:00:00.000Z",
     title: "Palatka shopping: Publix, Walmart, and the St. Augustine run",
     navLabel: "Shopping",
     excerpt:
@@ -264,8 +264,9 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "In town",
         paragraphs: [
-          "Palatka covers groceries and basics: Publix, Walmart, and other national chains along the usual commercial corridors. Downtown Palatka has independent restaurants, the riverfront, and a historic brick core that is more evening-and-Saturday than a daily Target run.",
-          "East Palatka’s SR 207 corridor is the growth edge. If Alford Farms’ commercial square footage is eventually built, that is where some of the new daily retail would land — eventually. Do not budget your 2026 errands around a site plan.",
+          "For groceries, Palatka has Publix, Walmart and Hitchcock’s. Its Winn-Dixie closed by May 31, 2026, and the company plans to turn it into an Aldi. The other national chains are along the usual commercial corridors. Downtown Palatka has independent restaurants, the riverfront, and a historic brick core that is more evening-and-Saturday than a daily Target run.",
+          "East Palatka’s SR 207 corridor is the growth edge. If Alford Farms’ commercial square footage is eventually built, that is where some of the new daily retail would land — eventually. Do not plan your errands around a site plan.",
+          "Crescent City lost its only supermarket when its Winn-Dixie closed by the same date. That store is also due to become an Aldi. The Save A Lot at 925 N. Summit St. has added more groceries since. The mayor put the drive to a full supermarket at about 30 minutes to Palatka or nearly 45 to DeLand.",
         ],
       },
       {

@@ -79,7 +79,7 @@ export function CountyMap({ projects }: { projects: Project[] }) {
         y: p.y,
       });
     }
-    return { marks: spreadMarks(raw, aspect, 6), compact: spreadMarks(raw, aspect, 11.4) };
+    return { marks: spreadMarks(raw, aspect, 6), compact: spreadMarks(raw, aspect, 13.4) };
   }, [located, view, aspect]);
   const markBySlug = useMemo(() => new Map(marks.map((m) => [m.slug, m])), [marks]);
 

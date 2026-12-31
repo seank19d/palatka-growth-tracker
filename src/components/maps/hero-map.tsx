@@ -31,7 +31,7 @@ export function HeroMap({ projects }: { projects: Project[] }) {
       .filter((m) => m.y > 4 && m.y < 96 && m.x < 98)
       .sort((a, b) => a.x - b.x);
     const aspect = size.width / size.height;
-    const compact = spreadMarks(inView, aspect, 8.6);
+    const compact = spreadMarks(inView, aspect, 10.4);
     return spreadMarks(inView, aspect, 5).map((m, i) => ({
       ...m,
       position: pinPosition(m, compact[i]),

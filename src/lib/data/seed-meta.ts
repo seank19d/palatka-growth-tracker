@@ -655,6 +655,24 @@ export const SEED_UPDATES: {
       "Putnam County sanitation services — https://www.putnam-fl.gov/departments/sanitation-services/",
     createdAt: "2026-12-30T16:02:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "County sets January hearings on the wastewater plant and two communities",
+    body: "Putnam commissioners meet at 9 a.m. on each date. On January 12 they take up rezoning 220.97 acres at 135 Gilbert Road for a bigger county wastewater plant, and 3 acres near Melrose from commercial to residential. On January 26 they are due to hear the map changes for River Villas in Satsuma and Pilothouse in Palatka, if the Planning Commission acts on them January 13. The January 12 notice does not list the East River Road case, PUD26-000006.",
+    kind: "whats_new",
+    sourceLabel:
+      "County hearing notices, Palatka Daily News, Dec 31, 2026 — https://www.palatkadailynews.com/articles/legal-notices/putnam-legal-notices-123126/",
+    createdAt: "2026-12-31T14:01:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "Palatka’s water connection pause goes to a public hearing January 14",
+    body: "The City has given formal notice of a public hearing on adopting Ordinance 2026-47. It is at 6 p.m. on January 14 at City Hall, 201 N. 2nd St. The ordinance would pause new City water connections, and larger meters for new demand, until work at the water plant is finished, with a 12-month limit. Homes already connected are exempt if their water use does not increase. If you are buying a lot, ask the City in writing whether it can get water.",
+    kind: "whats_new",
+    sourceLabel:
+      "City hearing notice, Palatka Daily News, Dec 31, 2026 — https://www.palatkadailynews.com/articles/legal-notices/putnam-legal-notices-123126/",
+    createdAt: "2026-12-31T14:02:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

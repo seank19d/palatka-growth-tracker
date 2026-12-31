@@ -13,7 +13,7 @@ import {
   sendResendEmail,
 } from "@/lib/digest/resend.server";
 import { listConfirmedSubscribers } from "@/lib/digest/subscribers.server";
-import { withoutRepeats } from "@/lib/data/updates-public";
+import { shouldHideAutomatedUpdate, withoutRepeats } from "@/lib/data/updates-public";
 import { digestWeekKey } from "@/lib/digest/tokens";
 import { SITE_URL } from "@/lib/seo";
 
@@ -49,7 +49,16 @@ export async function loadDigestItemsSince(days = 7): Promise<DigestItem[]> {
     order by u.created_at desc
     limit 40
   `;
-  return buildDigestItems(withoutRepeats(rows));
+  const shown = withoutRepeats(rows).filter(
+    (r) =>
+      !shouldHideAutomatedUpdate({
+        sourceLabel: r.source_label,
+        title: r.title,
+        projectSlug: r.project_slug,
+        body: r.body,
+      }),
+  );
+  return buildDigestItems(shown);
 }
 
 export async function previewDigest(days = 7): Promise<{

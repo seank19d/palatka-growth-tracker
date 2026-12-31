@@ -31,8 +31,11 @@ export function shouldHideAutomatedUpdate(opts: {
   sourceLabel: string | null | undefined;
   title: string;
   projectSlug: string | null | undefined;
+  body?: string | null;
 }): boolean {
   if (opts.sourceLabel !== AUTOMATED_DIGEST_LABEL) return false;
+  // A bare list of headlines, saved when no summary could be written. It tells a reader nothing.
+  if (/^Public sources were checked on /.test(opts.body ?? "")) return true;
   if (opts.projectSlug?.startsWith("watch-")) return true;
   if (/board seeks changes before 2nd hearing/i.test(opts.title)) return true;
   return false;

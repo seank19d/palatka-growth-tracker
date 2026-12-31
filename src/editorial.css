@@ -1307,15 +1307,16 @@ a:hover > .more-link svg,
 .street-map-tiles {
   position: absolute;
   inset: 0;
+  filter: brightness(0.62) contrast(2) brightness(1.3);
 }
-/* The street tiles only come in light grey. Turning them over gives a night map without a second download. */
+/* The street tiles are white roads on near-white land. Both themes need more contrast to show the streets. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .street-map-tiles {
-    filter: invert(1) hue-rotate(180deg) brightness(1.3) contrast(0.85);
+    filter: invert(1) hue-rotate(180deg) brightness(3.4) contrast(0.9);
   }
 }
 :root[data-theme="dark"] .street-map-tiles {
-  filter: invert(1) hue-rotate(180deg) brightness(1.3) contrast(0.85);
+  filter: invert(1) hue-rotate(180deg) brightness(3.4) contrast(0.9);
 }
 
 .site-locator {

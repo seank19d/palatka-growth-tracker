@@ -49,10 +49,10 @@ export const VOICE_CARD_SUMMARIES: {
   {
     slug: "gilbert-road-tract",
     latestSummary:
-      "Gilbert Road is not a residential sales community. At the Dec 8, 2026 Putnam BOCC meeting, commissioners transmitted large-scale plan amendment CPA26-000004 (draft Ordinance 2026-023) to the state and moved companion rezoning REZ26-000013 (draft Ordinance 2026-024) to a later hearing for about 220.97 acres at 135 Gilbert Road — Agriculture to Public Facilities / AG to Public use, Heavy (P-2) to expand the county wastewater plant beyond 500,000 gpd. That is a Type 4 community facility, not homes for sale. The treatment-plant project was not approved at that stage. A separate, privately marketed tract of about 1,300 acres on Gilbert Road drew talk of a data center. On September 8, 2026 the county adopted Ordinance 2026-014, a temporary moratorium on medium- and large-scale data centers.",
+      "Gilbert Road is not a residential sales community. At the Dec 8, 2026 Putnam BOCC meeting, commissioners transmitted large-scale plan amendment CPA26-000004 (draft Ordinance 2026-023) to the state and moved companion rezoning REZ26-000013 (draft Ordinance 2026-024) to a later hearing for about 220.97 acres at 135 Gilbert Road — Agriculture to Public Facilities / AG to Public use, Heavy (P-2) to expand the county wastewater plant beyond 500,000 gpd. That is a Type 4 community facility, not homes for sale. The treatment-plant project was not approved at that stage. The public hearing on the rezoning is Tuesday, January 12, 2027 at 9 a.m. A separate, privately marketed tract of about 1,300 acres on Gilbert Road drew talk of a data center. On September 8, 2026 the county adopted Ordinance 2026-014, a temporary moratorium on medium- and large-scale data centers.",
     unitsNote:
       "The 220.97 acres are four county-owned parcels in the wastewater plant request, not the privately marketed tract. The Palatka Daily News reported in April 2026 that no data-center application had been filed, and in September that the moratorium covers data centers of 5 megawatts and up until at least August 30, 2027.",
-    checkedAt: "2026-12-26T13:39:00.000Z",
+    checkedAt: "2026-12-31T13:41:00.000Z",
     status: "concept",
     confidence: "watch",
     countyCase: "CPA26-000004 / REZ26-000013",
