@@ -29,7 +29,7 @@ function PackPage() {
         <Kicker>Moving here</Kicker>
         <h1>Moving to Putnam pack</h1>
         <p className="lede">
-          Four pages most out-of-town buyers actually need, plus the file alert for the dirt that is
+          Three pages most out-of-town buyers need, plus an email alert for the communities that are
           not selling yet.
         </p>
       </PageHead>
@@ -46,7 +46,7 @@ function PackPage() {
               to="/decide"
               className="mt-3 inline-block font-medium text-primary underline-offset-4 hover:underline"
             >
-              Open
+              Compare buying now and waiting
             </Link>
           </li>
           <li>
@@ -60,7 +60,7 @@ function PackPage() {
               params={{ slug: "cost-of-living" }}
               className="mt-3 inline-block font-medium text-primary underline-offset-4 hover:underline"
             >
-              Open
+              Read the cost-of-living guide
             </Link>
           </li>
           <li>
@@ -72,7 +72,7 @@ function PackPage() {
               to="/house"
               className="mt-3 inline-block font-medium text-primary underline-offset-4 hover:underline"
             >
-              Open
+              See the house lists
             </Link>
           </li>
         </ol>

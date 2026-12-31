@@ -11,11 +11,11 @@ import { ProductBlock } from "@/components/guide/product-block";
 import { fetchStorm } from "@/lib/data/api";
 import { pickTitles } from "@/lib/kits";
 import {
+  STORM_BASICS,
   STORM_FAQS,
   STORM_PACK_CTA,
   STORM_QUESTIONS,
   buildStormKit,
-  buildStormStarterKit,
   scoreStorm,
   type StormAnswers,
 } from "@/lib/storm";
@@ -45,7 +45,7 @@ function StormPage() {
     () => (complete ? buildStormKit(products, answers as StormAnswers) : []),
     [products, answers, complete],
   );
-  const starterItems = useMemo(() => buildStormStarterKit(products), [products]);
+  const starterItems = useMemo(() => pickTitles(products, STORM_BASICS), [products]);
   const packItems = useMemo(() => pickTitles(products, [...STORM_PACK_CTA.titles]), [products]);
 
   function pick<K extends keyof StormAnswers>(key: K, value: StormAnswers[K]) {
@@ -92,7 +92,7 @@ function StormPage() {
         {!complete ? (
           <>
             <div className="mt-10">
-              <ProductBlock products={starterItems} heading="Starter storm picks" />
+              <ProductBlock products={starterItems} heading="More storm basics" />
               <p className="mt-3 text-base leading-relaxed text-muted">
                 Answer the questions below for a list tuned to your house. Or grab the basics now —
                 stores empty out once a named storm is on the map.

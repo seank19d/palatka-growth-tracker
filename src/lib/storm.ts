@@ -189,29 +189,13 @@ const ALWAYS = [
   "AA batteries (bulk)",
 ];
 
-/** Default picks shown before the quiz so bounce sessions still see affiliate products. */
-const STARTER = [
-  "Portable power station",
-  ...ALWAYS,
-];
-
-const STARTER_ORDER = [
-  "Portable power station",
-  "NOAA weather radio",
+/** Shown under the storm pack before the quiz. Nothing here repeats STORM_PACK_CTA. */
+export const STORM_BASICS = [
   "Hurricane supply kit",
   "LED flashlights and lanterns",
-  "Drinking water containers",
   "AA batteries (bulk)",
   "First-aid kit",
 ];
-
-export function buildStormStarterKit(products: AffiliateProduct[]): AffiliateProduct[] {
-  const want = new Set(STARTER);
-  return products
-    .filter((p) => want.has(p.title))
-    .sort((x, y) => STARTER_ORDER.indexOf(x.title) - STARTER_ORDER.indexOf(y.title))
-    .slice(0, 7);
-}
 
 export function buildStormKit(products: AffiliateProduct[], a: StormAnswers): AffiliateProduct[] {
   const want = new Set(ALWAYS);
