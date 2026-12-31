@@ -201,6 +201,7 @@ export async function getUpdates(limit = 12, projectId?: number): Promise<Projec
         sourceLabel: r.source_label,
         title: r.title,
         projectSlug: r.project_slug,
+        body: r.body,
       })
     ) {
       continue;

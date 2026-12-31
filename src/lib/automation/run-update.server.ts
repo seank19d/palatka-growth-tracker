@@ -126,27 +126,6 @@ async function chatComplete(prompt: string): Promise<string | null> {
   }
 }
 
-function fallbackDigest(
-  rows: { title: string; slug: string | null; name: string | null }[],
-): string {
-  const checked = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "America/New_York",
-  });
-  const titles = rows
-    .slice(0, 6)
-    .map((r) => r.title.replace(/\s+-\s+[^-]+$/, "").trim())
-    .filter(Boolean);
-  const list = titles.map((t) => `• ${t}`).join("\n");
-  const matched = rows.find((r) => r.name);
-  const closer = matched
-    ? `One or more items mention ${matched.name}. That is a news or agency mention, not automatically a change in the county file.`
-    : "None of these, on their face, change Alford Farms permit status or confirm a new subdivision ordinance.";
-  return `Public sources were checked on ${checked}. Recent Palatka-area housing or land-use mentions:\n${list}\n\n${closer}`;
-}
-
 async function maybeAlert(message: string) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.ALERT_EMAIL;
@@ -222,6 +201,7 @@ async function publishDigests(
     bySlug.set(key, list);
   }
 
+  // Without a written summary there is nothing worth publishing, so the note is skipped.
   for (const [slug, rows] of bySlug) {
     const uncovered = rows.filter(
       (r) => !headlineAlreadyInCurated(r.title, curated),
@@ -231,10 +211,10 @@ async function publishDigests(
       .map((r) => `- ${r.title}${r.snippet ? ` — ${r.snippet.slice(0, 160)}` : ""}`)
       .join("\n");
     if (slug === "_general") {
-      const text =
-        (await chatComplete(
-          `New headlines from Putnam / Palatka sources that did not match a known project:\n${headlines}\n\nWrite a 3-sentence What's New blurb. If a new subdivision name appears, flag it plainly. If this is only background housing news (HUD, shelters, national policy), say that it does not change the subdivision file.`,
-        )) ?? fallbackDigest(uncovered);
+      const text = await chatComplete(
+        `New headlines from Putnam / Palatka sources that did not match a known project:\n${headlines}\n\nWrite a 3-sentence What's New blurb. If a new subdivision name appears, flag it plainly. If this is only background housing news (HUD, shelters, national policy), say that it does not change the subdivision file.`,
+      );
+      if (!text) continue;
       await sql.query(
         `insert into project_updates (project_id, title, body, kind, source_label)
          values (null, $1, $2, 'whats_new', $3)`,
@@ -281,10 +261,10 @@ async function publishDigests(
       }
       continue;
     }
-    const text =
-      (await chatComplete(
-        `Project: ${project.name} (${slug}). Current summary:\n${current[0]?.latest_summary ?? "(none)"}\n\nNew items:\n${headlines}\n\nWrite an updated latest-summary (120-180 words) for the public project page. If the items do not actually change status, keep the prior facts and note the mention. Florida Putnam County / Palatka only — ignore West Virginia or Tennessee Putnam County stories.`,
-      )) ?? fallbackDigest(uncovered);
+    const text = await chatComplete(
+      `Project: ${project.name} (${slug}). Current summary:\n${current[0]?.latest_summary ?? "(none)"}\n\nNew items:\n${headlines}\n\nWrite an updated latest-summary (120-180 words) for the public project page. If the items do not actually change status, keep the prior facts and note the mention. Florida Putnam County / Palatka only — ignore West Virginia or Tennessee Putnam County stories.`,
+    );
+    if (!text) continue;
     const prior = current[0]?.latest_summary ?? "";
     if (prior.trim() !== text.trim()) {
       await sql.query(
