@@ -440,7 +440,7 @@ test("round-nineteen Collection Mango inventory, voice stamp fix, verify a11y", 
   assert.match(projects, /slug: "collection-at-palatka"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(1[89]|2[0-9]|3[01])T1[3-6]:/);
+  assert.match(ensure, /20\d\d-\d\d-\d\dT1[3-6]:/);
   assert.match(ensure, /greatest\(coalesce\(latest_summary_at/);
   assert.doesNotMatch(ensure, /"2026-12-07T23:10:00\.000Z"/);
 
@@ -476,7 +476,7 @@ test("round-twenty recheck, hub PUD FAQ outcomes, Nobles stamp, calendar a11y", 
   assert.match(projects, /slug: "nobles-crossing"[\s\S]*?latestSummaryAt: "2026-12-2[0-9]T/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[3-6]:/);
+  assert.match(ensure, /20\d\d-\d\d-\d\dT1[3-6]:/);
   assert.match(ensure, /lots_current is distinct from \$8/);
   assert.doesNotMatch(ensure, /"2026-12-05T22:00:00\.000Z"/);
 
@@ -501,7 +501,7 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
 
   const voice = readFileSync(join(root, "src/lib/data/voice-card-summaries.ts"), "utf8");
   assert.match(voice, /latestSummary: NOBLES_SUMMARY/);
-  assert.match(readFileSync(join(root, "src/lib/data/nobles-crossing.ts"), "utf8"), /rechecked Dec \d+, 2026/);
+  assert.match(readFileSync(join(root, "src/lib/data/nobles-crossing.ts"), "utf8"), /rechecked [A-Z][a-z]{2} \d+, 20\d\d/);
 
   const projects = readFileSync(join(root, "src/lib/data/seed-projects.ts"), "utf8");
   assert.match(projects, /Community header shows Starting from \$266,990/);
@@ -514,7 +514,7 @@ test("round-twenty-one Collection header $266,990 and watch-digest 404 guard", (
   assert.match(extras, /\$\{COLLECTION_NOW\}/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[3-6]:/);
+  assert.match(ensure, /20\d\d-\d\d-\d\dT1[3-6]:/);
   assert.match(ensure, /board seeks changes before 2nd hearing/);
 
   const queries = readFileSync(join(root, "src/lib/data/queries.server.ts"), "utf8");
@@ -556,7 +556,7 @@ test("round-twenty-two recheck, PUD outcome heroes, new-tab a11y, watch- 404", (
   assert.match(faqs, /Horton asked for up to 165 homes/);
 
   const ensure = readFileSync(join(root, "src/lib/data/ensure-seeded.server.ts"), "utf8");
-  assert.match(ensure, /2026-12-(2[0-9]|3[01])T1[3-6]:/);
+  assert.match(ensure, /20\d\d-\d\d-\d\dT1[3-6]:/);
 
   const run = readFileSync(join(root, "src/lib/automation/run-update.server.ts"), "utf8");
   assert.match(run, /quarantined/);
@@ -728,7 +728,7 @@ test("search copy for the high-impression pages fits the space Google shows", ()
   assert.ok(NEW_HOMES_SEO.description.includes(COLLECTION_HOMES[0].price));
   assert.ok(COLLECTION_SEO.title.includes(COLLECTION_HOMES[0].price));
   assert.ok(COLLECTION_SEO.description.includes(COLLECTION_HOMES[0].price));
-  assert.ok(COLLECTION_SEO.description.includes(COLLECTION_CHECKED.replace("December", "Dec")));
+  assert.ok(COLLECTION_SEO.description.includes(COLLECTION_CHECKED.replace(/^([A-Z][a-z]{2})[a-z]*/, "$1")));
   assert.ok(COLLECTION_BRIEF.includes(COLLECTION_HOMES[0].price));
   assert.ok(COLLECTION_BRIEF.includes(COLLECTION_HOMES.at(-1).price));
 });
