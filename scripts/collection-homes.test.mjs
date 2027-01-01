@@ -12,11 +12,12 @@ import {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => readFileSync(join(root, rel), "utf8");
+const shortMonth = (date) => date.replace(/^([A-Z][a-z]{2})[a-z]*/, "$1");
 const COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six"];
 
 test("Collection prose matches the home list and check date", () => {
   assert.ok(COLLECTION_NOW.includes(`On ${COLLECTION_CHECKED} `));
-  assert.ok(COLLECTION_SUMMARY.includes(COLLECTION_CHECKED.replace("December", "Dec")));
+  assert.ok(COLLECTION_SUMMARY.includes(shortMonth(COLLECTION_CHECKED)));
   for (const copy of [COLLECTION_NOW, COLLECTION_SUMMARY]) {
     assert.ok(copy.includes(`${COUNT_WORDS[COLLECTION_HOMES.length]} quick move-in homes`));
     for (const home of COLLECTION_HOMES) {

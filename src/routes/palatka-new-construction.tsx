@@ -17,6 +17,7 @@ import {
   COLLECTION_NOW,
   NEW_HOMES_SEO,
 } from "@/lib/data/collection-homes";
+import { IMPACT_FEES_SHORT } from "@/lib/data/impact-fees";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
 import { shortCardBlurb } from "@/lib/format";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
@@ -212,6 +213,20 @@ function PalatkaNewConstructionPage() {
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
             See how much it covers and how to file
+          </Link>
+          .
+        </p>
+        <h2 id="building-fees" className="section-title">
+          Building on your own lot?
+        </h2>
+        <p className="mt-3 text-lg leading-relaxed">
+          {IMPACT_FEES_SHORT}{" "}
+          <Link
+            to="/guide/$slug"
+            params={{ slug: "impact-fees" }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            See every fee, plus well, septic and permit costs
           </Link>
           .
         </p>

@@ -1,12 +1,13 @@
 import type { GuidePage } from "@/lib/types";
 import { HOMESTEAD_SHORT } from "./homestead";
+import { CITY_PLANNING_PHONE, COUNTY_BUILDING_PHONE, IMPACT_FEES_SHORT } from "./impact-fees";
 import {
   CITY_TRASH,
   COUNTY_TRASH,
   PRIMARY_SCHOOL_SHORT,
   SCHOOL_DISTRICT,
 } from "./local-services";
-import { CLAY, FPL } from "./utility-contacts";
+import { CLAY, FPL, POWER_BILLS } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
 /** Change updatedAt only when that guide's own text changes. Readers and the sitemap see it as the page date. */
@@ -75,7 +76,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "utilities",
-    updatedAt: "2026-12-30T16:00:00.000Z",
+    updatedAt: "2027-01-01T14:00:00.000Z",
     title: "Clay Electric and FPL in Palatka, FL",
     navLabel: "Utilities",
     excerpt:
@@ -311,7 +312,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "cost-of-living",
-    updatedAt: "2026-12-30T16:00:00.000Z",
+    updatedAt: "2027-01-01T14:00:00.000Z",
     title: "Moving to Palatka cost of living, utilities, and commute",
     navLabel: "Cost of living",
     excerpt:
@@ -340,7 +341,8 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
           "Flood insurance if the parcel needs it.",
           "Well pumps, septic pumping, and lawn on acreage.",
           "Commute fuel on SR 207 if your job is in St. Augustine or Jacksonville.",
-          "Higher summer electric bills; Clay Electric and FPL rates are public and not the cheapest thing in your budget.",
+          `Power, which costs more in summer. ${POWER_BILLS}`,
+          `Impact fees, if you build on your own lot. ${IMPACT_FEES_SHORT}`,
         ],
       },
       {
@@ -367,7 +369,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
   },
   {
     slug: "homestead-exemption",
-    updatedAt: "2026-12-30T12:00:00.000Z",
+    updatedAt: "2027-01-01T14:00:00.000Z",
     title: "Putnam County homestead exemption: 2027 changes and how to file",
     navLabel: "Homestead exemption",
     excerpt:
@@ -378,7 +380,7 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
       {
         heading: "What changes in 2027",
         paragraphs: [
-          "Florida voters approved Amendment 3 on November 3, 2026. It takes effect January 1, 2027 and first applies to 2027 property taxes. These amounts come off your home’s assessed value before the tax is figured.",
+          "Florida voters approved Amendment 3 on November 3, 2026. It took effect January 1, 2027 and first applies to 2027 property taxes. These amounts come off your home’s assessed value before the tax is figured.",
         ],
         list: [
           "Non-school taxes, 2027: up to $150,000.",
@@ -421,13 +423,52 @@ export const SEED_GUIDES: (Omit<GuidePage, "lastRefreshedAt"> & { updatedAt: str
     ],
   },
   {
+    slug: "impact-fees",
+    updatedAt: "2027-01-01T14:00:00.000Z",
+    title: "Building a home in Putnam County: impact fees and permits",
+    navLabel: "Building fees",
+    excerpt:
+      "An impact fee is a one-time charge on a new home that helps pay for roads, fire rescue and parks. If you build on your own lot, budget for it along with your permits.",
+    affiliateCategory: null,
+    sortOrder: 10,
+    sections: [
+      {
+        heading: "Inside Palatka, ask both offices",
+        paragraphs: [
+          "The county says its impact fees apply throughout Putnam County, and the City has its own set for roads, parks, fire and police. In January 2026 both boards asked their staff to work out who should collect what. We have not found a signed agreement.",
+          `Before you buy a lot in the city, ask each office for its total in writing. The City is at ${CITY_PLANNING_PHONE} and the county is at ${COUNTY_BUILDING_PHONE}.`,
+        ],
+        callout: { title: "City water may pause", body: WATER_PAUSE_SHORT },
+      },
+      {
+        heading: "Permits, well and septic",
+        paragraphs: [
+          "These are county permit fees from October 1, 2026. They do not include the work itself.",
+        ],
+        list: [
+          "House: 0.45% of the building value the county calculates, with a $600 minimum. The county’s example, a 1,500 sq ft house, comes to $760.39.",
+          "Plan review: 10% of the permit fee, with a $35 minimum.",
+          "Mobile home: $350, plus $50 for each extra section.",
+          "New private well: $150.",
+          "New home septic system: $525.",
+        ],
+      },
+      {
+        heading: "County water and sewer in East Palatka",
+        paragraphs: [
+          "Joining the county’s East Putnam system costs more. Its water and sewer impact fees start at $8,060 together for a ¾-inch meter: $2,605 for water and $5,455 for sewer. Meter, tap and plumbing costs are extra. Many lots there use a well and septic instead, so ask which one yours can have.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "local-tips",
     updatedAt: "2026-12-30T16:00:00.000Z",
     title: "Local tips for new residents",
     navLabel: "Local tips",
     excerpt: "Small, practical things that do not show up on a builder brochure.",
     affiliateCategory: "outdoor",
-    sortOrder: 10,
+    sortOrder: 11,
     sections: [
       {
         heading: "Names on a map are not the same place",

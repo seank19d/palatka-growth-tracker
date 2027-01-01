@@ -81,7 +81,7 @@ test("Nobles Crossing permit facts match between seed and voice card", () => {
 });
 
 test("Nobles Crossing summary carries the shared check date", () => {
-  assert.ok(NOBLES_SUMMARY.includes(NOBLES_CHECKED.replace("December", "Dec")));
+  assert.ok(NOBLES_SUMMARY.includes(NOBLES_CHECKED.replace(/^([A-Z][a-z]{2})[a-z]*/, "$1")));
   assert.ok(NOBLES_UNITS_NOTE.includes(NOBLES_CHECKED));
 });
 

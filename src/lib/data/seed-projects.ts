@@ -184,7 +184,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary: COLLECTION_SUMMARY,
-    latestSummaryAt: "2026-12-31T13:40:00.000Z",
+    latestSummaryAt: "2027-01-01T13:40:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
@@ -261,6 +261,14 @@ export const SEED_PROJECTS: SeedProject[] = [
         sourceUrl:
           "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0017-256-mango-dr/",
       },
+      {
+        occurredOn: "2027-01-01",
+        title: "1202 S 12th St listed at $281,990",
+        body: "Builder page recheck: a fourth quick move-in home is listed. 1202 S 12th St (Lot 0019) is a Berkshire plan with 4 beds, 2.5 baths and 1,965 sq ft, with an estimated April move-in. It was not on the page on Dec 31. Other prices are unchanged.",
+        sourceLabel: "Century Complete lot page",
+        sourceUrl:
+          "https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0019-1202-s-12th-st/",
+      },
     ],
   },
   {
@@ -297,7 +305,7 @@ export const SEED_PROJECTS: SeedProject[] = [
       { label: "City of Palatka", url: "https://www.palatka-fl.gov/" },
     ],
     latestSummary: NOBLES_SUMMARY,
-    latestSummaryAt: "2026-12-31T13:40:00.000Z",
+    latestSummaryAt: "2027-01-01T13:40:00.000Z",
     confidence: "reported",
     published: true,
     featured: true,
