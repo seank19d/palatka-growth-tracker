@@ -1,35 +1,86 @@
 /**
- * Thin Resend helpers for digest mail.
- * Never send marketing digests from an unverified domain — confirmation
- * emails may use RESEND_FROM or the safe onboarding fallback when needed.
+ * Every email the site sends goes through this file, so they all share one From address.
+ * That address must be on palatkahomesreport.com: Resend's shared test domain only delivers
+ * to the account owner.
  */
 
-const ONBOARDING_FROM = "Palatka Homes Report <onboarding@resend.dev>";
+const DEFAULT_FROM = "Palatka Homes Report <digest@palatkahomesreport.com>";
 
-export type ResendSendResult =
-  | { ok: true; id: string | null }
-  | { ok: false; error: string };
+export type ResendFailure = {
+  ok: false;
+  error: string;
+  /** Resend's error class, such as "validation_error" or "restricted_api_key". */
+  errorName: string;
+  status: number | null;
+};
+
+export type ResendSendResult = { ok: true; id: string | null } | ResendFailure;
 
 export function digestFromAddress(): string {
-  const configured = process.env.RESEND_DIGEST_FROM?.trim() || process.env.RESEND_FROM?.trim();
-  if (configured) return configured;
-  // Preferred production From once DNS is verified in Resend.
-  return "Palatka Homes Report <digest@palatkahomesreport.com>";
+  const configured = process.env.RESEND_DIGEST_FROM?.trim();
+  if (!configured || /resend\.dev/i.test(configured)) return DEFAULT_FROM;
+  return configured;
 }
+
+/** One log line: error class, HTTP status, then Resend's own message. */
+export function describeResendFailure(f: Omit<ResendFailure, "ok">): string {
+  return `[${f.errorName}${f.status ? ` ${f.status}` : ""}] ${f.error}`;
+}
+
+/** What to tell someone whose confirmation email could not be sent. */
+export function confirmFailureMessage(f: Omit<ResendFailure, "ok">): string {
+  const lead = "Could not send the confirmation email.";
+  const temporary =
+    f.status === null ? f.errorName === "network_error" : f.status === 429 || f.status >= 500;
+  if (temporary) return `${lead} Try again in a few minutes.`;
+  if (f.status === 422 && f.errorName !== "invalid_from_address")
+    return `${lead} Check the address and try again.`;
+  return `${lead} The problem is with our email setup, not your address. Please try again later.`;
+}
+
+async function failureFrom(res: Response, label: string): Promise<ResendFailure> {
+  const body = (await res.json().catch(() => ({}))) as { name?: string; message?: string };
+  return {
+    ok: false,
+    error: body.message || `${label} ${res.status}`,
+    errorName: body.name || "http_error",
+    status: res.status,
+  };
+}
+
+function networkFailure(err: unknown, label: string): ResendFailure {
+  return {
+    ok: false,
+    error: err instanceof Error ? err.message : `${label} failed`,
+    errorName: "network_error",
+    status: null,
+  };
+}
+
+const NO_KEY: ResendFailure = {
+  ok: false,
+  error: "RESEND_API_KEY unset",
+  errorName: "missing_api_key",
+  status: null,
+};
 
 export function resendApiKey(): string | null {
   return process.env.RESEND_API_KEY?.trim() || null;
 }
 
-/** List domains; used to gate weekly sends on a verified custom domain. */
+/**
+ * Look up the sending domain. `verified` is null when the lookup itself failed, which is normal:
+ * a sending-only key may not read domains. Null never means "unverified".
+ */
 export async function resendDomainStatus(domain = "palatkahomesreport.com"): Promise<{
   configured: boolean;
-  verified: boolean;
+  verified: boolean | null;
   records: Array<{ record: string; name: string; type: string; value: string; status?: string }>;
   error?: string;
 }> {
   const key = resendApiKey();
-  if (!key) return { configured: false, verified: false, records: [], error: "RESEND_API_KEY unset" };
+  if (!key)
+    return { configured: false, verified: null, records: [], error: "RESEND_API_KEY unset" };
   try {
     const res = await fetch("https://api.resend.com/domains", {
       headers: { Authorization: `Bearer ${key}` },
@@ -38,14 +89,20 @@ export async function resendDomainStatus(domain = "palatkahomesreport.com"): Pro
       data?: Array<{
         name: string;
         status: string;
-        records?: Array<{ record: string; name: string; type: string; value: string; status?: string }>;
+        records?: Array<{
+          record: string;
+          name: string;
+          type: string;
+          value: string;
+          status?: string;
+        }>;
       }>;
       message?: string;
     };
     if (!res.ok) {
       return {
         configured: false,
-        verified: false,
+        verified: null,
         records: [],
         error: body.message || `domains ${res.status}`,
       };
@@ -64,7 +121,7 @@ export async function resendDomainStatus(domain = "palatkahomesreport.com"): Pro
   } catch (err) {
     return {
       configured: false,
-      verified: false,
+      verified: null,
       records: [],
       error: err instanceof Error ? err.message : "domains lookup failed",
     };
@@ -111,40 +168,11 @@ export async function sendResendEmail(opts: {
   subject: string;
   html?: string;
   text: string;
-  from?: string;
   headers?: Record<string, string>;
   tags?: Array<{ name: string; value: string }>;
-  /** When true, allow onboarding@resend.dev fallback (confirm mail only). */
-  allowOnboardingFallback?: boolean;
 }): Promise<ResendSendResult> {
   const key = resendApiKey();
-  if (!key) return { ok: false, error: "RESEND_API_KEY unset" };
-
-  let from = opts.from ?? digestFromAddress();
-  const usingCustom =
-    !from.includes("resend.dev") && !from.includes("onboarding@");
-  if (usingCustom) {
-    const status = await resendDomainStatus("palatkahomesreport.com");
-    if (!status.verified) {
-      if (opts.allowOnboardingFallback !== false) {
-        // Confirmations may fall back; weekly digests must pass allowOnboardingFallback: false.
-        if (opts.allowOnboardingFallback) {
-          from = ONBOARDING_FROM;
-        } else {
-          return {
-            ok: false,
-            error: "Sending domain palatkahomesreport.com is not verified in Resend",
-          };
-        }
-      } else {
-        return {
-          ok: false,
-          error: "Sending domain palatkahomesreport.com is not verified in Resend",
-        };
-      }
-    }
-  }
-
+  if (!key) return NO_KEY;
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -153,29 +181,22 @@ export async function sendResendEmail(opts: {
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        from,
+        ...opts,
+        from: digestFromAddress(),
         to: Array.isArray(opts.to) ? opts.to : [opts.to],
-        subject: opts.subject,
-        html: opts.html,
-        text: opts.text,
-        headers: opts.headers,
-        tags: opts.tags,
       }),
     });
-    const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
-    if (!res.ok) {
-      return { ok: false, error: body.message || `resend ${res.status}` };
-    }
+    if (!res.ok) return await failureFrom(res, "resend");
+    const body = (await res.json().catch(() => ({}))) as { id?: string };
     return { ok: true, id: body.id ?? null };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "resend failed" };
+    return networkFailure(err, "resend");
   }
 }
 
 /** Resend batch API — up to 100 emails per request (free-tier friendly). */
 export async function sendResendBatch(
   emails: Array<{
-    from: string;
     to: string[];
     subject: string;
     html: string;
@@ -183,10 +204,11 @@ export async function sendResendBatch(
     headers?: Record<string, string>;
     tags?: Array<{ name: string; value: string }>;
   }>,
-): Promise<{ ok: boolean; ids: Array<string | null>; error?: string }> {
+): Promise<{ ok: true; ids: Array<string | null> } | ResendFailure> {
   const key = resendApiKey();
-  if (!key) return { ok: false, ids: [], error: "RESEND_API_KEY unset" };
+  if (!key) return NO_KEY;
   if (!emails.length) return { ok: true, ids: [] };
+  const from = digestFromAddress();
   try {
     const res = await fetch("https://api.resend.com/emails/batch", {
       method: "POST",
@@ -194,22 +216,12 @@ export async function sendResendBatch(
         Authorization: `Bearer ${key}`,
         "content-type": "application/json",
       },
-      body: JSON.stringify(emails),
+      body: JSON.stringify(emails.map((e) => ({ ...e, from }))),
     });
-    const body = (await res.json().catch(() => ({}))) as {
-      data?: Array<{ id?: string }>;
-      message?: string;
-    };
-    if (!res.ok) {
-      return { ok: false, ids: [], error: body.message || `batch ${res.status}` };
-    }
-    const ids = (body.data ?? []).map((d) => d.id ?? null);
-    return { ok: true, ids };
+    if (!res.ok) return await failureFrom(res, "batch");
+    const body = (await res.json().catch(() => ({}))) as { data?: Array<{ id?: string }> };
+    return { ok: true, ids: (body.data ?? []).map((d) => d.id ?? null) };
   } catch (err) {
-    return {
-      ok: false,
-      ids: [],
-      error: err instanceof Error ? err.message : "batch failed",
-    };
+    return networkFailure(err, "batch");
   }
 }

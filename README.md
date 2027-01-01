@@ -31,8 +31,7 @@ Set these in the Vercel project if you want persistence, cron, and sign-in:
 | `ADMIN_EMAILS` | Recommended | Comma-separated emails allowed on `/admin`. If unset, any signed-in user can open it. |
 | `XAI_API_KEY` | Optional | Grok summaries of new source items. |
 | `RESEND_API_KEY` / `ALERT_EMAIL` | For form + scrape alerts | Email tip/file-alert submissions and scrape failures. Set `ALERT_EMAIL` to your inbox (e.g. seank19d@gmail.com). |
-| `RESEND_FROM` | Optional | Override From. Default `Palatka Homes Report <onboarding@resend.dev>` until the custom domain is verified on Resend. |
-| `RESEND_DIGEST_FROM` | For weekly digest | Preferred: `Palatka Homes Report <digest@palatkahomesreport.com>` after the domain is verified in Resend (SPF/DKIM/DMARC on Cloudflare DNS). |
+| `RESEND_DIGEST_FROM` | Optional | From address for every email the site sends. Default `Palatka Homes Report <digest@palatkahomesreport.com>`. The domain must be verified in the Resend account that owns `RESEND_API_KEY`; a sending-only key is fine. |
 | `VITE_PLAUSIBLE_DOMAIN` | Optional | Plausible analytics. |
 | `VITE_SOVRN_API_KEY` | Optional | Sovrn Commerce (vglnk) public client key. Built-in fallback is the live campaign key. |
 

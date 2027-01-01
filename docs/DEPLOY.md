@@ -24,7 +24,7 @@ Do not commit a `.env` file.
 | `ADMIN_EMAILS` | Recommended | Comma-separated emails allowed into `/admin`. If unset, **any signed-in user** can open the console (useful in preview). |
 | `RESEND_API_KEY` | Optional | Email on scrape failure + weekly digest / confirm mail. |
 | `ALERT_EMAIL` | Optional | Inbox for those alerts. |
-| `RESEND_DIGEST_FROM` | For weekly digest | e.g. `Palatka Homes Report <digest@palatkahomesreport.com>` after Resend domain verify. |
+| `RESEND_DIGEST_FROM` | Optional | From address for every email the site sends. Default `Palatka Homes Report <digest@palatkahomesreport.com>`. Its domain must be verified in Resend. |
 | `VITE_PLAUSIBLE_DOMAIN` | Optional | If set, loads Plausible on public pages. |
 | `VITE_SOVRN_API_KEY` | Optional | Sovrn Commerce (vglnk) public client key. Code falls back to the live campaign key. |
 

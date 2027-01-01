@@ -2,7 +2,11 @@ import { getSql } from "@/lib/db";
 import { normalizeEmail } from "@/lib/data/leads.server";
 import { hashIp, newDigestToken } from "@/lib/digest/tokens";
 import { SITE_URL } from "@/lib/seo";
-import { sendResendEmail } from "@/lib/digest/resend.server";
+import {
+  confirmFailureMessage,
+  describeResendFailure,
+  sendResendEmail,
+} from "@/lib/digest/resend.server";
 
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_MAX_PER_IP = 8;
@@ -104,20 +108,11 @@ export async function subscribeDigest(input: {
 <p><a href="${confirmUrl}">Confirm my email</a></p>
 <p style="color:#435a63;font-size:13px">If you did not request this, ignore this email.</p>`,
     tags: [{ name: "kind", value: "digest-confirm" }],
-    // Confirm mail may use onboarding@ until the custom domain verifies.
-    allowOnboardingFallback: true,
   });
 
   if (!mail.ok) {
-    console.error("[digest] confirm email failed", mail.error);
-    const domainHint =
-      /verify a domain|own email address/i.test(mail.error || "")
-        ? " Confirm mail needs a Resend-verified sending domain (palatkahomesreport.com) before it can reach addresses other than the Resend account owner."
-        : " Try again in a few minutes.";
-    return {
-      ok: false,
-      error: `Could not send the confirmation email.${domainHint}`,
-    };
+    console.error("[digest] confirm email failed", describeResendFailure(mail));
+    return { ok: false, error: confirmFailureMessage(mail) };
   }
 
   return { ok: true, alreadyConfirmed: false };
