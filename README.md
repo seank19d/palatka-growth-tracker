@@ -48,17 +48,18 @@ Schema and seed load automatically into PGLite. `npm run build` must succeed bef
 
 ## Cron
 
-`vercel.json` registers a once-daily job (Hobby plan limit):
+`vercel.json` registers two jobs. On the Hobby plan each one starts at some point within its hour:
 
 ```
-0 12 * * *  →  /api/cron/update
+0 12 * * *  →  /api/cron/update   (daily)
+0 13 * * 5  →  /api/cron/digest   (Fridays)
 ```
 
-The job writes What’s New when Palatka-area housing sources move. On **Fridays (UTC)** it also runs the weekly housing digest send (Hobby plan allows only one cron). A public page load will kick the same job if a check is more than 18 hours late. GitHub Actions is a backup only if `CRON_SECRET` is set on the repo.
+The job writes What’s New when Palatka-area housing sources move. On **Fridays from 12:00 UTC** it also sends the weekly housing digest. The Friday job runs the digest again, and only reaches confirmed readers who have not had that week's email. A public page load will kick the daily job if the last run started more than 26 hours ago. GitHub Actions is a backup only if `CRON_SECRET` is set on the repo.
 
 ### Weekly digest
 
 - Signup UI on home, What’s New, and the footer → double opt-in confirm email → Friday **news-only** digest from the past 7 days of reader-facing What’s New (no Amazon / affiliate / product links).
 - One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) plus a short “you signed up…” footer.
 - Admin preview / test send: `GET|POST /api/internal/digest-preview` with `Authorization: Bearer $CRON_SECRET`.
-- Dedicated `GET /api/cron/digest` also exists (same Bearer auth) if the plan later allows a second cron.
+- Each run logs `[digest] weekly result` with the number of people sent to.

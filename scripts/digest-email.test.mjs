@@ -149,10 +149,10 @@ test("signup / confirm / unsubscribe routes and migration exist", () => {
   assert.match(whats, /DigestSignupForm/);
 });
 
-test("daily cron piggybacks Friday digest; dedicated digest cron remains", () => {
-  const update = readFileSync(join(root, "src/routes/api/cron/update.ts"), "utf8");
-  assert.match(update, /isFridayUtc/);
-  assert.match(update, /sendWeeklyDigest/);
-  const vercel = readFileSync(join(root, "vercel.json"), "utf8");
-  assert.match(vercel, /\/api\/cron\/update/);
+test("the Friday digest has two scheduled attempts, daily job first", () => {
+  const { crons } = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
+  assert.deepEqual(crons, [
+    { path: "/api/cron/update", schedule: "0 12 * * *" },
+    { path: "/api/cron/digest", schedule: "0 13 * * 5" },
+  ]);
 });

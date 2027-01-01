@@ -68,11 +68,12 @@ export async function subscribeDigest(input: {
     return { ok: true, alreadyConfirmed: true };
   }
 
-  const confirmToken = newDigestToken();
+  // Keep a pending token, so the link in an earlier confirmation email still works.
+  const confirmToken =
+    (existing[0]?.status === "pending" && existing[0].confirm_token) || newDigestToken();
   const unsubscribeToken = newDigestToken();
 
   if (existing[0]) {
-    // Re-signup after pending or unsubscribed — refresh confirm token.
     await sql.query(
       `update digest_subscribers
        set status = 'pending',
@@ -114,6 +115,7 @@ export async function subscribeDigest(input: {
     console.error("[digest] confirm email failed", describeResendFailure(mail));
     return { ok: false, error: confirmFailureMessage(mail) };
   }
+  console.info("[digest] confirm email accepted", mail.id);
 
   return { ok: true, alreadyConfirmed: false };
 }
@@ -130,7 +132,8 @@ export async function confirmDigest(token: unknown): Promise<
     limit 1
   `;
   const row = rows[0];
-  if (!row) return { ok: false, error: "That confirmation link is invalid or already used." };
+  if (!row) return { ok: false, error: "That confirmation link is invalid or no longer active." };
+  // The token outlives the first visit: mail scanners and second clicks open the same link.
   if (row.status === "confirmed") return { ok: true, email: row.email };
   if (row.status === "unsubscribed") {
     return { ok: false, error: "This address was unsubscribed. Sign up again from the site." };
@@ -138,8 +141,7 @@ export async function confirmDigest(token: unknown): Promise<
   await sql.query(
     `update digest_subscribers
      set status = 'confirmed',
-         confirmed_at = now(),
-         confirm_token = null
+         confirmed_at = now()
      where id = $1`,
     [row.id],
   );

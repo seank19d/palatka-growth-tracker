@@ -4,9 +4,9 @@ Palatka Homes Report runs itself after deploy. There is no daily editorial queue
 
 ## Daily loop
 
-1. **Vercel Cron** (`0 12 * * *` UTC, 8:00 a.m. Eastern) hits `GET /api/cron/update`.
+1. **Vercel Cron** (`0 12 * * *` UTC, 7:00 a.m. Eastern in winter) hits `GET /api/cron/update`. On Fridays it also sends the weekly digest, and `0 13 * * 5` calls `GET /api/cron/digest` to reach anyone that run missed.
 2. **GitHub Actions** (`15 12 * * *` UTC) is a backup caller of the same endpoint (needs repo secret `CRON_SECRET`).
-3. If a check is more than 18 hours late, a public page load kicks the same job so a missed cron does not stall the file.
+3. If the last check started more than 26 hours ago, a public page load kicks the same job so a missed cron does not stall the file.
 4. The job fetches every enabled row in `sources` (one combined Google News RSS, Palatka Daily News, Putnam Planning, City of Palatka Planning, SJRWMD permitting portal). Requests to the same host are spaced; 429/503 responses retry with backoff and honor `Retry-After`. A failed fetch keeps the last good `source_items`.
 5. Housing-related items go into `source_items` and match known projects by name / case number.
 6. **Status can advance automatically** when source text clearly signals a later stage (rezoning approved → plat → construction → selling). Status never moves backward.

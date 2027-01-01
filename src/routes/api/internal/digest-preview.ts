@@ -48,7 +48,7 @@ async function handle(request: Request) {
   }
 
   if (body.testTo) {
-    const result = await sendWeeklyDigest({ testTo: body.testTo, force: true });
+    const result = await sendWeeklyDigest({ testTo: body.testTo });
     return new Response(JSON.stringify(result), {
       status: result.ok ? 200 : 500,
       headers: { "content-type": "application/json" },
