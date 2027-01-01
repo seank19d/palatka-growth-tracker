@@ -4,6 +4,7 @@ import {
   HeartPulse,
   GraduationCap,
   Home,
+  HousePlus,
   ShoppingBag,
   Trees,
   Truck,
@@ -22,6 +23,7 @@ const GLYPHS = {
   outdoors: Trees,
   "cost-of-living": CircleDollarSign,
   "homestead-exemption": ReceiptText,
+  "impact-fees": HousePlus,
   "local-tips": Coffee,
 } as const;
 

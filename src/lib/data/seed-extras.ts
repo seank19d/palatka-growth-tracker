@@ -1,6 +1,7 @@
 import { COLLECTION_NOW } from "./collection-homes";
 import { APPRAISER, HOMESTEAD_SHORT } from "./homestead";
 import { PRIMARY_SCHOOL_SHORT, SCHOOL_DISTRICT } from "./local-services";
+import { IMPACT_FEES_SHORT } from "./impact-fees";
 import { CLAY, FPL } from "./utility-contacts";
 import { WATER_PAUSE_SHORT } from "./water-pause";
 
@@ -394,21 +395,26 @@ export const SEED_FAQS: { question: string; answer: string; sortOrder: number }[
     sortOrder: 11,
   },
   {
+    question: "What are the impact fees for building a home in Putnam County?",
+    answer: `${IMPACT_FEES_SHORT} The county collects its fee when it issues the building permit. The building fees guide on this site lists each fee, plus well, septic and permit costs.`,
+    sortOrder: 12,
+  },
+  {
     question: "Which schools would we use?",
     answer:
       `It depends on the address. The Putnam County School District posts zoning maps, or you can call ${SCHOOL_DISTRICT.phone}. In Palatka, James A. Long and William D. Moseley teach kindergarten to 2nd grade, Palatka Intermediate has 3rd to 6th, and Palatka Jr.-Sr. High has 7th to 12th. ${PRIMARY_SCHOOL_SHORT}`,
-    sortOrder: 12,
+    sortOrder: 13,
   },
   {
     question: "How does this site stay updated?",
     answer:
       "County pages, water-management notices, and news feeds are checked on a schedule. New items must show positive Putnam County, Florida identification plus a housing signal before they can become public project pages. Auto-detected candidates stay quarantined until reviewed. If a check fails, the last good file stays on the site. The footer “report refreshed” date is not the same as every project’s source verification date.",
-    sortOrder: 13,
+    sortOrder: 14,
   },
   {
     question: "Are you the county or a realtor?",
     answer:
       "No. This is an independent public report and moving guide. It is not Putnam County, not the City of Palatka, not D.R. Horton, and not a brokerage. Sources are linked. If a county PDF and this page disagree, the county PDF wins.",
-    sortOrder: 14,
+    sortOrder: 15,
   },
 ];

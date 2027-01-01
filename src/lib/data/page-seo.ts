@@ -58,6 +58,11 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     description:
       "File for homestead in Putnam County, FL by March 1. See the bigger 2027 exemption, what changes for people new to Florida, and where to apply in Palatka.",
   },
+  "impact-fees": {
+    title: "Putnam County, FL impact fees: cost to build a home",
+    description:
+      "A new house outside city limits owes $7,711 in Putnam County impact fees. See mobile home rates, City of Palatka fees, and permit, well and septic costs.",
+  },
 };
 
 export const PROJECT_SEO: Record<string, PageSeo> = {

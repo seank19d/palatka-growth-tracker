@@ -673,6 +673,33 @@ export const SEED_UPDATES: {
       "City hearing notice, Palatka Daily News, Dec 31, 2026 — https://www.palatkadailynews.com/articles/legal-notices/putnam-legal-notices-123126/",
     createdAt: "2026-12-31T14:02:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "FPL’s new rates started January 1",
+    body: "FPL puts a typical home bill at $141.87 a month for 1,000 kilowatt-hours, up from $136.64. Local taxes and fees are extra. The increase includes $3.48 a month through December 2027 for Hurricane Isaias costs. Clay Electric bills its members separately, and we found no January change to its home rates. The street decides which company you have.",
+    kind: "whats_new",
+    sourceLabel:
+      "FPL 2027 rates; December bill from News 6 Orlando, Dec 15, 2026 — https://www.fpl.com/rates.html",
+    createdAt: "2027-01-01T14:00:00.000Z",
+  },
+  {
+    projectSlug: null,
+    title: "New guide: the fees for building a home in Putnam County",
+    body: "A new house outside city limits owes the county $7,711 in impact fees, and a mobile home owes $4,394. The county collects the money when it issues the building permit. These fees are not new, but this site had not covered them. The guide also lists the City of Palatka’s own fees and what well, septic and building permits cost.",
+    kind: "whats_new",
+    sourceLabel:
+      "Putnam County impact fee notice — https://www.putnam-fl.gov/2025/09/18/impact-fee-notice/",
+    createdAt: "2027-01-01T14:01:00.000Z",
+  },
+  {
+    projectSlug: "collection-at-palatka",
+    title: "The Collection lists a fourth move-in home: 1202 S 12th St, $281,990",
+    body: "It has 4 bedrooms, 2.5 baths and 1,965 sq ft, with move-in estimated for April. It costs $4,000 less than 1208 S 12th St, which has the same floor plan and a March estimate. The two Mango Dr homes are still $252,888 and $270,990.",
+    kind: "whats_new",
+    sourceLabel:
+      "Century Complete — 1202 S 12th St — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0019-1202-s-12th-st/",
+    createdAt: "2027-01-01T14:02:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

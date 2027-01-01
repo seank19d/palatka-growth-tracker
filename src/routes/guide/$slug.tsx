@@ -8,9 +8,11 @@ import { JsonLd } from "@/components/json-ld";
 import { formatDateShort, slugId } from "@/lib/format";
 import { External, GuideAnswers, LINK } from "@/components/guide/answers";
 import { HomesteadFiling } from "@/components/guide/homestead-answers";
+import { ImpactFeeTables } from "@/components/guide/impact-fee-tables";
 import { UtilityContacts, UtilityFaq } from "@/components/guide/utility-answers";
 import { fetchGuidePage } from "@/lib/data/api";
 import { HOMESTEAD_FAQS, HOMESTEAD_SOURCES } from "@/lib/data/homestead";
+import { IMPACT_FEE_FAQS, IMPACT_FEE_SOURCES } from "@/lib/data/impact-fees";
 import { GUIDE_SOURCES } from "@/lib/data/local-services";
 import { GUIDE_SEO } from "@/lib/data/page-seo";
 import { UTILITY_FAQS } from "@/lib/data/utility-contacts";
@@ -60,6 +62,12 @@ function GuidePage() {
     ...(page.slug === "utilities"
       ? [{ id: "utility-contacts", label: "Phone numbers and office hours" }]
       : []),
+    ...(page.slug === "impact-fees"
+      ? [
+          { id: "county-impact-fees", label: "What the county charges" },
+          { id: "city-impact-fees", label: "What the City of Palatka charges" },
+        ]
+      : []),
     ...sections.flatMap((s) => (s.heading ? [{ id: slugId(s.heading), label: s.heading }] : [])),
     ...(page.slug === "utilities" ? [{ id: "utility-faq", label: "Common questions" }] : []),
     ...(page.slug === "homestead-exemption"
@@ -68,6 +76,7 @@ function GuidePage() {
           { id: "homestead-faq", label: "Common questions" },
         ]
       : []),
+    ...(page.slug === "impact-fees" ? [{ id: "impact-fees-faq", label: "Common questions" }] : []),
   ];
   return (
     <main>
@@ -91,6 +100,7 @@ function GuidePage() {
           },
           ...(page.slug === "utilities" ? [faqJsonLd([...UTILITY_FAQS])] : []),
           ...(page.slug === "homestead-exemption" ? [faqJsonLd([...HOMESTEAD_FAQS])] : []),
+          ...(page.slug === "impact-fees" ? [faqJsonLd([...IMPACT_FEE_FAQS])] : []),
         ]}
       />
       <PageHead>
@@ -123,7 +133,10 @@ function GuidePage() {
         }
       >
         {page.slug === "utilities" ? <UtilityContacts /> : null}
-        <div className={page.slug === "utilities" ? "mt-12" : undefined}>
+        {page.slug === "impact-fees" ? <ImpactFeeTables /> : null}
+        <div
+          className={page.slug === "utilities" || page.slug === "impact-fees" ? "mt-12" : undefined}
+        >
           <GuideProse sections={sections} />
         </div>
         {sources ? (
@@ -146,6 +159,9 @@ function GuidePage() {
             <HomesteadFiling />
             <GuideAnswers id="homestead-faq" faqs={HOMESTEAD_FAQS} sources={HOMESTEAD_SOURCES} />
           </>
+        ) : null}
+        {page.slug === "impact-fees" ? (
+          <GuideAnswers id="impact-fees-faq" faqs={IMPACT_FEE_FAQS} sources={IMPACT_FEE_SOURCES} />
         ) : null}
         <div className="mt-12">
           <ProductBlock products={products} />
@@ -228,6 +244,10 @@ function GuidePage() {
                 Buying a main home?{" "}
                 <Link to="/guide/$slug" params={{ slug: "homestead-exemption" }} className={LINK}>
                   Homestead exemption guide
+                </Link>
+                . Building on your own lot?{" "}
+                <Link to="/guide/$slug" params={{ slug: "impact-fees" }} className={LINK}>
+                  Building fees guide
                 </Link>
                 . Street-level electric and water?{" "}
                 <Link

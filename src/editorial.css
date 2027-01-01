@@ -681,6 +681,36 @@ a:hover > .more-link svg,
   line-height: 1.65;
 }
 
+.fee-table {
+  width: 100%;
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+  font-size: var(--text-lg);
+}
+.fee-table :is(th, td) {
+  padding: 0.7rem 0 0.7rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.fee-table tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.fee-table thead th {
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+.fee-table tbody th {
+  font-weight: 400;
+}
+.fee-table tfoot :is(th, td) {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
 .lede {
   max-width: 44rem;
   margin-top: 1rem;

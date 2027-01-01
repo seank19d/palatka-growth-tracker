@@ -83,6 +83,15 @@ export const GUIDE_SOURCES: Record<string, readonly Source[]> = {
   ],
   "cost-of-living": [
     ...MARKET_SOURCES,
+    { label: "FPL: 2027 rates", url: "https://www.fpl.com/rates.html" },
+    {
+      label: "Clay Electric: May 2026 bill notice",
+      url: "https://www.clayelectric.com/power-cost-adjustment-increase-beginning-june-bills",
+    },
+    {
+      label: "Putnam County: impact fee notice",
+      url: "https://www.putnam-fl.gov/2025/09/18/impact-fee-notice/",
+    },
     {
       label: "VISIT FLORIDA: distances from Palatka",
       url: "https://www.visitflorida.com/places-to-go/northeast/palatka/",
