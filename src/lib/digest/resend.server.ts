@@ -27,12 +27,24 @@ export function describeResendFailure(f: Omit<ResendFailure, "ok">): string {
   return `[${f.errorName}${f.status ? ` ${f.status}` : ""}] ${f.error}`;
 }
 
+type Failure = Omit<ResendFailure, "ok">;
+
+/** Worth trying again shortly: no answer, rate limited, or Resend itself is failing. */
+export function isTemporaryFailure(f: Failure): boolean {
+  if (f.status === null) return f.errorName === "network_error";
+  return f.status === 429 || f.status >= 500;
+}
+
+/** Resend answered and did not take the email. False when it may have gone out anyway. */
+export function wasRefused(f: Failure): boolean {
+  if (f.status === null) return f.errorName !== "network_error";
+  return f.status < 500 && f.status !== 409;
+}
+
 /** What to tell someone whose confirmation email could not be sent. */
 export function confirmFailureMessage(f: Omit<ResendFailure, "ok">): string {
   const lead = "Could not send the confirmation email.";
-  const temporary =
-    f.status === null ? f.errorName === "network_error" : f.status === 429 || f.status >= 500;
-  if (temporary) return `${lead} Try again in a few minutes.`;
+  if (isTemporaryFailure(f)) return `${lead} Try again in a few minutes.`;
   if (f.status === 422 && f.errorName !== "invalid_from_address")
     return `${lead} Check the address and try again.`;
   return `${lead} The problem is with our email setup, not your address. Please try again later.`;
@@ -170,7 +182,10 @@ export async function sendResendEmail(opts: {
   text: string;
   headers?: Record<string, string>;
   tags?: Array<{ name: string; value: string }>;
+  /** Resend ignores a repeat of the same key for 24 hours. */
+  idempotencyKey?: string;
 }): Promise<ResendSendResult> {
+  const { idempotencyKey, ...email } = opts;
   const key = resendApiKey();
   if (!key) return NO_KEY;
   try {
@@ -179,9 +194,10 @@ export async function sendResendEmail(opts: {
       headers: {
         Authorization: `Bearer ${key}`,
         "content-type": "application/json",
+        ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       },
       body: JSON.stringify({
-        ...opts,
+        ...email,
         from: digestFromAddress(),
         to: Array.isArray(opts.to) ? opts.to : [opts.to],
       }),
@@ -204,6 +220,7 @@ export async function sendResendBatch(
     headers?: Record<string, string>;
     tags?: Array<{ name: string; value: string }>;
   }>,
+  idempotencyKey?: string,
 ): Promise<{ ok: true; ids: Array<string | null> } | ResendFailure> {
   const key = resendApiKey();
   if (!key) return NO_KEY;
@@ -215,6 +232,7 @@ export async function sendResendBatch(
       headers: {
         Authorization: `Bearer ${key}`,
         "content-type": "application/json",
+        ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       },
       body: JSON.stringify(emails.map((e) => ({ ...e, from }))),
     });

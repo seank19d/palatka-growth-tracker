@@ -9,11 +9,12 @@ async function handle(request: Request) {
       const ct = request.headers.get("content-type") || "";
       if (ct.includes("application/json")) {
         const body = (await request.json()) as { token?: string };
-        token = body.token ?? token;
+        token = token || body.token || null;
       } else {
         const form = await request.formData();
-        token = String(form.get("token") ?? form.get("List-Unsubscribe") ?? token ?? "");
-        // Some MUAs POST List-Unsubscribe=One-Click with token only in URL.
+        // One-click clients post "List-Unsubscribe=One-Click"; the token is only in the URL.
+        const field = form.get("token");
+        token = token || (typeof field === "string" ? field : null);
       }
     } catch {
       /* URL token still used */

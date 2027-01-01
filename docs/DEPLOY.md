@@ -32,10 +32,11 @@ Vercel Analytics can be enabled on the project in the Vercel UI; no code change 
 
 ## Cron
 
-`vercel.json` registers a once-daily job (Vercel Hobby allows one run per day):
+`vercel.json` registers a daily job and a Friday digest job:
 
 ```
 0 12 * * *  →  /api/cron/update
+0 13 * * 5  →  /api/cron/digest
 ```
 
 Until cron is live, use the admin **Force source refresh** button.

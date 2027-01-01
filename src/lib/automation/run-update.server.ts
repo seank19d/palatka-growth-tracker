@@ -3,6 +3,7 @@ import { dbSource, getSql } from "@/lib/db";
 import { ensureSeeded } from "@/lib/data/ensure-seeded.server";
 import { VOICE_CARD_BY_SLUG } from "@/lib/data/voice-card-summaries";
 import { notifyInbox } from "@/lib/notify.server";
+import { SITE_URL } from "@/lib/seo";
 import { STATUS_RANK, inferStatus } from "@/lib/automation/status-infer";
 import {
   hasConfirmedFloridaHousingSignal,
@@ -272,6 +273,9 @@ async function publishDigests(
   return summarized;
 }
 
+/** Longer than the gap between two on-time daily runs, which can be up to 25 hours on Hobby. */
+const STALE_AFTER_MS = 26 * 60 * 60 * 1000;
+
 /** Fire-and-forget: if the daily job is stale, start a new serverless invocation. */
 export function kickStaleTrackerUpdate(): void {
   if (dbSource !== "neon") return;
@@ -293,14 +297,10 @@ export function kickStaleTrackerUpdate(): void {
       if (last) {
         const age = Date.now() - new Date(last.started_at).getTime();
         if (last.status === "running" && age < 25 * 60 * 1000) return;
-        if (last.status !== "running" && age < 18 * 60 * 60 * 1000) return;
+        if (last.status !== "running" && age < STALE_AFTER_MS) return;
       }
-      const raw =
-        process.env.VERCEL_PROJECT_PRODUCTION_URL ||
-        process.env.VERCEL_URL ||
-        "www.palatkahomesreport.com";
-      const host = raw.replace(/^https?:\/\//, "");
-      await fetch(`https://${host}/api/cron/update`, {
+      // The www host exactly: the bare domain redirects, and fetch drops the secret on the way.
+      await fetch(`${SITE_URL}/api/cron/update`, {
         headers: { Authorization: `Bearer ${secret}` },
       });
     } catch {

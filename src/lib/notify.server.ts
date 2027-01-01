@@ -8,5 +8,6 @@ export async function notifyInbox(subject: string, text: string): Promise<void> 
     return;
   }
   const mail = await sendResendEmail({ to, subject, text });
-  if (!mail.ok) console.error("[notify] email failed", describeResendFailure(mail));
+  if (mail.ok) console.info("[notify] email accepted", mail.id);
+  else console.error("[notify] email failed", describeResendFailure(mail));
 }

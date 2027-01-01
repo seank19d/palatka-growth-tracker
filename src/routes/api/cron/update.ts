@@ -11,12 +11,13 @@ async function handle(request: Request) {
   const { runTrackerUpdate } = await import("@/lib/automation/run-update.server");
   const result = await runTrackerUpdate();
 
-  // Hobby plan allows one Vercel cron: piggyback the Friday digest on the daily job.
+  // First attempt at the Friday digest. /api/cron/digest retries it an hour later.
   let digest: unknown = null;
   try {
-    const { isFridayUtc, sendWeeklyDigest } = await import("@/lib/digest/send.server");
-    if (isFridayUtc()) {
+    const { isDigestTime, sendWeeklyDigest } = await import("@/lib/digest/send.server");
+    if (isDigestTime()) {
       digest = await sendWeeklyDigest();
+      console.info("[digest] weekly result", JSON.stringify(digest));
     }
   } catch (err) {
     console.error("[cron] digest piggyback failed", err);

@@ -4,7 +4,8 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/digest/unsubscribed")({
   validateSearch: (search: Record<string, unknown>) => ({
-    ok: search.ok === "1" || search.ok === true,
+    // The router parses ?ok=1 as a number.
+    ok: search.ok === true || String(search.ok) === "1",
     error: typeof search.error === "string" ? search.error : "",
   }),
   head: () =>

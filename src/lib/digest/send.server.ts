@@ -8,16 +8,19 @@ import {
 } from "@/lib/digest/build";
 import {
   describeResendFailure,
+  isTemporaryFailure,
   resendDomainStatus,
   sendResendBatch,
   sendResendEmail,
+  wasRefused,
 } from "@/lib/digest/resend.server";
 import { listConfirmedSubscribers } from "@/lib/digest/subscribers.server";
 import { shouldHideAutomatedUpdate, withoutRepeats } from "@/lib/data/updates-public";
-import { digestWeekKey } from "@/lib/digest/tokens";
+import { digestWeekKey, hashIp } from "@/lib/digest/tokens";
 import { SITE_URL } from "@/lib/seo";
 
 const BATCH_SIZE = 100; // Resend batch max / free-tier daily ceiling
+const RETRY_DELAY_MS = 1500;
 
 export type DigestSendResult = {
   ok: boolean;
@@ -94,42 +97,51 @@ export async function previewDigest(days = 7): Promise<{
   };
 }
 
+type Recipient = { id: number; email: string; unsubscribe_token: string };
+
+/** The unsubscribe link in the email, and the address mail apps post one-click requests to. */
+export function unsubscribeUrls(token: string): { page: string; oneClick: string } {
+  const query = `?token=${encodeURIComponent(token)}`;
+  return {
+    page: `${SITE_URL}/digest/unsubscribe${query}`,
+    oneClick: `${SITE_URL}/api/digest/unsubscribe${query}`,
+  };
+}
+
+function digestEmail(r: Recipient, items: DigestItem[], subject: string, weekKey: string) {
+  const { page, oneClick } = unsubscribeUrls(r.unsubscribe_token);
+  const content = { items, weekLabel: weekKey, unsubscribeUrl: page };
+  return {
+    to: [r.email],
+    subject,
+    html: renderDigestHtml(content),
+    text: renderDigestText(content),
+    headers: {
+      "List-Unsubscribe": `<${oneClick}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+    tags: [
+      { name: "kind", value: "digest-weekly" },
+      { name: "week", value: weekKey },
+    ],
+  };
+}
+
 /**
- * Weekly digest send. Idempotent per ISO week_key.
- * Skips (ok:true, skipped:true) when nothing new or sending domain unverified —
- * never double-sends. News-only body (no Amazon / affiliate / postal address).
+ * Weekly digest send: news only, confirmed subscribers only. Safe to call again in the same week.
+ * Each address is claimed in digest_send_recipients before its email goes out, and a claim is
+ * released only when Resend definitely refused the email. So a retry reaches whoever was missed
+ * and nobody gets the same week twice, even if two runs overlap.
  */
 export async function sendWeeklyDigest(opts?: {
-  force?: boolean;
-  /** Override recipients (admin test). Still records under week_key + "-test" if test. */
+  /** Send one copy to this address only, without touching the weekly record. */
   testTo?: string;
   days?: number;
 }): Promise<DigestSendResult> {
-  const weekKey = opts?.testTo ? `${digestWeekKey()}-test` : digestWeekKey();
-  const sql = await getSql();
-
-  const existing = await sql<{ id: number; skipped_reason: string | null }>`
-    select id, skipped_reason from digest_sends where week_key = ${weekKey} limit 1
-  `;
-  if (existing[0] && !opts?.force) {
-    const prior = existing[0].skipped_reason || "";
-    // Config skips from older builds should not permanently block the week.
-    if (prior === "missing_mailing_address" || prior === "domain_unverified") {
-      await sql.query(`delete from digest_sends where id = $1`, [existing[0].id]);
-    } else {
-      return {
-        ok: true,
-        weekKey,
-        skipped: true,
-        reason: existing[0].skipped_reason || "already_sent",
-        recipientCount: 0,
-      };
-    }
-  }
+  const weekKey = digestWeekKey();
 
   const domain = await resendDomainStatus("palatkahomesreport.com");
   if (domain.verified === false) {
-    // Config gate — do not persist so retries work after DNS verifies.
     console.warn(
       "[digest] palatkahomesreport.com is not verified in Resend — skipping weekly send (no unverified-domain sends).",
     );
@@ -137,199 +149,125 @@ export async function sendWeeklyDigest(opts?: {
   }
 
   const items = await loadDigestItemsSince(opts?.days ?? 7);
-  if (!items.length) {
-    await recordSkip(sql, weekKey, "no_new_items", 0);
-    return { ok: true, weekKey, skipped: true, reason: "no_new_items", itemCount: 0 };
-  }
-
+  const itemCount = items.length;
+  if (!itemCount) return { ok: true, weekKey, skipped: true, reason: "no_new_items", itemCount };
   const subject = digestSubject(items, weekKey);
 
-  type Recipient = { id: number; email: string; unsubscribe_token: string };
-  let recipients: Recipient[];
   if (opts?.testTo) {
-    recipients = [
-      {
-        id: 0,
-        email: opts.testTo,
-        unsubscribe_token: "TEST",
-      },
-    ];
-  } else {
-    recipients = await listConfirmedSubscribers();
+    const r = { id: 0, email: opts.testTo, unsubscribe_token: "TEST" };
+    const mail = await sendResendEmail(digestEmail(r, items, subject, `${weekKey}-test`));
+    return mail.ok
+      ? { ok: true, weekKey, itemCount, recipientCount: 1 }
+      : { ok: false, weekKey, itemCount, recipientCount: 0, error: describeResendFailure(mail) };
   }
 
-  if (!recipients.length) {
-    await recordSkip(sql, weekKey, "no_recipients", items.length);
-    return {
-      ok: true,
-      weekKey,
-      skipped: true,
-      reason: "no_recipients",
-      itemCount: items.length,
-    };
+  const confirmed = await listConfirmedSubscribers();
+  if (!confirmed.length) {
+    return { ok: true, weekKey, skipped: true, reason: "no_recipients", itemCount };
   }
 
-  // Insert send header first (unique week_key) — concurrent cron loses the race safely.
-  let sendId: number;
-  try {
-    if (existing[0] && opts?.force) {
-      await sql.query(`delete from digest_sends where id = $1`, [existing[0].id]);
-    }
-    const inserted = await sql<{ id: number }>`
-      insert into digest_sends (week_key, subject, item_count, recipient_count)
-      values (${weekKey}, ${subject}, ${items.length}, ${recipients.length})
-      returning id
-    `;
-    sendId = inserted[0]!.id;
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (/unique|duplicate/i.test(msg)) {
-      return { ok: true, weekKey, skipped: true, reason: "already_sent" };
-    }
-    return { ok: false, weekKey, error: msg };
-  }
+  const sql = await getSql();
+  const header = await sql<{ id: number }>`
+    insert into digest_sends (week_key, subject, item_count)
+    values (${weekKey}, ${subject}, ${itemCount})
+    on conflict (week_key) do update
+      set skipped_reason = null,
+          subject = case when digest_sends.skipped_reason is null
+                         then digest_sends.subject else excluded.subject end,
+          item_count = case when digest_sends.skipped_reason is null
+                            then digest_sends.item_count else excluded.item_count end
+    returning id
+  `;
+  const sendId = header[0]!.id;
 
   let sent = 0;
+  let claimedCount = 0;
   let lastError = "";
-  for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
-    const chunk = recipients.slice(i, i + BATCH_SIZE);
-    const payloads = chunk.map((r) => {
-      const unsubPage =
-        r.unsubscribe_token === "TEST"
-          ? `${SITE_URL}/digest/unsubscribe`
-          : `${SITE_URL}/digest/unsubscribe?token=${encodeURIComponent(r.unsubscribe_token)}`;
-      const unsubApi =
-        r.unsubscribe_token === "TEST"
-          ? `${SITE_URL}/api/digest/unsubscribe`
-          : `${SITE_URL}/api/digest/unsubscribe?token=${encodeURIComponent(r.unsubscribe_token)}`;
-      return {
-        to: [r.email],
-        subject,
-        html: renderDigestHtml({
-          items,
-          weekLabel: weekKey,
-          unsubscribeUrl: unsubPage,
-        }),
-        text: renderDigestText({
-          items,
-          weekLabel: weekKey,
-          unsubscribeUrl: unsubPage,
-        }),
-        headers: {
-          "List-Unsubscribe": `<${unsubApi}>`,
-          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-        },
-        tags: [
-          { name: "kind", value: "digest-weekly" },
-          { name: "week", value: weekKey },
-        ],
-      };
-    });
+  const release = (ids: number[]) =>
+    sql.query(
+      `delete from digest_send_recipients where send_id = $1 and subscriber_id = any($2::int[])`,
+      [sendId, ids],
+    );
+  const markSent = (r: Recipient, resendId: string | null) =>
+    sql.query(
+      `update digest_send_recipients set resend_id = $3 where send_id = $1 and subscriber_id = $2`,
+      [sendId, r.id, resendId],
+    );
 
-    // Prefer batch; fall back to single sends if batch fails.
-    const batch = await sendResendBatch(payloads);
+  for (let i = 0; i < confirmed.length; i += BATCH_SIZE) {
+    const ids = confirmed.slice(i, i + BATCH_SIZE).map((r) => r.id);
+    const claimed = await sql.query<Recipient>(
+      `with claims as (
+         insert into digest_send_recipients (send_id, subscriber_id, email)
+         select $1, id, email from digest_subscribers
+         where id = any($2::int[]) and status = 'confirmed'
+         on conflict (send_id, subscriber_id) do nothing
+         returning subscriber_id
+       )
+       select s.id, s.email, s.unsubscribe_token
+       from digest_subscribers s join claims c on c.subscriber_id = s.id
+       order by s.id`,
+      [sendId, ids],
+    );
+    if (!claimed.length) continue;
+    claimedCount += claimed.length;
+
+    const emails = claimed.map((r) => digestEmail(r, items, subject, weekKey));
+    const key = `digest/${weekKey}/${claimed.map((r) => r.id).join("-")}`;
+    const batchKey = key.length > 200 ? `digest/${weekKey}/${hashIp(key)}` : key;
+    let batch = await sendResendBatch(emails, batchKey);
+    if (!batch.ok && isTemporaryFailure(batch)) {
+      console.warn("[digest] batch failed, retrying once", describeResendFailure(batch));
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+      batch = await sendResendBatch(emails, batchKey);
+    }
+
     if (batch.ok) {
-      for (let j = 0; j < chunk.length; j++) {
-        const r = chunk[j]!;
-        if (r.id > 0) {
-          await sql.query(
-            `insert into digest_send_recipients (send_id, subscriber_id, email, resend_id)
-             values ($1,$2,$3,$4)
-             on conflict (send_id, subscriber_id) do nothing`,
-            [sendId, r.id, r.email, batch.ids[j] ?? null],
-          );
-        }
+      for (const [j, r] of claimed.entries()) await markSent(r, batch.ids[j] ?? null);
+      sent += claimed.length;
+      continue;
+    }
+
+    lastError = describeResendFailure(batch);
+    console.error("[digest] batch failed", lastError);
+    // No clear answer from Resend: the emails may have gone out, so keep the claims.
+    if (!wasRefused(batch)) continue;
+    // One bad address makes Resend refuse the whole batch, so try each person alone.
+    if (batch.status !== 400 && batch.status !== 422) {
+      await release(claimed.map((r) => r.id));
+      continue;
+    }
+    for (const [j, r] of claimed.entries()) {
+      const one = await sendResendEmail({
+        ...emails[j]!,
+        idempotencyKey: `digest/${weekKey}/single/${r.id}`,
+      });
+      if (one.ok) {
+        await markSent(r, one.id);
         sent += 1;
-      }
-    } else {
-      console.warn("[digest] batch failed, falling back to singles", describeResendFailure(batch));
-      for (const r of chunk) {
-        const unsubPage =
-          r.unsubscribe_token === "TEST"
-            ? `${SITE_URL}/digest/unsubscribe`
-            : `${SITE_URL}/digest/unsubscribe?token=${encodeURIComponent(r.unsubscribe_token)}`;
-        const unsubApi =
-          r.unsubscribe_token === "TEST"
-            ? `${SITE_URL}/api/digest/unsubscribe`
-            : `${SITE_URL}/api/digest/unsubscribe?token=${encodeURIComponent(r.unsubscribe_token)}`;
-        const one = await sendResendEmail({
-          to: r.email,
-          subject,
-          html: renderDigestHtml({
-            items,
-            weekLabel: weekKey,
-            unsubscribeUrl: unsubPage,
-          }),
-          text: renderDigestText({
-            items,
-            weekLabel: weekKey,
-            unsubscribeUrl: unsubPage,
-          }),
-          headers: {
-            "List-Unsubscribe": `<${unsubApi}>`,
-            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-          },
-          tags: [
-            { name: "kind", value: "digest-weekly" },
-            { name: "week", value: weekKey },
-          ],
-        });
-        if (one.ok) {
-          if (r.id > 0) {
-            await sql.query(
-              `insert into digest_send_recipients (send_id, subscriber_id, email, resend_id)
-               values ($1,$2,$3,$4)
-               on conflict (send_id, subscriber_id) do nothing`,
-              [sendId, r.id, r.email, one.id],
-            );
-          }
-          sent += 1;
-        } else {
-          lastError = describeResendFailure(one);
-          console.error("[digest] single send failed", r.email, lastError);
-        }
+      } else {
+        lastError = describeResendFailure(one);
+        console.error("[digest] single send failed, subscriber", r.id, lastError);
+        if (wasRefused(one)) await release([r.id]);
       }
     }
-  }
-
-  if (!sent) {
-    // Nothing went out, so free the week for a retry instead of recording it as sent.
-    await sql.query(`delete from digest_sends where id = $1`, [sendId]);
-    return { ok: false, weekKey, itemCount: items.length, recipientCount: 0, error: lastError };
   }
 
   await sql.query(
-    `update digest_sends set recipient_count = $2 where id = $1`,
-    [sendId, sent],
+    `update digest_sends
+     set recipient_count = (select count(*) from digest_send_recipients where send_id = $1)
+     where id = $1`,
+    [sendId],
   );
 
-  return {
-    ok: true,
-    weekKey,
-    itemCount: items.length,
-    recipientCount: sent,
-  };
-}
-
-async function recordSkip(
-  sql: Awaited<ReturnType<typeof getSql>>,
-  weekKey: string,
-  reason: string,
-  itemCount: number,
-) {
-  try {
-    await sql.query(
-      `insert into digest_sends (week_key, subject, item_count, recipient_count, skipped_reason)
-       values ($1, $2, $3, 0, $4)
-       on conflict (week_key) do nothing`,
-      [weekKey, `skipped:${reason}`, itemCount, reason],
-    );
-  } catch (err) {
-    console.warn("[digest] recordSkip failed", err);
+  if (!claimedCount) {
+    return { ok: true, weekKey, skipped: true, reason: "already_sent", itemCount };
   }
+  if (sent === claimedCount) return { ok: true, weekKey, itemCount, recipientCount: sent };
+  return { ok: false, weekKey, itemCount, recipientCount: sent, error: lastError };
 }
 
-/** True when UTC day is Friday — used by the daily cron piggyback (Hobby: 1 cron). */
-export function isFridayUtc(d = new Date()): boolean {
-  return d.getUTCDay() === 5;
+/** Friday from 12:00 UTC (7 a.m. Eastern in winter), so an overnight job run never sends early. */
+export function isDigestTime(d = new Date()): boolean {
+  return d.getUTCDay() === 5 && d.getUTCHours() >= 12;
 }
