@@ -2,6 +2,7 @@ import * as cheerio from "cheerio";
 import { dbSource, getSql } from "@/lib/db";
 import { ensureSeeded } from "@/lib/data/ensure-seeded.server";
 import { VOICE_CARD_BY_SLUG } from "@/lib/data/voice-card-summaries";
+import { notifyInbox } from "@/lib/notify.server";
 import { STATUS_RANK, inferStatus } from "@/lib/automation/status-infer";
 import {
   hasConfirmedFloridaHousingSignal,
@@ -19,6 +20,8 @@ import {
   AUTOMATED_DIGEST_LABEL,
   headlineAlreadyInCurated,
 } from "@/lib/data/updates-public";
+
+const ALERT_SUBJECT = "Palatka Homes Report job needs a look";
 
 type SourceRow = {
   id: number;
@@ -123,29 +126,6 @@ async function chatComplete(prompt: string): Promise<string | null> {
     return null;
   } finally {
     clearTimeout(t);
-  }
-}
-
-async function maybeAlert(message: string) {
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.ALERT_EMAIL;
-  if (!key || !to) return;
-  try {
-    await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "Palatka Homes Report <onboarding@resend.dev>",
-        to: [to],
-        subject: "Palatka Homes Report job needs a look",
-        text: message,
-      }),
-    });
-  } catch {
-    /* ignore alert failures */
   }
 }
 
@@ -585,7 +565,7 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
       );
     }
     // Rate-limit leftovers after retries do not page — next cron can recover.
-    if (shouldAlertOnSourceErrors(errors)) await maybeAlert(summary);
+    if (shouldAlertOnSourceErrors(errors)) await notifyInbox(ALERT_SUBJECT, summary);
     return { ok: true, summary };
   } catch (err) {
     const message = err instanceof Error ? err.message : "unknown error";
@@ -595,7 +575,7 @@ export async function runTrackerUpdate(): Promise<{ ok: boolean; summary: string
         [message, jobId],
       );
     }
-    await maybeAlert(message);
+    await notifyInbox(ALERT_SUBJECT, message);
     return { ok: false, summary: message };
   }
 }

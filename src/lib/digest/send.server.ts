@@ -7,7 +7,7 @@ import {
   type DigestItem,
 } from "@/lib/digest/build";
 import {
-  digestFromAddress,
+  describeResendFailure,
   resendDomainStatus,
   sendResendBatch,
   sendResendEmail,
@@ -68,7 +68,7 @@ export async function previewDigest(days = 7): Promise<{
   items: DigestItem[];
   html: string;
   text: string;
-  domainVerified: boolean;
+  domainVerified: boolean | null;
 }> {
   const weekKey = digestWeekKey();
   const items = await loadDigestItemsSince(days);
@@ -128,25 +128,12 @@ export async function sendWeeklyDigest(opts?: {
   }
 
   const domain = await resendDomainStatus("palatkahomesreport.com");
-  const testViaOnboarding = Boolean(opts?.testTo) && !domain.verified;
-  if (!domain.verified && !testViaOnboarding) {
+  if (domain.verified === false) {
     // Config gate — do not persist so retries work after DNS verifies.
     console.warn(
       "[digest] palatkahomesreport.com is not verified in Resend — skipping weekly send (no unverified-domain sends).",
-      domain.error || "",
     );
-    return {
-      ok: true,
-      weekKey,
-      skipped: true,
-      reason: "domain_unverified",
-      error: domain.error,
-    };
-  }
-  if (testViaOnboarding) {
-    console.warn(
-      "[digest] domain unverified — admin test send will use onboarding@resend.dev only (not the custom From).",
-    );
+    return { ok: true, weekKey, skipped: true, reason: "domain_unverified" };
   }
 
   const items = await loadDigestItemsSince(opts?.days ?? 7);
@@ -156,9 +143,6 @@ export async function sendWeeklyDigest(opts?: {
   }
 
   const subject = digestSubject(items, weekKey);
-  const from = testViaOnboarding
-    ? "Palatka Homes Report <onboarding@resend.dev>"
-    : digestFromAddress();
 
   type Recipient = { id: number; email: string; unsubscribe_token: string };
   let recipients: Recipient[];
@@ -206,6 +190,7 @@ export async function sendWeeklyDigest(opts?: {
   }
 
   let sent = 0;
+  let lastError = "";
   for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
     const chunk = recipients.slice(i, i + BATCH_SIZE);
     const payloads = chunk.map((r) => {
@@ -218,7 +203,6 @@ export async function sendWeeklyDigest(opts?: {
           ? `${SITE_URL}/api/digest/unsubscribe`
           : `${SITE_URL}/api/digest/unsubscribe?token=${encodeURIComponent(r.unsubscribe_token)}`;
       return {
-        from,
         to: [r.email],
         subject,
         html: renderDigestHtml({
@@ -258,7 +242,7 @@ export async function sendWeeklyDigest(opts?: {
         sent += 1;
       }
     } else {
-      console.warn("[digest] batch failed, falling back to singles", batch.error);
+      console.warn("[digest] batch failed, falling back to singles", describeResendFailure(batch));
       for (const r of chunk) {
         const unsubPage =
           r.unsubscribe_token === "TEST"
@@ -270,7 +254,6 @@ export async function sendWeeklyDigest(opts?: {
             : `${SITE_URL}/api/digest/unsubscribe?token=${encodeURIComponent(r.unsubscribe_token)}`;
         const one = await sendResendEmail({
           to: r.email,
-          from,
           subject,
           html: renderDigestHtml({
             items,
@@ -290,21 +273,29 @@ export async function sendWeeklyDigest(opts?: {
             { name: "kind", value: "digest-weekly" },
             { name: "week", value: weekKey },
           ],
-          allowOnboardingFallback: false,
         });
-        if (one.ok && r.id > 0) {
-          await sql.query(
-            `insert into digest_send_recipients (send_id, subscriber_id, email, resend_id)
-             values ($1,$2,$3,$4)
-             on conflict (send_id, subscriber_id) do nothing`,
-            [sendId, r.id, r.email, one.id],
-          );
+        if (one.ok) {
+          if (r.id > 0) {
+            await sql.query(
+              `insert into digest_send_recipients (send_id, subscriber_id, email, resend_id)
+               values ($1,$2,$3,$4)
+               on conflict (send_id, subscriber_id) do nothing`,
+              [sendId, r.id, r.email, one.id],
+            );
+          }
           sent += 1;
-        } else if (!one.ok) {
-          console.error("[digest] single send failed", r.email, one.error);
+        } else {
+          lastError = describeResendFailure(one);
+          console.error("[digest] single send failed", r.email, lastError);
         }
       }
     }
+  }
+
+  if (!sent) {
+    // Nothing went out, so free the week for a retry instead of recording it as sent.
+    await sql.query(`delete from digest_sends where id = $1`, [sendId]);
+    return { ok: false, weekKey, itemCount: items.length, recipientCount: 0, error: lastError };
   }
 
   await sql.query(
