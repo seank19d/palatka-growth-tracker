@@ -19,6 +19,14 @@ export const FPL = {
   hours: "Monday to Friday, 8 a.m. to 7 p.m., and Saturday, 9 a.m. to 5 p.m.",
 } as const;
 
+/** Typical home bills for 1,000 kWh, checked January 1, 2027. Clay Electric's figure is from its May 2026 notice. */
+export const POWER_BILLS =
+  "For 1,000 kilowatt-hours a month, FPL puts a typical home bill at $141.87 from January 1, 2027, before local taxes and fees. Clay Electric’s last notice, in May 2026, put the same use at about $155.";
+
+export const FPL_RATES_URL = "https://www.fpl.com/rates.html";
+export const CLAY_BILL_NOTICE_URL =
+  "https://www.clayelectric.com/power-cost-adjustment-increase-beginning-june-bills";
+
 export const OUTAGE_LINES = `Clay Electric outages: ${CLAY.outage}. FPL: ${FPL.outageWord}.`;
 
 export const CLAY_OFFICE_URL = "https://www.clayelectric.com/contact-us-palatka-district-map";
@@ -30,7 +38,9 @@ export const UTILITY_SOURCES = [
   { label: "Clay Electric: Palatka office", url: CLAY_OFFICE_URL },
   { label: "Clay Electric: report an outage", url: CLAY_OUTAGE_URL },
   { label: "Clay Electric: new service questions", url: "https://www.clayelectric.com/faqs" },
+  { label: "Clay Electric: May 2026 bill notice", url: CLAY_BILL_NOTICE_URL },
   { label: "FPL: contact page", url: FPL_CONTACT_URL },
+  { label: "FPL: 2027 rates", url: FPL_RATES_URL },
   {
     label: "FPL: walk-in payment locations",
     url: "https://www.fpl.com/account/bill/pay-agents.html",
@@ -59,6 +69,10 @@ export const UTILITY_FAQS = [
     question: "Is my Palatka address on Clay Electric or FPL?",
     answer:
       "It depends on the street, not the town name. Both companies serve Putnam County, and FPL’s own list includes Palatka and East Palatka. The quickest check is a recent electric bill for the address. If you don’t have one, call either company with the exact street address before you book a move-in date.",
+  },
+  {
+    question: "How much is a power bill in Palatka?",
+    answer: `${POWER_BILLS} Clay Electric’s power cost adjustment can change that total, so ask for the current one. Summer bills run higher. Ask the seller for a year of bills on the exact home.`,
   },
   {
     question: "How do I start Clay Electric service at a Palatka home?",
