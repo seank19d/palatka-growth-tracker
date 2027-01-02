@@ -1,6 +1,7 @@
 import { getSql } from "@/lib/db";
 import { amazonTag, amazonUrl, cleanAsin, freshAmazonPriceLabel } from "@/lib/amazon";
-import { parseJson } from "@/lib/format";
+import { isoDay, parseJson } from "@/lib/format";
+import { splitHearings } from "@/lib/hearings";
 import { isPipelineProject } from "@/lib/constants";
 import type {
   AffiliateProduct,
@@ -19,6 +20,7 @@ import type {
   SourceRow,
 } from "@/lib/types";
 import { ensureSeeded } from "./ensure-seeded.server";
+import { HOME_HEARINGS } from "./home-hearings";
 
 type ProjectRow = {
   id: number;
@@ -432,6 +434,7 @@ export async function getHomeData() {
     market,
     lastUpdated,
     faqs: [...homeFaqs, ...faqFill].slice(0, 4),
+    hearings: splitHearings(HOME_HEARINGS, isoDay(new Date()) ?? "").upcoming.slice(0, 4),
     products: homeProducts,
     stats: {
       projectCount: projects.length,
