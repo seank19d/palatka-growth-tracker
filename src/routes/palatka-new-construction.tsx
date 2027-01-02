@@ -205,8 +205,8 @@ function PalatkaNewConstructionPage() {
           Before you budget: property taxes
         </h2>
         <p className="mt-3 text-lg leading-relaxed">
-          Florida’s homestead exemption gets bigger in 2027, and you have to apply for it. A home
-          you move into after January 1 starts the next year.{" "}
+          Florida’s homestead exemption is bigger for 2027, and you have to apply for it. It goes by
+          where you lived on January 1, so if you move in later in 2027, your first year is 2028.{" "}
           <Link
             to="/guide/$slug"
             params={{ slug: "homestead-exemption" }}
@@ -294,7 +294,8 @@ function PalatkaNewConstructionPage() {
             These are the five housing projects on the City’s October 2026 list of major
             developments. The counts and years are the City’s. Our project pages note where other
             records disagree. St. Johns Cottages is for rent, and Silver Bay is already selling
-            homes.
+            homes. Cypress Landing was listed for 2026, but its water district permit was still
+            pending on January 2, 2027.
           </p>
           <ul className="mt-4 divide-y divide-border border-y border-border">
             {CITY_LIST.map((p) => (

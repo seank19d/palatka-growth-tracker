@@ -817,6 +817,7 @@ a:hover > .more-link svg,
   margin-top: 1rem;
 }
 .hearings > li {
+  scroll-margin-top: 1rem;
   display: grid;
   grid-template-columns: 3.75rem 1fr;
   gap: 1.25rem;
@@ -1709,6 +1710,54 @@ a:hover > .more-link svg,
   .story:first-child .story-body {
     font-size: var(--text-lg);
     -webkit-line-clamp: 5;
+  }
+}
+
+.home-hearings {
+  margin-top: clamp(2.25rem, 4vw, 3.5rem);
+}
+.home-hearings-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-bottom: 1rem;
+}
+.home-hearings-head h3 {
+  font-size: var(--text-xl);
+}
+.home-hearings ul {
+  display: grid;
+  gap: 0 clamp(1.5rem, 3vw, 2.75rem);
+}
+.home-hearings li {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+.home-hearings time {
+  display: block;
+  color: var(--color-azalea);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.home-hearings li a {
+  display: inline-block;
+  padding-block: 0.15rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.home-hearings li a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.home-hearings li p {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+@media (min-width: 800px) {
+  .home-hearings ul {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

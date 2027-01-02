@@ -24,6 +24,7 @@ import { DigestSignupForm } from "@/components/leads/digest-signup-form";
 import { EXISTING_MARKET_SLUGS, isPipelineProject, STATUS_META } from "@/lib/constants";
 import { MARKET_SOURCES } from "@/lib/data/local-services";
 import { formatDateShort, formatMoney, formatNumber, isoDay } from "@/lib/format";
+import { hearingId } from "@/lib/hearings";
 import type { fetchHome } from "@/lib/data/api";
 import type { Project, ProjectUpdate } from "@/lib/types";
 
@@ -114,7 +115,8 @@ const TIMELINES = [
 ];
 
 export function EditorialHome({ data }: { data: HomeData }) {
-  const { projects, featured, stats, faqs, updates, market, products, lastUpdated } = data;
+  const { projects, featured, stats, faqs, updates, market, products, lastUpdated, hearings } =
+    data;
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
@@ -246,6 +248,28 @@ export function EditorialHome({ data }: { data: HomeData }) {
               </p>
             )}
           </div>
+          {!!hearings.length && (
+            <div className="home-hearings">
+              <div className="home-hearings-head">
+                <h3>Hearings coming up</h3>
+                <Link className="more-link" to="/putnam-county-development-tracker">
+                  See the full hearing calendar
+                  <ArrowRight aria-hidden />
+                </Link>
+              </div>
+              <ul>
+                {hearings.map((h) => (
+                  <li key={hearingId(h)}>
+                    <time dateTime={h.date}>{formatDateShort(h.date)}</time>
+                    <Link to="/putnam-county-development-tracker" hash={hearingId(h)}>
+                      {h.title}
+                    </Link>
+                    <p>{h.when}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

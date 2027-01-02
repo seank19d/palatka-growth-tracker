@@ -14,7 +14,7 @@ import {
 } from "@/lib/data/freshness";
 import { WATER_PAUSE_ANSWER } from "@/lib/data/water-pause";
 import { CALENDAR_CHECKED, LEGAL_NOTICES_URL } from "@/lib/data/county-calendar";
-import { splitHearings } from "@/lib/hearings";
+import { hearingId, splitHearings } from "@/lib/hearings";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, seo } from "@/lib/seo";
 
 const PAGE_FAQS = [
@@ -554,7 +554,7 @@ function HearingList({ hearings, today }: { hearings: typeof HEARINGS; today: st
         const [monthDay, year] = formatDateShort(h.date).split(", ");
         const [month, day] = monthDay.split(" ");
         return (
-          <li key={`${h.date} ${h.place ?? ""}`}>
+          <li key={hearingId(h)} id={hearingId(h)}>
             <time dateTime={h.date} className="date-block">
               <span>{month} </span>
               <strong>{day}</strong>
