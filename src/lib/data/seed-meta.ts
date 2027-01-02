@@ -700,6 +700,15 @@ export const SEED_UPDATES: {
       "Century Complete — 1202 S 12th St — https://www.centurycommunities.com/find-your-new-home/florida/jacksonville-metro/palatka/the-collection-at-palatka/lots/0019-1202-s-12th-st/",
     createdAt: "2027-01-01T14:02:00.000Z",
   },
+  {
+    projectSlug: null,
+    title: "What’s planned on State Road 19: Aldi, Chipotle and maybe Chick-fil-A",
+    body: "Our shopping guide now says where each one stands. The plans date from 2026, but this site had not covered them. Chipotle says it will open in 2027 and has its stormwater permit. Aldi is taking over the old Winn-Dixie but has not given a date. Chick-fil-A has only early plans on file, and we found no permit application. We also corrected the guide: Hitchcock’s Market is in East Palatka, not Palatka.",
+    kind: "whats_new",
+    sourceLabel:
+      "Palatka Daily News, Mar 21, 2026, and water district files — https://www.palatkadailynews.com/articles/featured-stories/tex-mex-eatery-to-add-palatka-location-in-2027/",
+    createdAt: "2027-01-02T14:00:00.000Z",
+  },
 ];
 
 export const SEED_SOURCES: { name: string; url: string; kind: string }[] = [

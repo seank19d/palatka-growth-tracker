@@ -14,6 +14,7 @@ import { fetchGuidePage } from "@/lib/data/api";
 import { HOMESTEAD_FAQS, HOMESTEAD_SOURCES } from "@/lib/data/homestead";
 import { IMPACT_FEE_FAQS, IMPACT_FEE_SOURCES } from "@/lib/data/impact-fees";
 import { GUIDE_SOURCES } from "@/lib/data/local-services";
+import { SHOPPING_FAQS, SHOPPING_SOURCES } from "@/lib/data/new-stores";
 import { GUIDE_SEO } from "@/lib/data/page-seo";
 import { UTILITY_FAQS } from "@/lib/data/utility-contacts";
 import { breadcrumbJsonLd, faqJsonLd, seo } from "@/lib/seo";
@@ -77,6 +78,7 @@ function GuidePage() {
         ]
       : []),
     ...(page.slug === "impact-fees" ? [{ id: "impact-fees-faq", label: "Common questions" }] : []),
+    ...(page.slug === "shopping" ? [{ id: "shopping-faq", label: "Common questions" }] : []),
   ];
   return (
     <main>
@@ -101,6 +103,7 @@ function GuidePage() {
           ...(page.slug === "utilities" ? [faqJsonLd([...UTILITY_FAQS])] : []),
           ...(page.slug === "homestead-exemption" ? [faqJsonLd([...HOMESTEAD_FAQS])] : []),
           ...(page.slug === "impact-fees" ? [faqJsonLd([...IMPACT_FEE_FAQS])] : []),
+          ...(page.slug === "shopping" ? [faqJsonLd([...SHOPPING_FAQS])] : []),
         ]}
       />
       <PageHead>
@@ -162,6 +165,9 @@ function GuidePage() {
         ) : null}
         {page.slug === "impact-fees" ? (
           <GuideAnswers id="impact-fees-faq" faqs={IMPACT_FEE_FAQS} sources={IMPACT_FEE_SOURCES} />
+        ) : null}
+        {page.slug === "shopping" ? (
+          <GuideAnswers id="shopping-faq" faqs={SHOPPING_FAQS} sources={SHOPPING_SOURCES} />
         ) : null}
         <div className="mt-12">
           <ProductBlock products={products} />

@@ -58,6 +58,11 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     description:
       "File for homestead in Putnam County, FL by March 1. See the bigger 2027 exemption, what changes for people new to Florida, and where to apply in Palatka.",
   },
+  shopping: {
+    title: "New stores coming to Palatka, FL: Aldi, Chipotle and more",
+    description:
+      "Chipotle and Aldi are planned on State Road 19 in Palatka, FL, and Chick-fil-A is not confirmed. See where each one stands and where to buy groceries now.",
+  },
   "impact-fees": {
     title: "Putnam County, FL impact fees: cost to build a home",
     description:
